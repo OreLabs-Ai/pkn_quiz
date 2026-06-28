@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz PKn 🌸 Teman Belajar Ujian</title>
+<meta name="description" content="Latihan kuis Pendidikan Kewarganegaraan dengan pembahasan. Jawaban diacak otomatis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ff9ec7; --pink-soft:#ffd6e8; --lav:#c8a8f0; --lav-soft:#e9dcff;
+  --mint:#9ee6c4; --mint-soft:#d6f7e8; --peach:#ffc9a8; --cream:#fff7fb;
+  --ink:#6b5876; --ink-soft:#9c8aa6; --white:#ffffff;
+  --good:#5fcf9e; --good-bg:#e3f9ef; --bad:#ff8fa3; --bad-bg:#ffe6ec;
+  --shadow:0 10px 30px rgba(199,142,191,.18); --shadow-sm:0 4px 14px rgba(199,142,191,.16);
+  --radius:26px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Quicksand','Segoe UI',system-ui,sans-serif;
+  color:var(--ink); min-height:100vh; line-height:1.55;
+  background:linear-gradient(135deg,#fff0f7 0%,#f4ecff 45%,#eafaf4 100%);
+  background-attachment:fixed; overflow-x:hidden;
+}
+h1,h2,h3,.display{font-family:'Baloo 2','Quicksand',sans-serif;font-weight:700;line-height:1.2}
+/* floating decor */
+.decor{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.decor span{position:absolute;font-size:26px;opacity:.5;animation:floaty 9s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(8deg)}}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:22px 16px 60px}
+.screen{display:none;animation:pop .4s cubic-bezier(.2,.9,.3,1.2)}
+.screen.active{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+
+/* header */
+.brand{text-align:center;margin:10px 0 18px}
+.brand .mascot{font-size:48px;display:inline-block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.brand h1{font-size:34px;margin:6px 0 2px;color:#e86aa6;letter-spacing:.5px}
+.brand p{margin:0;color:var(--ink-soft);font-weight:600}
+
+/* card */
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:0 0 18px;border:2px solid #fff}
+.card h2{font-size:21px;margin:0 0 4px;color:#b072d6}
+.muted{color:var(--ink-soft);font-size:14px;font-weight:600}
+.label{font-weight:700;color:var(--ink);margin:16px 0 9px;font-size:15px;display:flex;align-items:center;gap:7px}
+.label:first-child{margin-top:4px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:2px solid var(--lav-soft);background:#fbf7ff;color:var(--ink);font-family:inherit;font-weight:700;
+  font-size:13.5px;padding:9px 15px;border-radius:999px;cursor:pointer;transition:.18s;user-select:none}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{background:linear-gradient(135deg,var(--pink),var(--lav));color:#fff;border-color:transparent;box-shadow:var(--shadow-sm)}
+.chip.mini{font-size:13px;padding:8px 16px}
+
+/* mode cards */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{border:2.5px solid var(--lav-soft);border-radius:20px;padding:14px;cursor:pointer;transition:.18s;background:#fdfbff}
+.mode:hover{transform:translateY(-2px)}
+.mode.on{border-color:var(--pink);background:linear-gradient(135deg,#fff2f8,#f6efff);box-shadow:var(--shadow-sm)}
+.mode .big{font-size:24px}
+.mode b{display:block;margin:4px 0 2px;font-family:'Baloo 2',sans-serif;font-size:15.5px;color:#b072d6}
+.mode small{color:var(--ink-soft);font-size:12px;font-weight:600;line-height:1.35;display:block}
+
+/* buttons */
+.btn{font-family:'Baloo 2',sans-serif;font-weight:700;border:none;cursor:pointer;border-radius:999px;
+  font-size:18px;padding:15px 22px;width:100%;color:#fff;background:linear-gradient(135deg,#ff8fc0,#c79bf2);
+  box-shadow:0 8px 20px rgba(231,106,166,.35);transition:.18s;letter-spacing:.3px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(231,106,166,.42)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:#fff;color:#b072d6;border:2.5px solid var(--lav-soft);box-shadow:var(--shadow-sm);font-size:16px;margin-top:10px}
+.btn.sm{font-size:15px;padding:12px 18px;width:auto}
+.row{display:flex;gap:10px}
+.row .btn{width:auto;flex:1}
+
+/* quiz */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.pill{background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13.5px;color:#b072d6;box-shadow:var(--shadow-sm);white-space:nowrap}
+.pill b{color:#e86aa6}
+.bar{height:12px;background:#fff;border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(180,140,200,.18);margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--lav),var(--mint));transition:width .45s ease}
+.qtag{display:inline-block;font-size:12px;font-weight:700;color:#b072d6;background:var(--lav-soft);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.qtext{font-family:'Baloo 2',sans-serif;font-size:20px;font-weight:600;color:var(--ink);margin:0 0 18px;line-height:1.4}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;font-family:inherit;font-weight:600;font-size:15.5px;
+  color:var(--ink);background:#fdfbff;border:2.5px solid var(--lav-soft);border-radius:18px;padding:14px 15px;cursor:pointer;transition:.15s;width:100%}
+.opt:hover:not(:disabled){border-color:var(--pink);transform:translateY(-1px)}
+.opt .key{flex:0 0 26px;height:26px;border-radius:50%;background:var(--lav-soft);color:#b072d6;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-size:13.5px;font-family:'Baloo 2',sans-serif;margin-top:1px}
+.opt.sel{border-color:var(--lav);background:#f6efff}
+.opt.sel .key{background:var(--lav);color:#fff}
+.opt.correct{border-color:var(--good);background:var(--good-bg)}
+.opt.correct .key{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .key{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.opt.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* explanation */
+.exp{margin-top:16px;border-radius:18px;padding:15px 16px;font-size:14.5px;font-weight:600;line-height:1.55;
+  background:linear-gradient(135deg,#fff7fb,#f6efff);border:2px dashed var(--lav);animation:pop .35s}
+.exp .h{font-family:'Baloo 2',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.exp.ok .h{color:var(--good)}
+.exp.no .h{color:#ef6f86}
+.exp .ans{display:block;margin:6px 0;color:#3fae82;font-weight:700}
+.exp .ans.wrongpick{color:#ef6f86;text-decoration:line-through;text-decoration-color:rgba(239,111,134,.55)}
+.exp .detail{margin-top:10px;padding-top:10px;border-top:1.5px dashed rgba(180,140,200,.4);font-weight:600;color:var(--ink)}
+.exp .detail b{color:#b072d6;font-family:'Baloo 2',sans-serif}
+
+/* result */
+.scorebig{text-align:center;padding:6px 0 2px}
+.scorebig .ring{width:150px;height:150px;border-radius:50%;margin:6px auto 12px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;color:#fff;box-shadow:var(--shadow);background:conic-gradient(var(--mint) var(--p),#ffe6f1 0)}
+.scorebig .ring .inner{width:120px;height:120px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.scorebig .pct{font-family:'Baloo 2',sans-serif;font-size:40px;font-weight:800;color:#e86aa6;line-height:1}
+.scorebig .pct small{font-size:15px;color:var(--ink-soft);font-weight:700}
+.scorebig .verdict{font-family:'Baloo 2',sans-serif;font-size:20px;color:#b072d6;margin:4px 0}
+.scorebig .sub{color:var(--ink-soft);font-weight:600;font-size:14px}
+
+/* review */
+.rev{margin-top:8px}
+.rev .item{background:#fdfbff;border:2px solid var(--lav-soft);border-radius:18px;padding:14px;margin-bottom:11px}
+.rev .item.ok{border-color:var(--good);background:var(--good-bg)}
+.rev .item.no{border-color:var(--bad);background:var(--bad-bg)}
+.rev .item .q{font-weight:700;font-size:14.5px;margin-bottom:7px;color:var(--ink)}
+.rev .item .ln{font-size:13.5px;font-weight:600;margin:3px 0}
+.rev .item .ln.you{color:#ef6f86}
+.rev .item .ln.cor{color:#3fae82}
+.rev .item .ex{font-size:13px;color:var(--ink-soft);font-weight:600;margin-top:7px;border-top:1.5px dashed var(--lav-soft);padding-top:7px}
+
+/* summaries */
+details.sum{background:#fff;border-radius:20px;box-shadow:var(--shadow-sm);margin-bottom:12px;overflow:hidden;border:2px solid #fff}
+details.sum summary{cursor:pointer;list-style:none;padding:16px 18px;font-family:'Baloo 2',sans-serif;font-weight:700;
+  font-size:16px;color:#b072d6;display:flex;align-items:center;justify-content:space-between;gap:10px}
+details.sum summary::-webkit-details-marker{display:none}
+details.sum summary .arw{transition:.2s;color:var(--pink)}
+details.sum[open] summary .arw{transform:rotate(90deg)}
+details.sum .body{padding:0 18px 16px}
+details.sum ul{margin:0;padding-left:18px}
+details.sum li{margin:7px 0;font-size:14px;font-weight:600;color:var(--ink)}
+
+.foot{text-align:center;color:var(--ink-soft);font-size:12.5px;font-weight:600;margin-top:18px;line-height:1.6}
+.foot .quote{font-style:italic;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:var(--shadow-sm);margin-bottom:12px;color:var(--ink)}
+.best{display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:999px;padding:8px 16px;
+  box-shadow:var(--shadow-sm);font-weight:700;color:#b072d6;font-size:14px;margin:0 auto 16px;}
+.center{text-align:center}
+
+/* sparkles */
+.spark{position:fixed;z-index:50;pointer-events:none;font-size:20px;will-change:transform,opacity;
+  animation:sprk .9s ease-out forwards}
+@keyframes sprk{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(1.1);opacity:0}}
+
+@media(max-width:520px){
+  .brand h1{font-size:28px}.qtext{font-size:18px}.modes{gap:10px}
+  .card{padding:18px}.opt{font-size:14.5px}
+}
+</style>
+</head>
+<body>
+<div class="decor" aria-hidden="true">
+  <span style="left:6%;top:12%">🌸</span><span style="left:88%;top:8%;animation-delay:1s">✨</span>
+  <span style="left:80%;top:70%;animation-delay:2s">💕</span><span style="left:10%;top:78%;animation-delay:1.5s">🌷</span>
+  <span style="left:50%;top:4%;animation-delay:.6s">⭐</span><span style="left:92%;top:40%;animation-delay:2.4s">🐰</span>
+</div>
+<div class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <section id="home" class="screen active">
+    <div class="brand">
+      <div class="mascot">🐰</div>
+      <h1>Quiz PKn 🌸</h1>
+      <p>Teman belajar manis buat ujian nanti~</p>
+    </div>
+    <div class="center"><div class="best" id="bestChip" style="display:none">🏆 Skor terbaikmu: <b id="bestVal">0%</b></div></div>
+
+    <div class="card">
+      <h2>Atur kuismu dulu yuk ✨</h2>
+      <p class="muted">Pilih bab, jumlah soal, dan mode. Jawaban otomatis diacak biar nggak gampang ketebak 💗</p>
+
+      <div class="label">📚 Pilih bab materi</div>
+      <div class="chips" id="modChips"></div>
+
+      <div class="label">🔢 Jumlah soal</div>
+      <div class="chips" id="countChips"></div>
+
+      <div class="label">🎀 Mode belajar</div>
+      <div class="modes" id="modeBox">
+        <div class="mode on" data-mode="belajar">
+          <div class="big">🍓</div><b>Mode Belajar</b>
+          <small>Langsung lihat jawaban benar &amp; pembahasan tiap soal.</small>
+        </div>
+        <div class="mode" data-mode="ujian">
+          <div class="big">📝</div><b>Mode Ujian</b>
+          <small>Pembahasan muncul di akhir, mirip ujian sungguhan.</small>
+        </div>
+      </div>
+
+      <div style="margin-top:20px"></div>
+      <button class="btn" id="startBtn">Mulai Kuis ✨</button>
+      <button class="btn ghost" id="toRingkasan">📖 Baca Ringkasan Materi</button>
+    </div>
+
+    <div class="foot">
+      <div class="quote">“Jelajahi dunia sebanyak mungkin. Lakukan apa pun yang ingin kamu lakukan.” — Susi Pudjiastuti 🌊</div>
+      Dibuat dengan 💕 buat belajar bareng • Semangat ujiannya!
+    </div>
+  </section>
+
+  <!-- ================= RINGKASAN ================= -->
+  <section id="ringkasan" class="screen">
+    <div class="brand"><div class="mascot">📖</div><h1>Ringkasan Materi</h1><p>Baca cepat sebelum ngerjain kuis~</p></div>
+    <div id="sumList"></div>
+    <button class="btn ghost" onclick="show('home')">← Kembali ke Beranda</button>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section id="quiz" class="screen">
+    <div class="topbar">
+      <div class="pill" id="qcount">Soal 1/20</div>
+      <div class="pill" id="qscore">Benar: 0</div>
+      <div class="pill" style="cursor:pointer" onclick="quitQuiz()">✕ Keluar</div>
+    </div>
+    <div class="bar"><i id="qbar"></i></div>
+    <div class="card">
+      <span class="qtag" id="qtag">Modul</span>
+      <p class="qtext" id="qtext"></p>
+      <div class="opts" id="qopts"></div>
+      <div id="qexp"></div>
+    </div>
+    <button class="btn" id="nextBtn" style="display:none">Lanjut →</button>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="result" class="screen">
+    <div class="brand"><div class="mascot" id="rMascot">🌟</div><h1>Selesai!</h1></div>
+    <div class="card">
+      <div class="scorebig">
+        <div class="ring" id="rRing"><div class="inner"><span class="pct" id="rPct">0<small>%</small></span></div></div>
+        <div class="verdict" id="rVerdict"></div>
+        <div class="sub" id="rSub"></div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn" id="retryBtn">🔁 Ulangi</button>
+      <button class="btn ghost" style="margin-top:0" onclick="show('home')">🏠 Beranda</button>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h2>📋 Pembahasan</h2>
+      <p class="muted">Cek lagi soal yang keliru ya biar makin paham 💪</p>
+      <div class="rev" id="rReview"></div>
+    </div>
+  </section>
+
+</div>
+<script>
+/* ====== META MODUL ====== */
+const MODS={
+ 1:{name:'Hakikat & Dinamika PKn',emo:'🌱'},
+ 2:{name:'Warga Negara & Identitas Nasional',emo:'🪪'},
+ 3:{name:'Demokrasi & HAM',emo:'🗳️'},
+ 4:{name:'Negara, Lembaga & Hukum',emo:'⚖️'},
+ 5:{name:'Integrasi & Wawasan Nusantara',emo:'🤝'},
+ 6:{name:'Globalisasi & Ketahanan Nasional',emo:'🌐'},
+};
+
+/* ====== BANK SOAL ======
+   m=modul, q=soal, c=jawaban benar, d=[pengecoh], e=pembahasan.
+   Urutan opsi & soal diacak otomatis saat dimainkan. */
+const BANK=[
+/* ---------- MODUL 1 ---------- */
+{m:1,q:`Tujuan utama pendidikan kewarganegaraan (PKn) di Indonesia adalah ....`,
+ c:`membentuk warga negara yang cerdas dan bertanggung jawab`,
+ d:[`mencetak tenaga ahli politik yang siap bersaing di kancah internasional`,`mengutamakan kepentingan pribadi di atas kepentingan bangsa`,`mengajarkan nilai global kepada peserta didik`],
+ e:`PKn bertujuan membentuk warga negara yang cerdas (berwawasan dan kritis) sekaligus bertanggung jawab sesuai Pancasila dan UUD 1945. Jadi fokusnya bukan mencetak ahli politik atau mengutamakan kepentingan pribadi, melainkan membentuk warga yang baik dan berkarakter.`},
+{m:1,q:`Pendidikan kewarganegaraan melatih peran warga negara dalam berbagai aspek kehidupan, KECUALI ....`,
+ c:`pengembangan teknologi luar angkasa`,
+ d:[`pemeliharaan keamanan dan pertahanan negara (hankam)`,`kehidupan ekonomi`,`kehidupan sosial budaya masyarakat`],
+ e:`PKn membina peran warga negara di bidang politik, ekonomi, sosial budaya, dan pertahanan-keamanan (hankam). Pengembangan teknologi luar angkasa bukan ranah kajian PKn, sehingga itulah yang dikecualikan.`},
+{m:1,q:`Pendekatan PKn yang bersifat holistik-eklektis menggabungkan empat tradisi pendidikan, yaitu ....`,
+ c:`perenialisme, esensialisme, progresivisme, dan rekonstruksionisme`,
+ d:[`nasionalisme, patriotisme, chauvinisme, serta kosmopolitanisme global`,`liberalisme, kapitalisme, sosialisme, dan komunisme`,`realisme, idealisme, dan pragmatisme`],
+ e:`Pendekatan holistik-eklektis memadukan empat tradisi pendidikan: perenialisme, esensialisme, progresivisme, dan rekonstruksionisme. Pilihan lain (seperti liberalisme/kapitalisme) adalah ideologi politik-ekonomi, bukan tradisi/aliran pendidikan.`},
+{m:1,q:`Nilai-nilai luhur kebangsaan (Pancasila dan UUD 1945) menjadi landasan tradisi ....`,
+ c:`perenialisme`,
+ d:[`rekonstruksionisme`,`progresivisme`,`esensialisme`],
+ e:`Perenialisme menekankan nilai-nilai yang dianggap abadi/luhur. Dalam PKn, nilai luhur kebangsaan (Pancasila dan UUD 1945) menjadi landasan perenialisme — bukan progresivisme (pengalaman belajar) atau rekonstruksionisme (kontribusi sosial).`},
+{m:1,q:`Tradisi esensialisme dalam PKn diterapkan dengan cara ....`,
+ c:`memperkuat disiplin keilmuan politik`,
+ d:[`menekankan kontribusi nyata setiap individu bagi masyarakat dan bangsa`,`menata pengalaman belajar yang bermakna bagi siswa`,`menjadikan Pancasila sebagai nilai yang abadi`],
+ e:`Esensialisme menekankan penguasaan inti/disiplin keilmuan; pada PKn berarti memperkuat keilmuan politik. Menekankan kontribusi sosial adalah ciri rekonstruksionisme, sedangkan pengalaman belajar adalah ciri progresivisme.`},
+{m:1,q:`Pengorganisasian pengalaman belajar yang memadukan substansi dengan proses psikopedagogis mencerminkan tradisi ....`,
+ c:`progresivisme`,
+ d:[`rekonstruksionisme`,`perenialisme`,`esensialisme`],
+ e:`Progresivisme berpusat pada pengalaman belajar yang bermakna dengan memadukan substansi materi dan proses psikopedagogis. Ini berbeda dari perenialisme (nilai abadi) maupun esensialisme (disiplin keilmuan).`},
+{m:1,q:`Penekanan pada kontribusi individu bagi masyarakat, bangsa, dan negara merupakan ciri tradisi ....`,
+ c:`rekonstruksionisme`,
+ d:[`progresivisme`,`perenialisme`,`esensialisme`],
+ e:`Rekonstruksionisme menempatkan pendidikan sebagai sarana membangun/merekonstruksi masyarakat, sehingga menekankan kontribusi nyata individu bagi masyarakat, bangsa, dan negara.`},
+{m:1,q:`Pada jenjang perguruan tinggi, PKn mengemban dua misi utama, yaitu ....`,
+ c:`pengembangan keilmuan dan pengembangan profesional`,
+ d:[`pengembangan keterampilan ekonomi dan penguatan teknologi industri`,`pengembangan fisik dan pengembangan mental`,`pengembangan seni dan budaya`],
+ e:`Di perguruan tinggi, PKn mengemban dua misi: pengembangan keilmuan (akademik) dan pengembangan profesional. Bukan keterampilan ekonomi/industri yang menjadi misi utamanya.`},
+{m:1,q:`Secara global, salah satu tujuan PKn adalah mengembangkan warga negara yang ....`,
+ c:`memahami isu publik dan mampu berpartisipasi dalam komunitas`,
+ d:[`menguasai banyak bahasa asing serta mahir teknologi tinggi terkini`,`memiliki kekayaan materi yang melimpah`,`unggul dalam persaingan bisnis`],
+ e:`Secara global PKn ingin melahirkan warga yang paham isu publik, mampu berpartisipasi dalam komunitas, terampil berpolitik, dan bermoral. Penguasaan bahasa asing atau kekayaan materi bukan tujuan utamanya.`},
+{m:1,q:`Di Amerika Serikat, pendidikan kewarganegaraan umumnya diintegrasikan ke dalam mata pelajaran ....`,
+ c:`studi sosial (social studies)`,
+ d:[`ilmu pengetahuan alam dan teknologi terapan`,`bahasa dan sastra`,`matematika`],
+ e:`Di AS, pendidikan kewarganegaraan biasanya menjadi bagian dari mata pelajaran studi sosial (social studies), bukan mata pelajaran tersendiri.`},
+{m:1,q:`Di Taiwan dan Malaysia, aspek budaya yang menjadi fokus pendidikan kewarganegaraan antara lain ....`,
+ c:`Konfusianisme dan Islam`,
+ d:[`liberalisme sekuler dan pluralisme budaya Barat`,`kapitalisme dan sosialisme`,`Hindu dan Buddha`],
+ e:`Konsep PKn berbeda tiap negara. Di Taiwan menonjol nilai Konfusianisme, sedangkan di Malaysia nilai Islam menjadi fokus — keduanya bertumpu pada budaya setempat, bukan liberalisme sekuler.`},
+{m:1,q:`Empat dimensi kompetensi demokratis menurut Veldhuis meliputi dimensi politik dan hukum, serta ....`,
+ c:`sosial, ekonomi, dan budaya`,
+ d:[`agama, teknologi, militer, dan lingkungan hidup`,`geografi, sejarah, dan bahasa`,`seni, olahraga, dan kesehatan`],
+ e:`Menurut Veldhuis, kompetensi demokratis warga negara mencakup empat dimensi: politik-hukum, sosial, ekonomi, dan budaya. Dimensi agama/teknologi/militer bukan bagian dari rumusan ini.`},
+{m:1,q:`Yang diharapkan dari seorang sarjana yang telah menempuh pendidikan kewarganegaraan adalah ....`,
+ c:`memahami Indonesia dan menjadi warga negara yang baik`,
+ d:[`mampu berkomunikasi dalam banyak bahasa asing secara fasih`,`menguasai teknologi tinggi terkini`,`memiliki kepribadian global`],
+ e:`Lulusan yang menempuh PKn diharapkan memahami ke-Indonesia-an dan menjadi warga negara yang baik (good citizen). Kemampuan bahasa asing atau teknologi adalah nilai tambah, bukan tujuan PKn.`},
+{m:1,q:`Istilah "warga negara yang cerdas dan baik" (smart and good citizen) mengandung makna warga negara yang ....`,
+ c:`memiliki kecerdasan sekaligus karakter yang baik`,
+ d:[`hanya unggul dalam penguasaan ilmu pengetahuan dan teknologi modern`,`patuh secara mutlak tanpa daya kritis`,`berorientasi pada keuntungan pribadi`],
+ e:`"Smart and good citizen" berarti warga negara yang cerdas (berpengetahuan dan kritis) sekaligus baik (berkarakter dan bermoral). Cerdas saja tanpa karakter, atau patuh tanpa daya kritis, tidak memenuhi makna ini.`},
+{m:1,q:`Pada era Orde Lama politik pendidikan dipengaruhi konsep Manipol/USDEK. "Manipol" merupakan singkatan dari ....`,
+ c:`Manifesto Politik`,
+ d:[`Manajemen Pembangunan dan Politik Nasional`,`Mandat Operasional`,`Manuver Politik`],
+ e:`Manipol = Manifesto Politik. Adapun USDEK = UUD 1945, Sosialisme Indonesia, Demokrasi Terpimpin, Ekonomi Terpimpin, dan Kepribadian Indonesia. Singkatan ini menjadi haluan politik era Orde Lama.`},
+{m:1,q:`Mata pelajaran kewarganegaraan pertama kali diperkenalkan di Indonesia pada tahun ....`,
+ c:`1957`,
+ d:[`1945`,`1966`,`1998`],
+ e:`Mata pelajaran kewarganegaraan (Civics) pertama kali diperkenalkan pada tahun 1957, berfokus pada hak dan kewajiban warga negara. Tahun 1945 adalah Proklamasi, 1966 awal Orde Baru, dan 1998 awal Reformasi.`},
+{m:1,q:`Buku yang menjadi acuan mata pelajaran kewarganegaraan pada era Orde Lama berjudul ....`,
+ c:`Manusia dan Masyarakat Baru Indonesia`,
+ d:[`Pedoman Penghayatan dan Pengamalan Pancasila`,`Di Bawah Bendera Revolusi`,`Indonesia Menggugat`],
+ e:`Buku "Manusia dan Masyarakat Baru Indonesia" menjadi acuan mata pelajaran kewarganegaraan era Orde Lama. "Pedoman Penghayatan dan Pengamalan Pancasila" (P4) baru muncul pada era Orde Baru.`},
+{m:1,q:`Kurikulum PKn era Orde Lama memuat materi untuk membangun semangat revolusi, antara lain ....`,
+ c:`sejarah perjuangan kemerdekaan`,
+ d:[`sejarah dunia dan perkembangan arsitektur bangsa-bangsa`,`kebebasan ekonomi dan pasar bebas`,`teknologi industri modern`],
+ e:`Kurikulum Orde Lama menumbuhkan kesadaran sosial dan semangat revolusi, memuat sejarah perjuangan kemerdekaan, Pancasila, serta kehidupan sosial-politik Indonesia — bukan pasar bebas atau sejarah dunia.`},
+{m:1,q:`Dekrit Presiden 1959 membentuk panitia penyusun buku pedoman mengenai ....`,
+ c:`hak-kewajiban warga negara serta sejarah dan tujuan Revolusi Indonesia`,
+ d:[`penyusunan sistem ekonomi terpimpin dan koperasi rakyat`,`kurikulum bahasa asing nasional`,`struktur organisasi militer`],
+ e:`Setelah Dekrit Presiden 1959 dibentuk panitia penyusun buku pedoman tentang kewajiban-hak warga negara serta sejarah dan tujuan Revolusi Indonesia. Inilah cikal bakal materi kewarganegaraan masa itu.`},
+{m:1,q:`Pada era Orde Baru, pendidikan kewarganegaraan diarahkan untuk mempromosikan dan mengajarkan ....`,
+ c:`Pancasila sebagai dasar ideologi negara`,
+ d:[`paham demokrasi liberal yang berkembang di negara-negara Barat`,`individualisme dan kapitalisme`,`ideologi partai yang berkuasa`],
+ e:`Orde Baru menempatkan Pancasila sebagai dasar ideologi yang mengikat bangsa, terutama lewat penataran P4. Demokrasi liberal justru dijauhi pada masa itu.`},
+{m:1,q:`Singkatan "P4" pada era Orde Baru adalah ....`,
+ c:`Pedoman Penghayatan dan Pengamalan Pancasila`,
+ d:[`Program Pembinaan Pemuda dan Pelajar Pancasilais`,`Panduan Pengajaran Politik`,`Pokok Pelaksanaan Pembangunan`],
+ e:`P4 = Pedoman Penghayatan dan Pengamalan Pancasila, yaitu program penataran yang sangat dominan pada era Orde Baru.`},
+{m:1,q:`Dominasi materi penataran P4 pada era Orde Baru berdampak negatif berupa ....`,
+ c:`pembelajaran yang kaku dan cenderung indoktrinatif`,
+ d:[`meningkatnya kreativitas dan daya kritis para peserta didik`,`menguatnya pluralisme di masyarakat`,`tumbuhnya partisipasi politik`],
+ e:`Dominasi P4 membuat pembelajaran PKn berjalan satu arah, kaku, dan cenderung indoktrinatif. Justru sebaliknya, kreativitas dan daya kritis siswa menjadi terbatas.`},
+{m:1,q:`Tujuan utama PKn pada era Reformasi adalah ....`,
+ c:`meningkatkan kesadaran warga negara akan hak dan kewajiban`,
+ d:[`membentuk warga negara yang taat sepenuhnya pada rezim yang berkuasa`,`mengajarkan ideologi partai politik tertentu`,`memperkuat kekuatan militer`],
+ e:`PKn era Reformasi menekankan warga negara demokratis yang sadar akan hak dan kewajibannya. Berbeda dengan Orde Baru, PKn tidak lagi mengabdi pada kepentingan rezim.`},
+{m:1,q:`Fokus utama PKn pada era Reformasi adalah ....`,
+ c:`pembentukan karakter warga negara yang demokratis`,
+ d:[`peningkatan penguasaan bahasa dan budaya asing`,`pendidikan ekonomi dan bisnis`,`penguatan pertahanan militer`],
+ e:`Fokus PKn era Reformasi adalah membentuk karakter warga negara yang demokratis, kritis, kreatif, dan partisipatif — bukan penguasaan bahasa asing atau urusan militer.`},
+{m:1,q:`Dalam konteks PKn, istilah "paradigma" paling tepat dimaknai sebagai ....`,
+ c:`kerangka pemahaman dasar yang mengarahkan pendidikan kewarganegaraan`,
+ d:[`paham politik yang mengutamakan kepentingan golongan tertentu`,`skandal politik yang melibatkan pejabat`,`pendekatan baru mengajar sejarah`],
+ e:`Paradigma adalah kerangka berpikir/pemahaman dasar yang menjadi arah pengembangan PKn. Ia bukan paham golongan atau skandal politik.`},
+{m:1,q:`Paradigma bela negara pada era Reformasi lebih menekankan ....`,
+ c:`sikap nasionalisme dan cinta tanah air serta peran aktif dalam pembangunan`,
+ d:[`pertahanan militer dan latihan perang sebagai satu-satunya bentuk bela negara`,`penolakan terhadap pemerintah`,`konservasi ekonomi nasional`],
+ e:`Bela negara era Reformasi tidak sebatas pertahanan militer, tetapi sikap nasionalisme, cinta tanah air, dan peran aktif dalam pembangunan serta penanganan berbagai tantangan bangsa.`},
+{m:1,q:`Perubahan paradigma utama PKn pada era Reformasi adalah pendidikan kewarganegaraan ....`,
+ c:`melepaskan diri dari pengaruh kepentingan rezim politik`,
+ d:[`dihapuskan dari kurikulum sekolah dan perguruan tinggi`,`diubah menjadi pelajaran agama`,`hanya diajarkan di universitas`],
+ e:`Perubahan paradigma utama era Reformasi adalah PKn dilepaskan dari pengaruh kepentingan rezim politik dan diarahkan membentuk warga negara demokratis. PKn tetap diajarkan, tidak dihapus.`},
+
+/* ---------- MODUL 2 ---------- */
+{m:2,q:`Menurut Soltau, negara diartikan sebagai ....`,
+ c:`alat yang mengatur persoalan bersama atas nama masyarakat`,
+ d:[`suatu daerah teritorial yang diperintah oleh sekelompok pejabat tertentu`,`hasil kontrak sosial demi perlindungan`,`badan politik pelindung hak individu`],
+ e:`Soltau mendefinisikan negara sebagai alat (agency) atau wewenang yang mengatur dan mengendalikan persoalan bersama atas nama masyarakat. Definisi "daerah teritorial" lebih dekat ke pandangan tokoh lain, bukan Soltau.`},
+{m:2,q:`Berdasarkan Konvensi Montevideo (1933), unsur-unsur pembentuk negara adalah ....`,
+ c:`penduduk tetap, wilayah, pemerintah, dan kemampuan berhubungan dengan negara lain`,
+ d:[`pemerintah, tentara, wilayah, bendera, dan lagu kebangsaan resmi`,`ideologi, konstitusi, dan mata uang`,`kekuatan ekonomi dan militer`],
+ e:`Konvensi Montevideo menetapkan empat unsur negara: penduduk yang tetap, wilayah tertentu, pemerintah, dan kemampuan mengadakan hubungan dengan negara lain. Bendera/lagu kebangsaan bukan unsur konstitutif menurut konvensi ini.`},
+{m:2,q:`Hubungan hukum antara individu dan negara yang melahirkan hak dan tanggung jawab tertentu disebut ....`,
+ c:`kewarganegaraan`,
+ d:[`naturalisasi`,`nasionalisme`,`patriotisme`],
+ e:`Kewarganegaraan adalah pertalian hukum antara individu dan negara yang menimbulkan hak dan kewajiban timbal balik. Naturalisasi hanyalah proses memperolehnya, sedangkan nasionalisme/patriotisme adalah sikap/paham.`},
+{m:2,q:`Kewarganegaraan aktif paling tepat dimaknai sebagai ....`,
+ c:`partisipasi nyata warga dalam kehidupan bermasyarakat dan bernegara`,
+ d:[`status hukum yang otomatis melekat pada seseorang sejak ia dilahirkan`,`pemberian hak dan kewajiban oleh negara`,`kepemilikan dua kewarganegaraan`],
+ e:`Kewarganegaraan aktif menekankan keterlibatan/partisipasi nyata warga dalam kehidupan sosial dan politik. Sekadar status hukum sejak lahir justru menggambarkan kewarganegaraan pasif.`},
+{m:2,q:`Kewarganegaraan sebagai keanggotaan individu yang pasif dalam negara-bangsa identik dengan kewarganegaraan sebagai ....`,
+ c:`status yang sah (legal)`,
+ d:[`agen politik`,`praktik politik`,`partisipasi aktif`],
+ e:`Keanggotaan yang pasif menunjuk pada kewarganegaraan sebagai status hukum/legal. Sebaliknya, kewarganegaraan sebagai agen politik dan praktik justru bersifat aktif.`},
+{m:2,q:`Undang-undang yang mengatur kewarganegaraan Republik Indonesia adalah ....`,
+ c:`UU Nomor 12 Tahun 2006`,
+ d:[`UU Nomor 39 Tahun 1999`,`UU Nomor 26 Tahun 2000`,`UU Nomor 20 Tahun 2003`],
+ e:`UU No. 12 Tahun 2006 mengatur kewarganegaraan RI (asas tunggal dan ganda terbatas). UU No. 39/1999 tentang HAM, UU No. 26/2000 tentang Pengadilan HAM, dan UU No. 20/2003 tentang Sistem Pendidikan Nasional.`},
+{m:2,q:`Asas kewarganegaraan ganda terbatas dalam UU No. 12 Tahun 2006 berarti seorang anak ....`,
+ c:`memiliki dua kewarganegaraan, lalu harus memilih salah satu setelah berusia 18 tahun`,
+ d:[`memiliki dua kewarganegaraan secara permanen tanpa batas usia`,`kehilangan seluruh hak kewarganegaraan`,`wajib mengikuti kewarganegaraan ibunya`],
+ e:`Kewarganegaraan ganda terbatas memberi anak hasil perkawinan campuran dua kewarganegaraan sampai ia harus memilih salah satu setelah berusia 18 tahun (paling lambat 21 tahun). Sifatnya "terbatas", bukan permanen.`},
+{m:2,q:`Proses pewarganegaraan bagi orang asing untuk memperoleh status warga negara Indonesia disebut ....`,
+ c:`naturalisasi`,
+ d:[`ekstradisi`,`repatriasi`,`deportasi`],
+ e:`Naturalisasi adalah proses hukum bagi orang asing untuk memperoleh kewarganegaraan. Ekstradisi = penyerahan pelaku kejahatan antarnegara, repatriasi = pemulangan ke negara asal, deportasi = pengusiran orang asing.`},
+{m:2,q:`Dalam negara otokrasi warga dianggap sebagai subjek politik, sedangkan dalam negara demokrasi warga dianggap sebagai ....`,
+ c:`agen politik`,
+ d:[`objek politik`,`penonton politik`,`alat politik`],
+ e:`Di negara demokrasi, warga adalah agen politik yang aktif menentukan kebijakan. Pada otokrasi, warga hanya subjek yang diperintah, bukan penentu arah politik.`},
+{m:2,q:`Hak-hak yang dijamin secara langsung oleh konstitusi suatu negara disebut hak ....`,
+ c:`konstitusional`,
+ d:[`prerogatif`,`istimewa`,`imunitas`],
+ e:`Hak konstitusional adalah hak warga negara yang dijamin langsung oleh konstitusi (UUD). Hak prerogatif adalah hak khusus kepala negara, sedangkan imunitas adalah kekebalan hukum tertentu.`},
+{m:2,q:`Berikut yang termasuk hak warga negara menurut UUD 1945 adalah ....`,
+ c:`hak memeluk agama dan beribadah menurut keyakinannya`,
+ d:[`hak membentuk pasukan bersenjata pribadi untuk membela diri`,`mendirikan usaha tanpa izin negara`,`membeli tanah tanpa batas`],
+ e:`UUD 1945 menjamin hak beragama, pendidikan, pekerjaan yang layak, kesamaan dalam hukum, serta kesejahteraan sosial. Membentuk pasukan pribadi atau usaha tanpa izin justru melanggar hukum.`},
+{m:2,q:`Berikut yang termasuk kewajiban warga negara menurut UUD 1945 adalah ....`,
+ c:`ikut serta dalam upaya pembelaan negara`,
+ d:[`memperoleh jaminan keadilan dan kesejahteraan sosial dari negara`,`menikmati kebebasan berserikat`,`mendapat pendidikan layak`],
+ e:`Kewajiban warga negara antara lain taat hukum, ikut serta dalam pembelaan dan keamanan negara, serta mengikuti pendidikan dasar. Memperoleh keadilan/kesejahteraan sosial dan pendidikan justru tergolong HAK, bukan kewajiban.`},
+{m:2,q:`Salah satu kendala utama negara dalam memenuhi hak konstitusional warga adalah ....`,
+ c:`penegakan hukum yang belum berpihak kepada masyarakat kecil`,
+ d:[`terbatasnya akses internet gratis bagi seluruh penduduk`,`jumlah partai politik yang sedikit`,`banyaknya jumlah penduduk`],
+ e:`Pemenuhan hak konstitusional sering terkendala penegakan hukum yang belum adil, terutama bagi masyarakat kecil/lemah. Akses internet bukan inti kendala hak konstitusional.`},
+{m:2,q:`Secara etimologis, kata "identitas" (dari bahasa Inggris) berarti ....`,
+ c:`jati diri atau ciri pembeda`,
+ d:[`karakteristik fisik yang dibawa seseorang sejak ia dilahirkan`,`kekayaan materi yang dimiliki`,`tanda-tanda alam`],
+ e:`Identitas (identity) mengacu pada ciri, tanda, atau jati diri yang membedakan seseorang atau sesuatu dari yang lain. Maknanya menyangkut pembeda jati diri, bukan sekadar ciri fisik bawaan lahir.`},
+{m:2,q:`Aspek nonfisik dari identitas nasional antara lain ....`,
+ c:`budaya, agama, bahasa, dan cita-cita bersama`,
+ d:[`luas wilayah, bentang alam, dan kekayaan sumber daya tambang`,`jumlah dan kepadatan penduduk`,`batas-batas teritorial negara`],
+ e:`Aspek nonfisik identitas nasional meliputi budaya, agama, bahasa, keinginan, cita-cita, dan tujuan bersama. Wilayah, penduduk, dan sumber daya alam tergolong aspek fisik.`},
+{m:2,q:`Identitas nasional pada hakikatnya merupakan hasil dari perkembangan ....`,
+ c:`nasionalisme modern sebagai ideologi sekaligus gerakan politik dan sosial`,
+ d:[`penjajahan bangsa-bangsa Eropa di kawasan Asia dan Afrika`,`globalisasi ekonomi abad ke-21`,`modernisasi teknologi industri`],
+ e:`Identitas nasional lahir dari nasionalisme modern yang menjadi ideologi sekaligus gerakan politik dan sosial. Bukan produk penjajahan ataupun globalisasi ekonomi.`},
+{m:2,q:`Faktor-faktor yang membentuk identitas nasional Indonesia antara lain ....`,
+ c:`sejarah, budaya, dan keinginan untuk bersatu`,
+ d:[`kesamaan genetik dan ras di antara seluruh suku bangsa Indonesia`,`kedekatan geografis dengan tetangga`,`kesamaan tingkat ekonomi`],
+ e:`Identitas nasional Indonesia dibentuk oleh faktor sejarah, budaya, kondisi geografis, dan tekad untuk bersatu dalam perbedaan — bukan kesamaan genetik/ras, karena bangsa Indonesia justru sangat beragam.`},
+{m:2,q:`Identitas nasional bersifat terbuka dan dapat berubah seiring waktu. Tujuannya agar identitas nasional ....`,
+ c:`tetap relevan dan fungsional dalam masyarakat yang terus berkembang`,
+ d:[`semakin mudah diterima dan disukai oleh masyarakat internasional`,`perlahan kehilangan ciri khasnya`,`lepas dari nilai tradisional`],
+ e:`Sifat terbuka menjaga agar identitas nasional tetap relevan dan fungsional di tengah perubahan masyarakat. Bukan agar disukai dunia internasional atau kehilangan ciri khasnya.`},
+{m:2,q:`Semboyan "Bhinneka Tunggal Ika" berkedudukan sebagai ....`,
+ c:`motto atau semboyan nasional Indonesia`,
+ d:[`dasar negara sekaligus sumber dari segala sumber hukum`,`lambang negara Indonesia`,`bahasa resmi negara`],
+ e:`"Bhinneka Tunggal Ika" adalah semboyan/motto nasional yang tertulis pada lambang Garuda Pancasila. Dasar negara adalah Pancasila, sedangkan lambang negaranya adalah Garuda — jangan tertukar.`},
+{m:2,q:`Lambang negara Garuda Pancasila memiliki jumlah bulu pada ekor sebanyak ....`,
+ c:`8 helai`,
+ d:[`17 helai`,`19 helai`,`45 helai`],
+ e:`Jumlah bulu Garuda melambangkan tanggal Proklamasi 17-8-1945: 17 bulu tiap sayap, 8 bulu ekor, 19 bulu pangkal ekor, dan 45 bulu leher. Jadi bulu ekor berjumlah 8 helai.`},
+{m:2,q:`Jumlah bulu pada masing-masing sayap Garuda Pancasila adalah ....`,
+ c:`17 helai`,
+ d:[`8 helai`,`19 helai`,`45 helai`],
+ e:`Setiap sayap Garuda berbulu 17 helai, melambangkan tanggal 17 (hari Proklamasi). Angka 8, 19, dan 45 melambangkan bulan dan tahun pada bagian bulu lain.`},
+{m:2,q:`Lagu kebangsaan "Indonesia Raya" diciptakan oleh W.R. Supratman pada tahun ....`,
+ c:`1928`,
+ d:[`1945`,`1908`,`1959`],
+ e:`"Indonesia Raya" diciptakan W.R. Supratman dan diperdengarkan pertama kali pada Kongres Pemuda II, 28 Oktober 1928 (Sumpah Pemuda). Tahun 1945 adalah Proklamasi, bukan penciptaan lagu.`},
+{m:2,q:`Lirik "Marilah kita mendoa, Indonesia bahagia" pada lagu "Indonesia Raya" terdapat pada bait ke- ....`,
+ c:`tiga`,
+ d:[`satu`,`dua`,`empat`],
+ e:`Lirik tersebut berada pada bait ketiga (stanza 3) lagu Indonesia Raya versi lengkap. Lagu ini resminya terdiri atas tiga bait, sehingga tidak ada bait keempat.`},
+{m:2,q:`Fungsi utama bahasa Indonesia dalam pergaulan nasional adalah sebagai ....`,
+ c:`alat komunikasi dan pemersatu antarsuku bangsa`,
+ d:[`lambang kedaulatan dan kekuasaan pemerintahan negara`,`penanda status sosial seseorang`,`bahasa ilmu pengetahuan`],
+ e:`Bahasa Indonesia berfungsi sebagai alat komunikasi sekaligus pemersatu berbagai suku bangsa yang beragam. Ia bukan penanda status sosial maupun lambang kekuasaan.`},
+{m:2,q:`Sebagai falsafah dan ideologi nasional, Pancasila berperan sebagai identitas ....`,
+ c:`fundamental yang membedakan Indonesia dari negara lain`,
+ d:[`yang bersifat sementara dan bisa diganti kapan saja sesuai zaman`,`kedaerahan milik suku tertentu`,`ekonomi perdagangan global`],
+ e:`Pancasila adalah identitas fundamental: dasar negara, pandangan hidup, dan ciri khas yang membedakan Indonesia dari bangsa lain. Sifatnya mendasar dan tetap, bukan sementara.`},
+{m:2,q:`Identitas nasional dapat memperkuat hubungan internasional yang baik karena ....`,
+ c:`menumbuhkan rasa hormat dan saling pengertian antarnegara`,
+ d:[`menghapus seluruh perbedaan budaya yang ada di antara bangsa-bangsa`,`mengurangi kebutuhan simbol nasional`,`menyamakan ideologi semua negara`],
+ e:`Identitas nasional yang kuat menumbuhkan harga diri bangsa sehingga lahir rasa hormat dan saling pengertian antarnegara. Tujuannya bukan menghapus perbedaan, melainkan menghargai keberagaman.`},
+
+/* ---------- MODUL 3 ---------- */
+{m:3,q:`Secara etimologis, "demokrasi" berasal dari kata Yunani demos dan kratos yang berarti pemerintahan ....`,
+ c:`oleh rakyat`,
+ d:[`yang dijalankan oleh sekelompok kecil kaum bangsawan`,`oleh penguasa tunggal`,`oleh cendekiawan`],
+ e:`Demos (rakyat) + kratos (pemerintahan/kekuasaan) = pemerintahan oleh rakyat. Pemerintahan oleh bangsawan disebut aristokrasi, sedangkan oleh satu penguasa disebut monarki/otokrasi.`},
+{m:3,q:`Tokoh yang mendefinisikan demokrasi sebagai "pemerintahan dari rakyat, oleh rakyat, dan untuk rakyat" adalah ....`,
+ c:`Abraham Lincoln`,
+ d:[`Alexis de Tocqueville`,`Robert Dahl`,`Amartya Sen`],
+ e:`Rumusan terkenal "government of the people, by the people, for the people" dikemukakan Abraham Lincoln. Tocqueville, Dahl, dan Sen juga tokoh demokrasi, tetapi bukan pencetus kalimat ini.`},
+{m:3,q:`Menurut Robert Dahl, salah satu ciri prosedur demokrasi adalah ....`,
+ c:`adanya hak untuk menantang petahana`,
+ d:[`pembatasan kebebasan berekspresi demi menjaga stabilitas negara`,`pemusatan kekuasaan pada satu tangan`,`peniadaan partai politik`],
+ e:`Robert Dahl menekankan kontestasi dan partisipasi, termasuk hak menantang petahana, kebebasan berekspresi/berserikat, serta pemilu yang bebas dan adil. Pembatasan kebebasan justru ciri rezim non-demokratis.`},
+{m:3,q:`Dua dimensi utama prosedur demokrasi menurut Robert Dahl adalah ....`,
+ c:`kontestasi dan partisipasi`,
+ d:[`stabilitas politik dan keamanan nasional jangka panjang`,`sentralisasi dan birokratisasi`,`tradisi dan modernisasi`],
+ e:`Robert Dahl mengidentifikasi dua dimensi prosedur demokrasi: kontestasi (persaingan/oposisi) dan partisipasi (keterlibatan warga). Stabilitas dan keamanan bukan tolok ukur utama demokrasi prosedural.`},
+{m:3,q:`Bentuk demokrasi yang menambahkan perlindungan terhadap hak-hak sosial dan ekonomi rakyat disebut ....`,
+ c:`demokrasi sosial`,
+ d:[`demokrasi prosedural`,`demokrasi liberal`,`demokrasi terpimpin`],
+ e:`Demokrasi sosial memperluas demokrasi dengan menambahkan jaminan perlindungan hak sosial dan ekonomi. Demokrasi prosedural lebih menyoroti mekanisme (pemilu, kontestasi), sedangkan demokrasi terpimpin khas Orde Lama.`},
+{m:3,q:`Demokrasi dianggap penting bagi masyarakat karena ....`,
+ c:`memungkinkan warga negara turut menentukan arah kebijakan negara`,
+ d:[`memberi pemerintah kebebasan penuh untuk bertindak tanpa pengawasan`,`menghapus semua ikatan sosial`,`membenarkan rakyat menggulingkan pemerintah`],
+ e:`Demokrasi penting karena memberi warga kesempatan ikut menentukan arah kebijakan dan pemerintahan. Justru sebaliknya, demokrasi membatasi kesewenang-wenangan pemerintah, bukan membebaskannya.`},
+{m:3,q:`Demokrasi pertama kali muncul pada abad ke-5 SM di ....`,
+ c:`Athena`,
+ d:[`Romawi Kuno`,`Mesir Kuno`,`India Kuno`],
+ e:`Praktik demokrasi awal lahir di Athena (Yunani Kuno) pada abad ke-5 SM, dengan hak politik bagi warga laki-laki. Romawi kemudian mengembangkan unsur republik, tetapi demokrasi mula-mula muncul di Athena.`},
+{m:3,q:`Konsep "gelombang demokrasi" yang menjelaskan perkembangan demokrasi global dikemukakan oleh ....`,
+ c:`Samuel Huntington`,
+ d:[`Alexis de Tocqueville`,`Carole Pateman`,`Amartya Sen`],
+ e:`Samuel P. Huntington memperkenalkan teori "gelombang demokratisasi" (waves of democratization) yang menjelaskan pasang-surut demokrasi dunia dalam tiga gelombang besar.`},
+{m:3,q:`Salah satu dampak utama gelombang demokrasi (gelombang ketiga) adalah ....`,
+ c:`meningkatnya partisipasi politik masyarakat`,
+ d:[`bangkitnya kembali rezim-rezim otoritarianisme di banyak negara`,`terjadinya masa stagnasi politik`,`menguatnya kolonialisme`],
+ e:`Gelombang ketiga demokratisasi mendorong runtuhnya banyak rezim otoriter dan meningkatnya partisipasi publik. Dampaknya adalah menguatnya demokrasi, bukan bangkitnya otoritarianisme.`},
+{m:3,q:`Karakteristik utama Demokrasi Terpimpin pada masa Orde Lama adalah ....`,
+ c:`sentralisasi kekuasaan di tangan pemimpin`,
+ d:[`adanya sistem multipartai yang kuat dengan kompetisi politik terbuka`,`kebebasan politik yang luas`,`partisipasi rakyat yang tinggi`],
+ e:`Demokrasi Terpimpin ditandai sentralisasi kekuasaan dan nasionalisme yang kuat di bawah Presiden. Justru kebebasan dan kompetisi politik terbuka dibatasi pada masa ini.`},
+{m:3,q:`Pada masa Orde Baru, sistem politik Indonesia ditandai oleh ....`,
+ c:`rezim otoriter yang masih melibatkan peran militer dalam politik`,
+ d:[`pemerintahan parlementer yang sangat liberal dan terbuka`,`demokrasi sosial yang inklusif`,`sistem kerajaan absolut`],
+ e:`Orde Baru di bawah Soeharto bercirikan rezim otoriter dengan keterlibatan militer (dwifungsi ABRI) dalam politik. Bukan pemerintahan parlementer liberal.`},
+{m:3,q:`Presiden Soeharto mengundurkan diri pada tahun 1998 setelah mendapat tekanan dari ....`,
+ c:`gerakan reformasi`,
+ d:[`Konferensi Tingkat Tinggi Gerakan Non-Blok`,`Konferensi Asia Afrika`,`Revolusi Nasional`],
+ e:`Pada Mei 1998 Soeharto mundur akibat tekanan kuat Gerakan Reformasi (demonstrasi mahasiswa dan rakyat), menandai awal era Reformasi. KAA dan Non-Blok adalah forum internasional, tak terkait pengunduran dirinya.`},
+{m:3,q:`Salah satu hasil reformasi politik setelah jatuhnya rezim Soeharto adalah ....`,
+ c:`penguatan pemberantasan korupsi`,
+ d:[`pemusatan kembali seluruh kekuasaan ke pemerintah pusat`,`pembatasan kebebasan pribadi`,`penguatan kekuasaan militer`],
+ e:`Reformasi melahirkan Komnas HAM, KPK, dan desentralisasi, serta memperkuat partisipasi publik dan pemberantasan korupsi. Arahnya membatasi sentralisasi dan peran militer, bukan menguatkannya.`},
+{m:3,q:`Pemberian kewenangan yang lebih luas kepada daerah dalam reformasi politik dikenal dengan istilah ....`,
+ c:`desentralisasi`,
+ d:[`sentralisasi`,`nasionalisasi`,`konsentrasi`],
+ e:`Desentralisasi memberi kewenangan lebih besar kepada daerah (otonomi daerah, pemekaran wilayah). Lawannya adalah sentralisasi, yaitu pemusatan kewenangan di pusat.`},
+{m:3,q:`Lembaga yang dibentuk pada masa reformasi untuk menegakkan dan melindungi hak asasi manusia adalah ....`,
+ c:`Komisi Nasional Hak Asasi Manusia (Komnas HAM)`,
+ d:[`Komisi Pemilihan Umum (KPU)`,`Mahkamah Konstitusi (MK)`,`Dewan Perwakilan Daerah (DPD)`],
+ e:`Komnas HAM dibentuk untuk menegakkan dan melindungi HAM. KPU mengurus pemilu, MK menguji UU terhadap UUD, dan DPD mewakili daerah — bukan lembaga khusus HAM.`},
+{m:3,q:`Hak asasi manusia (HAM) di Indonesia secara khusus diatur dalam ....`,
+ c:`UU Nomor 39 Tahun 1999`,
+ d:[`UU Nomor 12 Tahun 2006`,`UU Nomor 20 Tahun 2003`,`UU Nomor 32 Tahun 2004`],
+ e:`UU No. 39 Tahun 1999 adalah undang-undang pokok tentang HAM di Indonesia. UU No. 12/2006 tentang Kewarganegaraan, UU No. 20/2003 tentang Pendidikan, dan UU No. 32/2004 tentang Pemerintahan Daerah.`},
+{m:3,q:`Hak asasi manusia pada dasarnya bersifat ....`,
+ c:`universal dan melekat pada setiap manusia sejak lahir`,
+ d:[`hanya diberikan negara kepada warga negara yang berjasa`,`dimiliki pejabat saja`,`dapat diperjualbelikan`],
+ e:`HAM bersifat universal dan kodrati, melekat pada setiap manusia sejak lahir sebagai anugerah Tuhan. Karena itu HAM bukan pemberian negara dan tidak bisa diperjualbelikan.`},
+{m:3,q:`Pengadilan khusus yang menangani pelanggaran HAM berat di Indonesia diatur dalam ....`,
+ c:`UU Nomor 26 Tahun 2000`,
+ d:[`UU Nomor 39 Tahun 1999`,`UU Nomor 8 Tahun 1981`,`UU Nomor 48 Tahun 2009`],
+ e:`UU No. 26 Tahun 2000 membentuk Pengadilan HAM untuk mengadili pelanggaran HAM berat (genosida dan kejahatan kemanusiaan). UU No. 39/1999 mengatur HAM secara umum, bukan pengadilannya.`},
+
+/* ---------- MODUL 4 ---------- */
+{m:4,q:`Max Weber mendefinisikan negara sebagai ....`,
+ c:`komunitas yang memonopoli kekuatan fisik yang sah dalam suatu wilayah`,
+ d:[`alat untuk melindungi hak-hak asasi manusia`,`ruang politik penjamin kebebasan`,`wadah kebaikan bersama`],
+ e:`Menurut Max Weber, negara adalah komunitas manusia yang memonopoli penggunaan kekuatan fisik yang sah (legitimate) dalam suatu wilayah. Definisi "pelindung HAM" adalah pandangan John Locke, bukan Weber.`},
+{m:4,q:`Tokoh yang memandang negara sebagai hasil kontrak sosial antara warga negara dan pemerintah adalah ....`,
+ c:`Thomas Hobbes`,
+ d:[`Max Weber`,`Aristoteles`,`Hannah Arendt`],
+ e:`Thomas Hobbes (dalam Leviathan) menjelaskan negara sebagai kontrak sosial: warga menyerahkan sebagian hak demi keamanan dan ketertiban. Weber menyoroti monopoli kekuatan, Aristoteles menyoroti kebaikan bersama.`},
+{m:4,q:`John Locke berpendapat bahwa negara pada hakikatnya adalah ....`,
+ c:`alat untuk melindungi hak-hak asasi manusia`,
+ d:[`lembaga yang mengutamakan stabilitas kekuasaan di atas pertimbangan moral`,`pemilik supremasi hukum`,`perekat nilai masyarakat`],
+ e:`John Locke memandang negara sebagai alat untuk melindungi hak asasi manusia (hidup, kebebasan, dan milik). Pandangan "stabilitas di atas moral" justru milik Machiavelli.`},
+{m:4,q:`Aristoteles memandang negara sebagai ....`,
+ c:`komunitas politik yang bertujuan mencapai kebaikan bersama`,
+ d:[`alat penindasan yang digunakan kelas penguasa terhadap rakyat`,`monopoli kekuatan fisik sah`,`hasil kontrak demi keamanan`],
+ e:`Aristoteles menyebut negara (polis) sebagai komunitas politik yang bertujuan mewujudkan kebaikan bersama (common good). Pandangan "alat penindasan kelas" justru ciri pemikiran Marxisme.`},
+{m:4,q:`Tokoh yang menekankan bahwa stabilitas dan tujuan negara lebih penting daripada moralitas adalah ....`,
+ c:`Niccolò Machiavelli`,
+ d:[`John Locke`,`Emile Durkheim`,`Jean-Jacques Rousseau`],
+ e:`Machiavelli (dalam Il Principe) berpendapat bahwa stabilitas dan tujuan negara dapat mengesampingkan pertimbangan moral. Locke justru menekankan perlindungan hak, kebalikan dari Machiavelli.`},
+{m:4,q:`Pemikir yang menekankan kedaulatan rakyat sebagai dasar pembentukan negara adalah ....`,
+ c:`Jean-Jacques Rousseau`,
+ d:[`Niccolò Machiavelli`,`Georg Jellinek`,`Max Weber`],
+ e:`Rousseau dalam "Du Contrat Social" menekankan kedaulatan rakyat (kehendak umum) sebagai sumber kekuasaan negara. Jellinek menyoroti supremasi hukum, Weber menyoroti monopoli kekuatan.`},
+{m:4,q:`Georg Jellinek menggambarkan negara sebagai entitas yang memiliki ....`,
+ c:`supremasi dalam pelaksanaan hukum`,
+ d:[`kekuatan ekonomi yang paling dominan di kawasan`,`jumlah penduduk besar`,`wilayah amat luas`],
+ e:`Jellinek menekankan negara sebagai entitas dengan supremasi (kedaulatan) dalam pembuatan dan pelaksanaan hukum. Luas wilayah atau jumlah penduduk bukan inti definisinya.`},
+{m:4,q:`Menurut Trias Politica Montesquieu, kekuasaan untuk membuat undang-undang berada pada lembaga ....`,
+ c:`legislatif`,
+ d:[`eksekutif`,`yudikatif`,`federatif`],
+ e:`Montesquieu membagi kekuasaan menjadi legislatif (membuat UU), eksekutif (melaksanakan UU), dan yudikatif (mengadili). Maka pembuatan UU adalah ranah legislatif.`},
+{m:4,q:`Kekuasaan yudikatif dalam konsep Trias Politica berfungsi untuk ....`,
+ c:`mengadili pelanggaran terhadap undang-undang`,
+ d:[`menyusun dan menetapkan anggaran belanja negara`,`membuat undang-undang`,`melaksanakan undang-undang`],
+ e:`Kekuasaan yudikatif (kehakiman) bertugas mengadili dan menegakkan undang-undang. Membuat UU adalah tugas legislatif, melaksanakannya tugas eksekutif.`},
+{m:4,q:`Negara hukum (rechtsstaat) pada hakikatnya adalah negara yang ....`,
+ c:`penyelenggaraan kekuasaannya tunduk pada hukum`,
+ d:[`pemerintahnya berada di atas hukum dan tak dapat diadili`,`tidak butuh aturan tertulis`,`dikuasai militer`],
+ e:`Dalam negara hukum, segala penyelenggaraan kekuasaan didasarkan dan tunduk pada hukum, bukan kehendak penguasa. Jika pemerintah berada di atas hukum, itu bukan negara hukum.`},
+{m:4,q:`Konstitusi berkedudukan sebagai ....`,
+ c:`hukum dasar (fundamental law) suatu negara`,
+ d:[`aturan teknis pelaksanaan kegiatan pemerintahan sehari-hari`,`kebijakan sementara yang mudah diganti`,`pedoman internal partai`],
+ e:`Konstitusi adalah hukum dasar/fundamental (staatsgrundgesetz), sumber norma tertinggi dalam bernegara. Ia bukan aturan teknis harian ataupun pedoman partai.`},
+{m:4,q:`Konstitusi yang tidak tersusun dalam satu naskah dokumen tertulis disebut konstitusi ....`,
+ c:`tidak tertulis`,
+ d:[`tertulis`,`fleksibel`,`rigid`],
+ e:`Konstitusi tidak tertulis tidak dikodifikasi dalam satu dokumen, melainkan tersebar dalam konvensi dan kebiasaan ketatanegaraan (contoh: Inggris).`},
+{m:4,q:`Negara yang pertama kali menyusun konstitusi tertulis dalam satu dokumen adalah ....`,
+ c:`Amerika Serikat`,
+ d:[`Inggris`,`Prancis`,`Jerman`],
+ e:`Amerika Serikat (1787) dikenal sebagai negara pertama yang memiliki konstitusi tertulis dalam satu naskah. Inggris justru memakai konstitusi yang tidak tertulis.`},
+{m:4,q:`Salah satu alasan utama dilakukannya perubahan (amandemen) UUD 1945 adalah untuk ....`,
+ c:`membatasi kekuasaan presiden`,
+ d:[`mengembalikan dwifungsi dan kekuasaan militer dalam pemerintahan`,`menghapus Mahkamah Konstitusi`,`memperkuat sistem parlementer`],
+ e:`Amandemen UUD 1945 antara lain bertujuan membatasi kekuasaan presiden, memperkuat HAM, dan menyeimbangkan kekuasaan antarlembaga (checks and balances). Justru peran militer dikurangi, bukan dikembalikan.`},
+{m:4,q:`Perubahan UUD 1945 dilakukan melalui adendum, artinya naskah perubahan ....`,
+ c:`tetap melekat tetapi terpisah dari naskah asli`,
+ d:[`disisipkan di antara paragraf naskah asli sehingga menyatu utuh`,`menggantikan seluruh naskah asli`,`menghapus naskah asli`],
+ e:`Sistem adendum berarti naskah asli UUD 1945 tetap utuh dan hasil perubahan diletakkan terpisah sebagai lampiran/tambahan. Jadi naskah asli tidak dihapus atau disisipi.`},
+{m:4,q:`Lembaga yang berwenang melakukan penuntutan dalam sistem peradilan pidana Indonesia adalah ....`,
+ c:`kejaksaan`,
+ d:[`lembaga pemasyarakatan`,`kepolisian`,`advokat`],
+ e:`Kejaksaan berwenang melakukan penuntutan di pengadilan. Kepolisian bertugas menyelidik/menyidik, advokat mendampingi terdakwa, dan lembaga pemasyarakatan membina narapidana.`},
+{m:4,q:`Lembaga negara yang memegang kekuasaan kehakiman tertinggi di Indonesia adalah ....`,
+ c:`Mahkamah Agung`,
+ d:[`Dewan Perwakilan Rakyat`,`Kejaksaan Agung`,`Kepolisian RI`],
+ e:`Kekuasaan kehakiman dijalankan oleh Mahkamah Agung beserta badan peradilan di bawahnya, serta Mahkamah Konstitusi. DPR adalah lembaga legislatif, bukan yudikatif.`},
+
+/* ---------- MODUL 5 ---------- */
+{m:5,q:`Integrasi nasional adalah ....`,
+ c:`usaha memperkokoh persatuan dan kesatuan dalam suatu negara yang beragam`,
+ d:[`upaya menyeragamkan seluruh budaya daerah menjadi satu budaya nasional`,`pemisahan antarkelompok etnis`,`penyerahan wewenang ke daerah`],
+ e:`Integrasi nasional adalah upaya memperkuat persatuan dan kesatuan bangsa dengan mengatasi perbedaan suku, agama, budaya, dan bahasa. Tujuannya bukan menyeragamkan budaya, melainkan menyatukan dalam keberagaman.`},
+{m:5,q:`Tujuan utama integrasi nasional adalah ....`,
+ c:`menciptakan ikatan kuat antarkelompok agar hidup harmonis`,
+ d:[`menambah sebanyak mungkin keragaman budaya baru di tengah masyarakat`,`memisahkan kelompok suku bangsa`,`menghapus seluruh perbedaan`],
+ e:`Integrasi nasional bertujuan menciptakan ikatan kuat antarkelompok agar hidup harmonis dalam satu kesatuan. Keragaman adalah kenyataan yang dirangkul, bukan sesuatu yang perlu ditambah-tambah.`},
+{m:5,q:`Berikut ini yang BUKAN merupakan tujuan integrasi nasional adalah ....`,
+ c:`meningkatkan keragaman budaya sebanyak-banyaknya`,
+ d:[`menjaga stabilitas, perdamaian, dan keamanan dalam negeri`,`mendorong pembangunan negara`,`memperkuat persatuan`],
+ e:`Tujuan integrasi adalah persatuan, stabilitas, dan pembangunan. "Meningkatkan keragaman" bukan tujuan, karena keragaman sudah ada dan justru dirangkul, bukan diperbanyak.`},
+{m:5,q:`Toleransi dalam konteks integrasi nasional berarti ....`,
+ c:`menghormati dan menerima perbedaan pandangan serta kepercayaan`,
+ d:[`menghindari semua bentuk interaksi dengan kelompok yang berbeda budaya`,`menolak setiap perbedaan`,`menyeragamkan keyakinan`],
+ e:`Toleransi adalah sikap menghormati dan menerima perbedaan pandangan, keyakinan, dan budaya demi keharmonisan. Menghindari interaksi atau menyeragamkan keyakinan bertentangan dengan makna toleransi.`},
+{m:5,q:`Peran media dalam mendukung integrasi nasional adalah ....`,
+ c:`menyebarkan informasi yang mendukung toleransi terhadap keberagaman`,
+ d:[`mempertahankan isolasi dan jarak antarkelompok suku bangsa`,`memperbesar konflik antarbudaya`,`menjauhkan dari keberagaman`],
+ e:`Media berperan menyebarluaskan informasi yang menumbuhkan pemahaman dan toleransi terhadap keberagaman. Bila media memperbesar konflik atau isolasi, justru merusak integrasi.`},
+{m:5,q:`Semboyan "Bhinneka Tunggal Ika" dalam konteks integrasi nasional berarti ....`,
+ c:`berbeda-beda tetapi tetap satu`,
+ d:[`seluruh rakyat wajib menganut satu agama dan satu budaya`,`berbeda dan tak bisa disatukan`,`satu bangsa satu bahasa`],
+ e:`"Bhinneka Tunggal Ika" bermakna berbeda-beda (suku, agama, budaya) tetapi tetap satu kesatuan bangsa. Maknanya menghargai perbedaan, bukan memaksa keseragaman.`},
+{m:5,q:`Manfaat pendidikan multikultural dalam mendukung integrasi nasional adalah ....`,
+ c:`mengajarkan toleransi dan pemahaman terhadap berbagai budaya`,
+ d:[`menanamkan sikap menjauhi masyarakat yang berbeda latar budaya`,`memperbesar konflik antarkelompok`,`mempertahankan isolasi antarsuku`],
+ e:`Pendidikan multikultural menumbuhkan sikap toleran dan pemahaman terhadap keberagaman sehingga memperkuat integrasi. Tujuannya mendekatkan, bukan menjauhkan antarkelompok.`},
+{m:5,q:`"Gotong royong" dalam konteks integrasi nasional bermakna ....`,
+ c:`budaya saling membantu untuk mencapai tujuan bersama`,
+ d:[`pembagian kewenangan secara penuh kepada masing-masing pemerintah daerah`,`pemusatan kekuasaan di pusat`,`persaingan antarsuku`],
+ e:`Gotong royong adalah budaya kerja sama dan saling membantu yang memperkuat solidaritas dan integrasi bangsa. Ia bukan urusan pembagian kewenangan pemerintahan.`},
+{m:5,q:`Pemahaman tentang sejarah nasional penting bagi integrasi nasional karena ....`,
+ c:`memupuk rasa cinta tanah air dan identitas nasional`,
+ d:[`menghidupkan kembali dendam dan konflik lama antarkelompok masyarakat`,`membuat orang melupakan akar budaya`,`memisahkan kelompok`],
+ e:`Sejarah perjuangan bersama menumbuhkan cinta tanah air dan memperkuat identitas yang menyatukan bangsa. Sejarah dipakai untuk mempersatukan, bukan menghidupkan konflik lama.`},
+{m:5,q:`Perbedaan antara integrasi nasional dan desentralisasi adalah ....`,
+ c:`integrasi memperkuat persatuan, desentralisasi memberi kewenangan ke daerah`,
+ d:[`keduanya pada dasarnya memiliki makna dan tujuan yang persis sama`,`integrasi memisahkan, desentralisasi menyatukan`,`keduanya untuk pusat`],
+ e:`Integrasi nasional adalah usaha memperkuat persatuan, sedangkan desentralisasi adalah penyerahan sebagian kewenangan dari pusat ke daerah. Keduanya berbeda makna, bukan sama.`},
+{m:5,q:`Peran keragaman budaya dalam integrasi nasional adalah ....`,
+ c:`memperkuat persatuan dengan merangkul keberagaman sebagai kekayaan`,
+ d:[`menjadi sumber konflik dan ketidakamanan yang menghambat pembangunan`,`menghambat pembangunan nasional`,`tidak berdampak apa pun`],
+ e:`Bila dikelola dengan toleransi, keragaman budaya justru memperkaya dan memperkuat persatuan bangsa. Konflik muncul bukan karena keragamannya, melainkan karena pengelolaan yang buruk.`},
+{m:5,q:`Wawasan Nusantara adalah cara pandang bangsa Indonesia tentang diri dan lingkungannya yang berlandaskan ....`,
+ c:`Pancasila dan UUD 1945`,
+ d:[`paham liberalisme dan kapitalisme negara-negara maju`,`sosialisme dan komunisme`,`feodalisme dan kolonialisme`],
+ e:`Wawasan Nusantara adalah cara pandang bangsa atas diri dan lingkungannya berdasarkan Pancasila dan UUD 1945, mengutamakan persatuan dan kesatuan wilayah.`},
+{m:5,q:`Konsepsi Wawasan Nusantara memandang wilayah Indonesia (darat, laut, dan udara) sebagai ....`,
+ c:`satu kesatuan yang utuh dan tidak terpisahkan`,
+ d:[`kumpulan pulau yang berdiri sendiri-sendiri dan terpisah oleh lautan`,`milik masing-masing daerah otonom`,`wilayah daratan saja`],
+ e:`Wawasan Nusantara memandang seluruh wilayah (darat, laut, udara) sebagai satu kesatuan politik, ekonomi, sosial budaya, dan pertahanan-keamanan. Laut bukan pemisah, melainkan penghubung antarpulau.`},
+{m:5,q:`Deklarasi Djuanda 1957 yang menjadi dasar Wawasan Nusantara menegaskan bahwa ....`,
+ c:`laut di antara pulau-pulau Indonesia adalah bagian wilayah kesatuan negara`,
+ d:[`setiap pulau besar berhak menentukan nasibnya menjadi negara sendiri`,`laut bebas milik semua negara`,`wilayah RI hanya daratan`],
+ e:`Deklarasi Djuanda (13 Desember 1957) menyatakan laut di antara dan sekitar pulau-pulau Indonesia adalah satu kesatuan wilayah NKRI (konsep negara kepulauan). Bukan laut bebas atau wilayah daratan semata.`},
+
+/* ---------- MODUL 6 ---------- */
+{m:6,q:`Secara etimologis, istilah "globalisasi" berasal dari kata ....`,
+ c:`globe yang berarti bola dunia`,
+ d:[`globalis, yaitu sebutan bagi penganut paham mendunia tanpa batas`,`global village modern`,`globe artinya perdagangan`],
+ e:`Globalisasi berasal dari kata "globe" (bola dunia/peta dunia) yang melahirkan istilah "global" (mendunia), lalu "globalisasi" (proses mendunia). Bukan dari kata globalis ataupun global village.`},
+{m:6,q:`Pengertian globalisasi yang paling tepat adalah ....`,
+ c:`proses integrasi dan interkoneksi antarnegara, budaya, dan masyarakat dunia`,
+ d:[`proses suatu negara mengisolasi diri dari segala interaksi internasional`,`pembatasan pertukaran budaya`,`terbentuknya negara-negara baru`],
+ e:`Globalisasi adalah proses integrasi dan interkoneksi antarnegara, pasar, budaya, dan individu yang melampaui batas wilayah. Ia kebalikan dari isolasi atau pembatasan antarbangsa.`},
+{m:6,q:`Faktor utama yang mendorong percepatan globalisasi adalah ....`,
+ c:`perkembangan teknologi informasi dan transportasi`,
+ d:[`meningkatnya jumlah konflik dan peperangan antarnegara di dunia`,`menguatnya batas wilayah negara`,`menurunnya perdagangan dunia`],
+ e:`Globalisasi dipercepat oleh kemajuan teknologi informasi dan transportasi yang memudahkan komunikasi, perdagangan, dan mobilitas. Konflik atau penguatan batas wilayah justru menghambatnya.`},
+{m:6,q:`Peran utama teknologi informasi dalam globalisasi adalah ....`,
+ c:`memfasilitasi komunikasi dan pertukaran informasi secara cepat dan luas`,
+ d:[`memperkuat isolasi setiap negara dari pergaulan dunia internasional`,`membatasi pertukaran budaya`,`menghambat ekonomi global`],
+ e:`Teknologi informasi mempercepat dan memperluas komunikasi serta pertukaran informasi, ide, dan budaya antarbangsa. Perannya membuka, bukan mengisolasi.`},
+{m:6,q:`Dampak positif globalisasi di bidang ekonomi adalah ....`,
+ c:`meningkatnya akses ke pasar global dan pertumbuhan ekonomi`,
+ d:[`menurunnya lapangan kerja dan melemahnya seluruh perekonomian dunia`,`berkurangnya inovasi teknologi`,`menyempitnya perdagangan`],
+ e:`Di bidang ekonomi, globalisasi membuka akses pasar global, memperluas perdagangan, dan mempercepat pertumbuhan ekonomi. Penurunan lapangan kerja/ekonomi adalah gambaran dampak negatif, bukan positif.`},
+{m:6,q:`Dampak negatif globalisasi terhadap budaya lokal dikenal dengan istilah ....`,
+ c:`homogenisasi budaya`,
+ d:[`revitalisasi budaya`,`diversifikasi budaya`,`akulturasi budaya`],
+ e:`Homogenisasi budaya adalah tergesernya budaya lokal oleh budaya global yang dominan sehingga keunikan lokal memudar. Revitalisasi justru menghidupkan kembali budaya lokal.`},
+{m:6,q:`"Homogenisasi budaya" dalam konteks globalisasi berarti ....`,
+ c:`hilangnya keunikan budaya lokal akibat budaya global yang dominan`,
+ d:[`semakin beragam dan berkembangnya berbagai budaya lokal di masyarakat`,`penghargaan pada budaya tradisional`,`penguatan identitas daerah`],
+ e:`Homogenisasi budaya menyeragamkan budaya secara global sehingga ciri khas budaya lokal terancam hilang. Ia kebalikan dari makin beragamnya atau menguatnya budaya lokal.`},
+{m:6,q:`Pandangan masyarakat terhadap globalisasi dapat bervariasi karena ....`,
+ c:`bergantung pada konteks budaya, ekonomi, dan politik tiap negara`,
+ d:[`pandangan terhadap globalisasi selalu positif dan sama di seluruh dunia`,`tidak pernah berbeda di mana pun`,`sama di semua lapisan`],
+ e:`Penilaian terhadap globalisasi beragam, tergantung konteks budaya, ekonomi, dan politik masing-masing. Karena itu pandangannya tidak mungkin selalu sama di seluruh dunia.`},
+{m:6,q:`Contoh nyata dampak globalisasi dalam kehidupan sehari-hari adalah ....`,
+ c:`berkomunikasi dengan orang dari berbagai negara melalui media sosial`,
+ d:[`membatasi diri hanya memakai produk yang berasal dari dalam negeri`,`menutup seluruh perdagangan luar negeri`,`bergantung penuh pada produk lokal`],
+ e:`Salah satu contoh nyata globalisasi adalah mudahnya berkomunikasi lintas negara lewat internet dan media sosial. Membatasi diri pada produk lokal justru menolak arus globalisasi.`},
+{m:6,q:`Langkah bijak bangsa Indonesia dalam menghadapi dampak negatif globalisasi adalah ....`,
+ c:`memperkuat identitas dan budaya lokal`,
+ d:[`menyebarkan budaya global seluas mungkin dan meninggalkan budaya sendiri`,`menambah ketergantungan ekonomi global`,`mengurangi produksi pangan lokal`],
+ e:`Memperkuat identitas dan budaya lokal membantu bangsa menyaring pengaruh negatif globalisasi secara bijak dan berimbang. Meninggalkan budaya sendiri justru memperburuk dampak negatif.`},
+{m:6,q:`Penguatan identitas budaya lokal penting dalam menghadapi globalisasi karena ....`,
+ c:`mencegah hilangnya keunikan budaya Indonesia`,
+ d:[`mendorong terjadinya homogenisasi budaya global secara lebih cepat`,`menghilangkan keunikan budaya lokal`,`membuat bergantung pada budaya asing`],
+ e:`Identitas budaya lokal yang kuat menjaga jati diri bangsa dan mencegah lunturnya keunikan budaya di tengah arus globalisasi. Justru sebaliknya, melemahkannya akan mempercepat homogenisasi.`},
+{m:6,q:`Ketahanan nasional adalah kondisi dinamis bangsa yang berisi keuletan dan ketangguhan untuk ....`,
+ c:`menghadapi ancaman, tantangan, hambatan, dan gangguan (ATHG)`,
+ d:[`menyerang dan menguasai wilayah negara-negara tetangga yang dianggap lemah`,`menutup diri dari dunia luar`,`memenangi setiap perang`],
+ e:`Ketahanan nasional adalah kondisi dinamis berisi keuletan dan ketangguhan menghadapi ATHG (ancaman, tantangan, hambatan, gangguan) demi kelangsungan hidup bangsa. Sifatnya bertahan, bukan menyerang.`},
+{m:6,q:`Konsepsi ketahanan nasional Indonesia digambarkan melalui model ....`,
+ c:`Astagatra (Trigatra dan Pancagatra)`,
+ d:[`Tri Koro Dharmo`,`Catur Dharma`,`Panca Usaha`],
+ e:`Ketahanan nasional dikonsep dalam Astagatra: gabungan Trigatra (aspek alamiah) dan Pancagatra (aspek sosial). Istilah lain pada pilihan bukan model ketahanan nasional.`},
+{m:6,q:`Aspek Trigatra dalam ketahanan nasional meliputi ....`,
+ c:`kondisi geografis, sumber daya alam, dan kependudukan`,
+ d:[`ideologi, politik, ekonomi, sosial budaya, dan pertahanan-keamanan`,`darat, laut, dan udara`,`agama, hukum, dan adat`],
+ e:`Trigatra (aspek alamiah) terdiri atas posisi/kondisi geografis, kekayaan sumber daya alam, dan keadaan kependudukan. Adapun ideologi-politik-ekonomi-sosbud-hankam adalah Pancagatra.`},
+{m:6,q:`Aspek Pancagatra dalam ketahanan nasional meliputi ....`,
+ c:`ideologi, politik, ekonomi, sosial budaya, dan pertahanan-keamanan`,
+ d:[`posisi geografis, kekayaan sumber daya alam, dan keadaan kependudukan`,`darat, laut, dan udara`,`legislatif, eksekutif, yudikatif`],
+ e:`Pancagatra (aspek sosial) mencakup ideologi, politik, ekonomi, sosial budaya, dan hankam (ipoleksosbudhankam). Geografi-SDA-demografi adalah Trigatra, bukan Pancagatra.`},
+{m:6,q:`Sikap dan tindakan warga negara yang dilandasi cinta tanah air untuk menjaga kedaulatan NKRI disebut ....`,
+ c:`bela negara`,
+ d:[`mobilisasi massa`,`unjuk rasa`,`boikot nasional`],
+ e:`Bela negara adalah sikap dan tindakan warga negara yang dilandasi kecintaan pada tanah air untuk menjaga kedaulatan dan keutuhan NKRI dari berbagai ancaman.`},
+];
+
+/* ====== RINGKASAN MATERI ====== */
+const SUM={
+1:['PKn membentuk warga negara yang cerdas, terampil, dan bertanggung jawab sesuai Pancasila & UUD 1945.',
+   'Melatih peran warga negara di bidang politik, ekonomi, sosial budaya, dan pertahanan-keamanan (hankam).',
+   'Pendekatan holistik-eklektis: perenialisme (nilai luhur Pancasila/UUD 1945), esensialisme (disiplin keilmuan politik), progresivisme (pengalaman belajar), rekonstruksionisme (kontribusi pada masyarakat).',
+   'Di perguruan tinggi: dua misi → pengembangan keilmuan & pengembangan profesional.',
+   'Orde Lama: Manipol/USDEK, Demokrasi Terpimpin, mapel kewarganegaraan 1957, buku "Manusia dan Masyarakat Baru Indonesia".',
+   'Orde Baru: Pancasila sebagai ideologi, penataran P4 → pembelajaran kaku & indoktrinatif.',
+   'Reformasi: pembentukan karakter warga negara demokratis, sadar hak & kewajiban, bela negara aktif.'],
+2:['Negara: organisasi politik berkuasa mengatur masyarakat. Unsur (Konvensi Montevideo): penduduk tetap, wilayah, pemerintah, kemampuan berhubungan dengan negara lain.',
+   'Warga negara: anggota negara dengan hak & kewajiban. Kewarganegaraan: hubungan hukum individu–negara.',
+   'UU No. 12 Tahun 2006: kewarganegaraan tunggal & ganda terbatas; naturalisasi untuk orang asing.',
+   'Hak (UUD 1945): sama di hadapan hukum, pekerjaan layak, bela negara, berserikat, beragama, pendidikan, kesejahteraan & keadilan sosial. Kewajiban: taat hukum, bela negara, ikut keamanan, pendidikan dasar.',
+   'Identitas nasional = jati diri bangsa (budaya, bahasa, agama, cita-cita); dibentuk faktor sejarah, budaya, geografis, tekad bersatu.',
+   'Simbol: Garuda Pancasila (bulu 17-8-19-45), Bahasa Indonesia (pemersatu), Indonesia Raya (W.R. Supratman, 1928), Bhinneka Tunggal Ika (semboyan), Pancasila (identitas fundamental).'],
+3:['Demokrasi (demos + kratos) = pemerintahan oleh rakyat. Definisi populer: dari, oleh, untuk rakyat (Abraham Lincoln).',
+   'Jenis: prosedural (Robert Dahl: kontestasi & partisipasi), liberal, dan sosial (+ hak sosial-ekonomi).',
+   'Sejarah: Athena (abad 5 SM) → Romawi → Revolusi Amerika & Prancis → gelombang demokrasi (Samuel Huntington).',
+   'Demokrasi Indonesia: Orde Lama (Demokrasi Terpimpin, sentralisasi) → Orde Baru (otoriter, peran militer) → Reformasi 1998 (Gerakan Reformasi, desentralisasi, Komnas HAM, KPK).',
+   'HAM: hak kodrati & universal, melekat sejak lahir. Diatur UU No. 39 Tahun 1999; Pengadilan HAM diatur UU No. 26 Tahun 2000.'],
+4:['Definisi negara para tokoh: Max Weber (monopoli kekuatan fisik sah), Hobbes (kontrak sosial), Locke (pelindung HAM), Aristoteles (kebaikan bersama), Jellinek (supremasi hukum), Rousseau (kedaulatan rakyat), Machiavelli (stabilitas > moralitas).',
+   'Trias Politica (Montesquieu): legislatif (membuat UU), eksekutif (melaksanakan), yudikatif (mengadili).',
+   'Negara hukum: penyelenggaraan kekuasaan tunduk pada hukum.',
+   'Konstitusi: hukum dasar/fundamental (staatsgrundgesetz). Tertulis (AS pertama, 1787) & tidak tertulis (Inggris).',
+   'UUD 1945 diubah lewat adendum (naskah asli tetap utuh): membatasi kekuasaan presiden & memperkuat HAM.',
+   'Penegak hukum: kepolisian (penyidik), kejaksaan (penuntut), pengadilan/MA (mengadili), KPK, advokat.'],
+5:['Integrasi nasional: upaya memperkokoh persatuan & kesatuan di tengah keragaman suku, agama, budaya, bahasa.',
+   'Tujuan: ikatan kuat antarkelompok, stabilitas, perdamaian, pembangunan — bukan menambah keragaman atau memisahkan.',
+   'Komponen: toleransi, pendidikan multikultural, gotong royong, keadilan sosial, peran media, sejarah & identitas bersama.',
+   'Bhinneka Tunggal Ika: berbeda-beda tetapi tetap satu. Beda dengan desentralisasi (penyerahan kewenangan pusat → daerah).',
+   'Wawasan Nusantara: cara pandang bangsa atas diri & lingkungannya (Pancasila & UUD 1945); wilayah darat-laut-udara satu kesatuan (Deklarasi Djuanda 1957).'],
+6:['Globalisasi (dari "globe"): proses mendunia; integrasi & interkoneksi antarnegara, pasar, budaya, masyarakat.',
+   'Pendorong utama: teknologi informasi & transportasi.',
+   'Dampak positif: akses pasar global, pertumbuhan ekonomi, pertukaran info/budaya. Negatif: homogenisasi budaya (budaya lokal tergeser).',
+   'Sikap bijak: memperkuat identitas & budaya lokal, selektif dan berimbang.',
+   'Ketahanan nasional: kondisi dinamis berisi keuletan & ketangguhan menghadapi ATHG. Model Astagatra = Trigatra (geografi, SDA, demografi) + Pancagatra (ideologi, politik, ekonomi, sosial budaya, hankam).',
+   'Bela negara: sikap & tindakan cinta tanah air untuk menjaga kedaulatan NKRI.'],
+};
+
+/* ====== STATE ====== */
+const state={mode:'belajar',modules:[1,2,3,4,5,6],count:20,queue:[],idx:0};
+
+/* ====== UTIL ====== */
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+const LETTERS=['A','B','C','D'];
+
+/* ====== SETUP HOME ====== */
+function buildHome(){
+  // module chips
+  const mc=$('modChips'); mc.innerHTML='';
+  for(let m=1;m<=6;m++){
+    const c=document.createElement('div');
+    c.className='chip on'; c.dataset.m=m;
+    c.textContent=MODS[m].emo+' '+m+'. '+MODS[m].name;
+    c.onclick=()=>{c.classList.toggle('on');
+      state.modules=[...mc.querySelectorAll('.chip.on')].map(x=>+x.dataset.m);
+      if(!state.modules.length){c.classList.add('on');state.modules=[m];}
+      refreshCount();};
+    mc.appendChild(c);
+  }
+  // count chips
+  const cc=$('countChips'); cc.innerHTML='';
+  [10,20,30,'Semua'].forEach(n=>{
+    const c=document.createElement('div');
+    c.className='chip mini'+((n===20)?' on':''); c.dataset.n=n;
+    c.textContent=(n==='Semua'?'✦ Semua soal':n+' soal');
+    c.onclick=()=>{cc.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+      state.count=(n==='Semua')?'all':n;};
+    cc.appendChild(c);
+  });
+  // mode
+  $('modeBox').querySelectorAll('.mode').forEach(md=>{
+    md.onclick=()=>{$('modeBox').querySelectorAll('.mode').forEach(x=>x.classList.remove('on'));
+      md.classList.add('on');state.mode=md.dataset.mode;};
+  });
+  // best
+  const best=localStorage.getItem('pkn_best');
+  if(best){$('bestChip').style.display='inline-flex';$('bestVal').textContent=best+'%';}
+  refreshCount();
+}
+function refreshCount(){
+  const avail=BANK.filter(x=>state.modules.includes(x.m)).length;
+  const cc=$('countChips');
+  cc.querySelectorAll('.chip').forEach(c=>{
+    const n=c.dataset.n;
+    if(n!=='Semua'){ c.style.opacity=(+n>avail)?'.4':'1'; }
+    else c.textContent='✦ Semua ('+avail+')';
+  });
+}
+
+/* ====== BUILD SUMMARIES ====== */
+function buildSum(){
+  const box=$('sumList'); box.innerHTML='';
+  for(let m=1;m<=6;m++){
+    const d=document.createElement('details'); d.className='sum'; if(m===1)d.open=true;
+    const s=document.createElement('summary');
+    s.innerHTML='<span>'+MODS[m].emo+' Modul '+m+' · '+MODS[m].name+'</span><span class="arw">▶</span>';
+    const b=document.createElement('div'); b.className='body';
+    const ul=document.createElement('ul');
+    SUM[m].forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li);});
+    b.appendChild(ul); d.appendChild(s); d.appendChild(b); box.appendChild(d);
+  }
+}
+
+/* ====== QUIZ FLOW ====== */
+function startQuiz(){
+  let pool=BANK.filter(x=>state.modules.includes(x.m));
+  shuffle(pool);
+  if(state.count!=='all') pool=pool.slice(0,state.count);
+  state.queue=pool.map(it=>{
+    const opts=shuffle([{t:it.c,ok:true},...it.d.map(t=>({t,ok:false}))]);
+    return {...it,opts,correctIdx:opts.findIndex(o=>o.ok),chosen:null};
+  });
+  state.idx=0;
+  show('quiz'); renderQ();
+}
+function renderQ(){
+  const it=state.queue[state.idx], total=state.queue.length;
+  $('qcount').textContent='Soal '+(state.idx+1)+'/'+total;
+  const correctSoFar=state.queue.slice(0,state.idx).filter(q=>q.chosen===q.correctIdx).length;
+  $('qscore').style.display = state.mode==='ujian' ? 'none':'block';
+  $('qscore').textContent='Benar: '+correctSoFar;
+  $('qbar').style.width=(state.idx/total*100)+'%';
+  $('qtag').textContent=MODS[it.m].emo+' Modul '+it.m+' · '+MODS[it.m].name;
+  $('qtext').textContent=it.q;
+  $('qexp').innerHTML='';
+  const box=$('qopts'); box.innerHTML='';
+  it.opts.forEach((o,i)=>{
+    const b=document.createElement('button'); b.className='opt'; b.type='button';
+    b.innerHTML='<span class="key">'+LETTERS[i]+'</span><span>'+escapeHtml(o.t)+'</span>';
+    b.onclick=()=>choose(i,b);
+    box.appendChild(b);
+  });
+  // restore state if revisiting (belajar locks; ujian keeps selection)
+  if(it.chosen!==null) paintChoice(it);
+  $('nextBtn').style.display = (it.chosen!==null) ? 'block':'none';
+  $('nextBtn').textContent = (state.idx===total-1)?'Lihat Hasil 🎀':'Lanjut →';
+}
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function choose(i,btn){
+  const it=state.queue[state.idx];
+  if(state.mode==='belajar'){
+    if(it.chosen!==null) return;      // locked
+    it.chosen=i; paintChoice(it,true);
+  }else{ // ujian: bisa ganti sebelum Lanjut
+    it.chosen=i;
+    [...$('qopts').children].forEach((el,k)=>el.classList.toggle('sel',k===i));
+  }
+  $('nextBtn').style.display='block';
+  $('nextBtn').textContent=(state.idx===state.queue.length-1)?'Lihat Hasil 🎀':'Lanjut →';
+}
+function paintChoice(it,animate){
+  const els=[...$('qopts').children];
+  if(state.mode==='belajar'){
+    els.forEach((el,k)=>{
+      el.disabled=true;
+      if(k===it.correctIdx) el.classList.add('correct');
+      else if(k===it.chosen) el.classList.add('wrong');
+    });
+    const ok=it.chosen===it.correctIdx;
+    if(animate){
+      if(ok) sparkleAt(els[it.chosen]); else els[it.chosen].classList.add('shake');
+    }
+    const e=document.createElement('div');
+    e.className='exp '+(ok?'ok':'no');
+    let body;
+    if(ok){
+      body='<div class="h">🌸 Yeay, jawabanmu benar!</div>'+
+        '<div class="detail"><b>📖 Penjelasan:</b> '+escapeHtml(it.e)+'</div>';
+    }else{
+      body='<div class="h">🍂 Belum tepat, yuk pahami~</div>'+
+        '<span class="ans wrongpick">✗ Pilihanmu: '+escapeHtml(it.opts[it.chosen].t)+'</span>'+
+        '<span class="ans">✓ Jawaban benar: '+escapeHtml(it.opts[it.correctIdx].t)+'</span>'+
+        '<div class="detail"><b>📖 Penjelasan lengkap:</b> '+escapeHtml(it.e)+'</div>';
+    }
+    e.innerHTML=body;
+    $('qexp').innerHTML=''; $('qexp').appendChild(e);
+  }else{
+    els.forEach((el,k)=>el.classList.toggle('sel',k===it.chosen));
+  }
+}
+function nextQ(){
+  if(state.idx<state.queue.length-1){state.idx++;renderQ();}
+  else finish();
+}
+function quitQuiz(){ if(confirm('Keluar dari kuis? Progres tidak disimpan ya~')) show('home'); }
+
+/* ====== RESULT ====== */
+function finish(){
+  const total=state.queue.length;
+  const correct=state.queue.filter(q=>q.chosen===q.correctIdx).length;
+  const pct=Math.round(correct/total*100);
+  $('qbar').style.width='100%';
+  // best score
+  const best=+(localStorage.getItem('pkn_best')||0);
+  if(pct>best){localStorage.setItem('pkn_best',pct);}
+  // ring
+  $('rRing').style.setProperty('--p',pct+'%');
+  $('rPct').innerHTML=pct+'<small>%</small>';
+  let v,sub,emo;
+  if(pct>=90){v='Luar biasa! Kamu siap ujian! ';emo='🏆';sub='Pertahankan ya, kamu keren banget! 🌟';}
+  else if(pct>=70){v='Bagus banget! ';emo='🌸';sub='Sedikit lagi sempurna, ayo ulang yang keliru ✨';}
+  else if(pct>=50){v='Lumayan, terus semangat! ';emo='🌼';sub='Baca lagi ringkasan & ulangi kuisnya 💪';}
+  else{v='Jangan menyerah ya! ';emo='🌷';sub='Pelan-pelan, coba lagi pasti bisa 💗';}
+  $('rMascot').textContent=emo;
+  $('rVerdict').textContent=v+'('+correct+'/'+total+' benar)';
+  $('rSub').textContent=sub;
+  if(pct>=70) burst();
+  buildReview();
+  show('result');
+}
+function buildReview(){
+  const box=$('rReview'); box.innerHTML='';
+  state.queue.forEach((it,n)=>{
+    const ok=it.chosen===it.correctIdx;
+    const d=document.createElement('div'); d.className='item '+(ok?'ok':'no');
+    let html='<div class="q">'+(ok?'✓':'✗')+' '+(n+1)+'. '+escapeHtml(it.q)+'</div>';
+    if(!ok){
+      const your=it.chosen!==null?escapeHtml(it.opts[it.chosen].t):'(tidak dijawab)';
+      html+='<div class="ln you">Jawabanmu: '+your+'</div>';
+    }
+    html+='<div class="ln cor">Benar: '+escapeHtml(it.opts[it.correctIdx].t)+'</div>';
+    html+='<div class="ex">💡 '+escapeHtml(it.e)+'</div>';
+    d.innerHTML=html; box.appendChild(d);
+  });
+}
+
+/* ====== SPARKLES ====== */
+const EMO=['🌸','✨','💕','⭐','🌷','🐰','💖'];
+function sparkleAt(el){
+  const r=el.getBoundingClientRect();
+  spawn(r.left+r.width-24, r.top+r.height/2, 10);
+}
+function burst(){ spawn(window.innerWidth/2, window.innerHeight/3, 28); }
+function spawn(x,y,n){
+  for(let i=0;i<n;i++){
+    const s=document.createElement('div'); s.className='spark'; s.textContent=EMO[i%EMO.length];
+    s.style.left=x+'px'; s.style.top=y+'px';
+    const ang=Math.random()*Math.PI*2, dist=40+Math.random()*120;
+    s.style.setProperty('--tx',Math.cos(ang)*dist+'px');
+    s.style.setProperty('--ty',(Math.sin(ang)*dist - 40)+'px');
+    s.style.fontSize=(14+Math.random()*16)+'px';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),950);
+  }
+}
+
+/* ====== KEYBOARD ====== */
+document.addEventListener('keydown',e=>{
+  if(!$('quiz').classList.contains('active'))return;
+  if(['1','2','3','4'].includes(e.key)){
+    const b=$('qopts').children[+e.key-1]; if(b)b.click();
+  }else if(e.key==='Enter'&&$('nextBtn').style.display==='block'){nextQ();}
+});
+
+/* ====== WIRE UP ====== */
+$('startBtn').onclick=startQuiz;
+$('toRingkasan').onclick=()=>show('ringkasan');
+$('nextBtn').onclick=nextQ;
+$('retryBtn').onclick=startQuiz;
+buildHome(); buildSum();
+
+</script>
+</body>
+</html>
