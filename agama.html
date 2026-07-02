@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Agama Islam 🌙 Teman Belajar Ujian</title>
+<meta name="description" content="Latihan kuis Pendidikan Agama Islam dengan pembahasan. Jawaban diacak otomatis, soal yang salah diulang sampai paham.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ff9ec7; --pink-soft:#ffd6e8; --lav:#c8a8f0; --lav-soft:#e9dcff;
+  --mint:#9ee6c4; --mint-soft:#d6f7e8; --peach:#ffc9a8; --cream:#fff7fb;
+  --ink:#6b5876; --ink-soft:#9c8aa6; --white:#ffffff;
+  --good:#5fcf9e; --good-bg:#e3f9ef; --bad:#ff8fa3; --bad-bg:#ffe6ec;
+  --shadow:0 10px 30px rgba(199,142,191,.18); --shadow-sm:0 4px 14px rgba(199,142,191,.16);
+  --radius:26px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Quicksand','Segoe UI',system-ui,sans-serif;
+  color:var(--ink); min-height:100vh; line-height:1.55;
+  background:linear-gradient(135deg,#fff0f7 0%,#f4ecff 45%,#eafaf4 100%);
+  background-attachment:fixed; overflow-x:hidden;
+}
+h1,h2,h3,.display{font-family:'Baloo 2','Quicksand',sans-serif;font-weight:700;line-height:1.2}
+.decor{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.decor span{position:absolute;font-size:26px;opacity:.5;animation:floaty 9s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(8deg)}}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:22px 16px 60px}
+.screen{display:none;animation:pop .4s cubic-bezier(.2,.9,.3,1.2)}
+.screen.active{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.brand{text-align:center;margin:10px 0 18px}
+.brand .mascot{font-size:48px;display:inline-block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.brand h1{font-size:34px;margin:6px 0 2px;color:#e86aa6;letter-spacing:.5px}
+.brand p{margin:0;color:var(--ink-soft);font-weight:600}
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:0 0 18px;border:2px solid #fff}
+.card h2{font-size:21px;margin:0 0 4px;color:#b072d6}
+.muted{color:var(--ink-soft);font-size:14px;font-weight:600}
+.label{font-weight:700;color:var(--ink);margin:16px 0 9px;font-size:15px;display:flex;align-items:center;gap:7px}
+.label:first-child{margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:2px solid var(--lav-soft);background:#fbf7ff;color:var(--ink);font-family:inherit;font-weight:700;
+  font-size:13.5px;padding:9px 15px;border-radius:999px;cursor:pointer;transition:.18s;user-select:none}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{background:linear-gradient(135deg,var(--pink),var(--lav));color:#fff;border-color:transparent;box-shadow:var(--shadow-sm)}
+.chip.mini{font-size:13px;padding:8px 16px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{border:2.5px solid var(--lav-soft);border-radius:20px;padding:14px;cursor:pointer;transition:.18s;background:#fdfbff}
+.mode:hover{transform:translateY(-2px)}
+.mode.on{border-color:var(--pink);background:linear-gradient(135deg,#fff2f8,#f6efff);box-shadow:var(--shadow-sm)}
+.mode.wide{grid-column:1/-1}
+.mode .big{font-size:24px}
+.mode b{display:block;margin:4px 0 2px;font-family:'Baloo 2',sans-serif;font-size:15.5px;color:#b072d6}
+.mode small{color:var(--ink-soft);font-size:12px;font-weight:600;line-height:1.35;display:block}
+.btn{font-family:'Baloo 2',sans-serif;font-weight:700;border:none;cursor:pointer;border-radius:999px;
+  font-size:18px;padding:15px 22px;width:100%;color:#fff;background:linear-gradient(135deg,#ff8fc0,#c79bf2);
+  box-shadow:0 8px 20px rgba(231,106,166,.35);transition:.18s;letter-spacing:.3px;text-decoration:none;display:inline-block;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(231,106,166,.42)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:#fff;color:#b072d6;border:2.5px solid var(--lav-soft);box-shadow:var(--shadow-sm);font-size:16px;margin-top:10px}
+.btn.sm{font-size:15px;padding:12px 18px;width:auto}
+.row{display:flex;gap:10px}
+.row .btn{width:auto;flex:1}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.pill{background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13.5px;color:#b072d6;box-shadow:var(--shadow-sm);white-space:nowrap}
+.pill b{color:#e86aa6}
+.pill.timer{color:#3fae82}
+.pill.timer.low{color:#ef6f86;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{50%{opacity:.55}}
+.bar{height:12px;background:#fff;border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(180,140,200,.18);margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--lav),var(--mint));transition:width .45s ease}
+.tbar{height:8px;background:#fff;border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(180,140,200,.18);margin:-8px 0 16px;display:none}
+.tbar i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--peach));transition:width .24s linear}
+.tbar i.low{background:linear-gradient(90deg,#ffb3c1,#ff8fa3)}
+.qtag{display:inline-block;font-size:12px;font-weight:700;color:#b072d6;background:var(--lav-soft);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.qtag.re{background:#fff3d6;color:#c98a2d}
+.qtext{font-family:'Baloo 2',sans-serif;font-size:20px;font-weight:600;color:var(--ink);margin:0 0 18px;line-height:1.4}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;font-family:inherit;font-weight:600;font-size:15.5px;
+  color:var(--ink);background:#fdfbff;border:2.5px solid var(--lav-soft);border-radius:18px;padding:14px 15px;cursor:pointer;transition:.15s;width:100%}
+.opt:hover:not(:disabled){border-color:var(--pink);transform:translateY(-1px)}
+.opt .key{flex:0 0 26px;height:26px;border-radius:50%;background:var(--lav-soft);color:#b072d6;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-size:13.5px;font-family:'Baloo 2',sans-serif;margin-top:1px}
+.opt.sel{border-color:var(--lav);background:#f6efff}
+.opt.sel .key{background:var(--lav);color:#fff}
+.opt.correct{border-color:var(--good);background:var(--good-bg)}
+.opt.correct .key{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .key{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.opt.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.exp{margin-top:16px;border-radius:18px;padding:15px 16px;font-size:14.5px;font-weight:600;line-height:1.55;
+  background:linear-gradient(135deg,#fff7fb,#f6efff);border:2px dashed var(--lav);animation:pop .35s}
+.exp .h{font-family:'Baloo 2',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.exp.ok .h{color:var(--good)}
+.exp.no .h{color:#ef6f86}
+.exp .ans{display:block;margin:6px 0;color:#3fae82;font-weight:700}
+.exp .ans.wrongpick{color:#ef6f86;text-decoration:line-through;text-decoration-color:rgba(239,111,134,.55)}
+.exp .detail{margin-top:10px;padding-top:10px;border-top:1.5px dashed rgba(180,140,200,.4);font-weight:600;color:var(--ink)}
+.exp .detail b{color:#b072d6;font-family:'Baloo 2',sans-serif}
+.exp .re{margin-top:8px;font-size:13px;color:#c98a2d;font-weight:700}
+.scorebig{text-align:center;padding:6px 0 2px}
+.scorebig .ring{width:150px;height:150px;border-radius:50%;margin:6px auto 12px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;color:#fff;box-shadow:var(--shadow);background:conic-gradient(var(--mint) var(--p),#ffe6f1 0)}
+.scorebig .ring .inner{width:120px;height:120px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.scorebig .pct{font-family:'Baloo 2',sans-serif;font-size:40px;font-weight:800;color:#e86aa6;line-height:1}
+.scorebig .pct small{font-size:15px;color:var(--ink-soft);font-weight:700}
+.scorebig .verdict{font-family:'Baloo 2',sans-serif;font-size:20px;color:#b072d6;margin:4px 0}
+.scorebig .sub{color:var(--ink-soft);font-weight:600;font-size:14px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{background:#fdfbff;border:2px solid var(--lav-soft);border-radius:16px;padding:11px 13px;text-align:center}
+.stat .n{font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:800;color:#e86aa6}
+.stat .t{font-size:12px;font-weight:700;color:var(--ink-soft)}
+.mrow{display:flex;align-items:center;gap:9px;margin:8px 0;font-size:13px;font-weight:700}
+.mrow .nm{flex:0 0 46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .tr{flex:1;height:9px;background:#f4edfb;border-radius:999px;overflow:hidden}
+.mrow .tr i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--lav))}
+.mrow .pc{flex:0 0 44px;text-align:right;color:#b072d6}
+.rev{margin-top:8px}
+.rev .item{background:#fdfbff;border:2px solid var(--lav-soft);border-radius:18px;padding:14px;margin-bottom:11px}
+.rev .item.ok{border-color:var(--good);background:var(--good-bg)}
+.rev .item.no{border-color:var(--bad);background:var(--bad-bg)}
+.rev .item .q{font-weight:700;font-size:14.5px;margin-bottom:7px;color:var(--ink)}
+.rev .item .ln{font-size:13.5px;font-weight:600;margin:3px 0}
+.rev .item .ln.you{color:#ef6f86}
+.rev .item .ln.cor{color:#3fae82}
+.rev .item .ex{font-size:13px;color:var(--ink-soft);font-weight:600;margin-top:7px;border-top:1.5px dashed var(--lav-soft);padding-top:7px}
+details.sum{background:#fff;border-radius:20px;box-shadow:var(--shadow-sm);margin-bottom:12px;overflow:hidden;border:2px solid #fff}
+details.sum summary{cursor:pointer;list-style:none;padding:16px 18px;font-family:'Baloo 2',sans-serif;font-weight:700;
+  font-size:16px;color:#b072d6;display:flex;align-items:center;justify-content:space-between;gap:10px}
+details.sum summary::-webkit-details-marker{display:none}
+details.sum summary .arw{transition:.2s;color:var(--pink)}
+details.sum[open] summary .arw{transform:rotate(90deg)}
+details.sum .body{padding:0 18px 16px}
+details.sum ul{margin:0;padding-left:18px}
+details.sum li{margin:7px 0;font-size:14px;font-weight:600;color:var(--ink)}
+.foot{text-align:center;color:var(--ink-soft);font-size:12.5px;font-weight:600;margin-top:18px;line-height:1.6}
+.foot .quote{font-style:italic;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:var(--shadow-sm);margin-bottom:12px;color:var(--ink)}
+.best{display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:999px;padding:8px 16px;
+  box-shadow:var(--shadow-sm);font-weight:700;color:#b072d6;font-size:14px;margin:0 auto 16px;}
+.center{text-align:center}
+.spark{position:fixed;z-index:50;pointer-events:none;font-size:20px;will-change:transform,opacity;animation:sprk .9s ease-out forwards}
+@keyframes sprk{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(1.1);opacity:0}}
+@media(max-width:520px){
+  .brand h1{font-size:28px}.qtext{font-size:18px}.modes{gap:10px}
+  .card{padding:18px}.opt{font-size:14.5px}.statgrid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="decor" aria-hidden="true">
+  <span style="left:6%;top:12%">🌙</span><span style="left:88%;top:8%;animation-delay:1s">✨</span>
+  <span style="left:80%;top:70%;animation-delay:2s">💕</span><span style="left:10%;top:78%;animation-delay:1.5s">🕌</span>
+  <span style="left:50%;top:4%;animation-delay:.6s">⭐</span><span style="left:92%;top:40%;animation-delay:2.4s">🐰</span>
+</div>
+<div class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <section id="home" class="screen active">
+    <div class="brand">
+      <div class="mascot">🌙</div>
+      <h1>Quiz Agama Islam 🕌</h1>
+      <p>Teman belajar manis buat ujian nanti~</p>
+    </div>
+    <div class="center"><div class="best" id="bestChip" style="display:none">🏆 Skor terbaikmu: <b id="bestVal">0%</b></div></div>
+
+    <div class="card">
+      <h2>Atur kuismu dulu yuk ✨</h2>
+      <p class="muted">Pilih modul, jumlah soal, dan mode. Semua pilihan jawaban terdengar masuk akal — cari yang <b>paling tepat</b> ya 💗</p>
+
+      <div class="label">📚 Pilih modul materi</div>
+      <div class="chips" id="modChips"></div>
+
+      <div class="label">🔢 Jumlah soal</div>
+      <div class="chips" id="countChips"></div>
+
+      <div class="label">🎀 Mode belajar</div>
+      <div class="modes" id="modeBox">
+        <div class="mode on" data-mode="belajar">
+          <div class="big">🍓</div><b>Mode Belajar</b>
+          <small>Pembahasan tiap soal. Soal yang salah muncul lagi di sesi ini sampai kamu jawab benar.</small>
+        </div>
+        <div class="mode" data-mode="ujian">
+          <div class="big">📝</div><b>Mode Ujian</b>
+          <small>Pembahasan muncul di akhir, mirip ujian sungguhan.</small>
+        </div>
+        <div class="mode wide" data-mode="runner">
+          <div class="big">🏃‍♀️</div><b>Mode Runner</b>
+          <small>Lari cepat! Maksimal 1 menit per soal — jawab langsung lanjut, waktu habis otomatis lewat. Latihan tempo ujian sungguhan.</small>
+        </div>
+      </div>
+
+      <div style="margin-top:20px"></div>
+      <button class="btn" id="startBtn">Mulai Kuis ✨</button>
+      <button class="btn ghost" id="toRingkasan">📖 Baca Ringkasan Materi</button>
+      <a class="btn ghost" href="index.html">🌸 Pindah ke Kuis PKn</a>
+    </div>
+
+    <div class="foot">
+      <div class="quote">“Menuntut ilmu itu wajib atas setiap muslim.” — HR. Ibnu Majah 🌙</div>
+      Dibuat dengan 💕 buat belajar bareng • Semangat ujiannya!
+    </div>
+  </section>
+
+  <!-- ================= RINGKASAN ================= -->
+  <section id="ringkasan" class="screen">
+    <div class="brand"><div class="mascot">📖</div><h1>Ringkasan Materi</h1><p>Baca cepat sebelum ngerjain kuis~</p></div>
+    <div id="sumList"></div>
+    <button class="btn ghost" onclick="show('home')">← Kembali ke Beranda</button>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section id="quiz" class="screen">
+    <div class="topbar">
+      <div class="pill" id="qcount">Soal 1/20</div>
+      <div class="pill" id="qscore">Benar: 0</div>
+      <div class="pill timer" id="qtimer" style="display:none">⏱️ 60</div>
+      <div class="pill" style="cursor:pointer" onclick="quitQuiz()">✕ Keluar</div>
+    </div>
+    <div class="bar"><i id="qbar"></i></div>
+    <div class="tbar" id="tbar"><i id="tbarFill"></i></div>
+    <div class="card">
+      <span class="qtag" id="qtag">Modul</span>
+      <p class="qtext" id="qtext"></p>
+      <div class="opts" id="qopts"></div>
+      <div id="qexp"></div>
+    </div>
+    <button class="btn" id="nextBtn" style="display:none">Lanjut →</button>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="result" class="screen">
+    <div class="brand"><div class="mascot" id="rMascot">🌟</div><h1>Selesai!</h1></div>
+    <div class="card">
+      <div class="scorebig">
+        <div class="ring" id="rRing"><div class="inner"><span class="pct" id="rPct">0<small>%</small></span></div></div>
+        <div class="verdict" id="rVerdict"></div>
+        <div class="sub" id="rSub"></div>
+      </div>
+      <div id="rStats"></div>
+    </div>
+    <div class="card" id="rModCard" style="display:none">
+      <h2>🧠 Peta Pemahamanmu</h2>
+      <p class="muted">Persentase jawaban benar percobaan pertama per modul — fokuskan belajar di bar yang pendek ya 💪</p>
+      <div id="rMods"></div>
+    </div>
+    <div class="row">
+      <button class="btn" id="retryBtn">🔁 Ulangi</button>
+      <button class="btn ghost" style="margin-top:0" onclick="show('home')">🏠 Beranda</button>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h2>📋 Pembahasan</h2>
+      <p class="muted" id="rRevSub">Cek lagi soal yang keliru ya biar makin paham 💪</p>
+      <div class="rev" id="rReview"></div>
+    </div>
+  </section>
+
+</div>
+<script>
+/* ====== META MODUL ====== */
+const MODS={
+ 1:{name:'Ketuhanan, Iman & Takwa',emo:'🕌'},
+ 2:{name:'Hakikat Manusia',emo:'🧍'},
+ 3:{name:'Masyarakat Madani, HAM & Demokrasi',emo:'🏛️'},
+ 4:{name:'Hukum Islam & Sunnah',emo:'⚖️'},
+ 5:{name:'Agama, Moral & Akhlak',emo:'💗'},
+ 6:{name:'Iman, IPTEK & Amal',emo:'🔬'},
+ 7:{name:'Budaya Akademik & Etos Kerja',emo:'📚'},
+ 8:{name:'Politik, Persatuan & Kerukunan',emo:'🤝'},
+};
+
+/* ====== BANK SOAL ======
+   m=modul, q=soal, c=jawaban paling tepat, d=[pengecoh yang terdengar benar], e=pembahasan.
+   Urutan opsi & soal diacak otomatis saat dimainkan. */
+const BANK=[
+{m:1,q:`Konsep ketuhanan menurut pemikiran manusia berkembang secara bertahap (evolutif). Urutan tahapan yang tepat adalah ....`,c:`animisme/dinamisme, politeisme, henoteisme, dan monoteisme`,d:[`animisme/dinamisme, henoteisme, politeisme, dan monoteisme`,`monoteisme, henoteisme, politeisme, dan animisme/dinamisme`,`politeisme, animisme/dinamisme, henoteisme, dan monoteisme`],e:`Menurut teori evolusi kepercayaan, manusia mula-mula percaya roh dan kekuatan gaib (animisme/dinamisme), lalu percaya banyak dewa (politeisme), kemudian mengakui satu dewa untuk tiap bangsa (henoteisme), dan akhirnya meyakini satu Tuhan untuk seluruh alam (monoteisme).`},
+{m:1,q:`Kepercayaan bahwa benda-benda tertentu memiliki kekuatan gaib atau kekuatan luar biasa disebut ....`,c:`dinamisme`,d:[`animisme, yaitu kepercayaan bahwa setiap benda dihuni oleh roh nenek moyang`,`politeisme`,`henoteisme`],e:`Dinamisme percaya pada KEKUATAN gaib yang ada pada benda (dari kata dynamis = kekuatan). Bedakan dengan animisme yang percaya pada ROH yang mendiami benda/tempat. Politeisme percaya banyak dewa, henoteisme mengakui satu dewa nasional.`},
+{m:1,q:`Kepercayaan kepada mukjizat, seperti tongkat Nabi Musa menjadi ular atau api menjadi dingin, sejalan dengan paham ....`,c:`dinamisme`,d:[`panteisme`,`monoteisme`,`henoteisme`],e:`Mukjizat menunjukkan adanya kekuatan luar biasa pada suatu benda (tongkat, api). Kepercayaan pada kekuatan luar biasa pada benda itulah inti paham dinamisme — inilah jawaban di Tes Formatif modul.`},
+{m:1,q:`Paham yang mengakui adanya satu dewa untuk satu bangsa, sementara bangsa lain dianggap memiliki dewanya sendiri, disebut ....`,c:`henoteisme`,d:[`monoteisme, karena sudah mengakui hanya ada satu tuhan yang disembah oleh bangsanya`,`politeisme`,`deisme`],e:`Henoteisme = pengakuan satu dewa nasional per bangsa. Ia belum monoteisme sejati, sebab masih mengakui keberadaan dewa-dewa bangsa lain; monoteisme meyakini satu Tuhan untuk seluruh alam semesta.`},
+{m:1,q:`Konsep ketuhanan monoteisme yang paling berkembang dalam pemikiran modern (Barat) adalah paham ....`,c:`deisme`,d:[`panteisme`,`eklektisme`,`henoteisme`],e:`Masyarakat Barat modern yang liberal melepaskan ikatan wahyu: Tuhan diakui sebagai pencipta, tetapi dianggap tidak berperan lagi di alam — itulah deisme, paham monoteisme yang dominan dalam pemikiran modern Barat.`},
+{m:1,q:`Menurut paham deisme, setelah Tuhan menciptakan alam maka ....`,c:`Tuhan tidak berperan lagi; manusialah yang berhak mengatur kehidupan dengan akalnya`,d:[`Tuhan tetap mengatur alam secara langsung melalui wahyu yang diturunkan kepada para rasul-Nya`,`Tuhan menyatu dengan alam sehingga keduanya tidak dapat dipisahkan`,`Tuhan menentukan setiap kejadian di alam sampai hal yang paling kecil`],e:`Deisme memandang Tuhan berpisah dengan alam setelah menciptakannya: Tuhan tidak perlu kepada alam dan alam tidak perlu kepada Tuhan. Wahyu dianggap tidak diperlukan; manusia mengatur hidupnya sendiri dengan akal.`},
+{m:1,q:`Paham yang memandang manusia bagaikan wayang dan segala kejadian di alam sepenuhnya ditentukan oleh peranan Tuhan adalah ....`,c:`panteisme`,d:[`deisme`,`eklektisme`,`ateisme`],e:`Panteisme meyakini kenyataan alam adalah reproduksi dari sinar Tuhan; peranan Zat Tuhan menentukan segalanya dan manusia hanyalah seperti wayang. Kebalikan dari deisme yang menyerahkan pengaturan kepada manusia.`},
+{m:1,q:`Ungkapan "manusia yang merencanakan, Tuhan yang menentukan" merupakan refleksi dari paham ....`,c:`eklektisme`,d:[`panteisme, karena mengakui bahwa peranan Tuhan sangat menentukan kejadian di alam ini`,`deisme`,`dinamisme`],e:`Eklektisme adalah paduan deisme dan panteisme: manusia dengan akalnya berperan sebagai perencana, sedangkan Tuhan berperan sebagai penentu akhir. Itulah makna "manusia merencanakan, Tuhan menentukan".`},
+{m:1,q:`Harapan yang sering terdengar, "semoga Tuhan selalu bersama kita", merupakan refleksi kesadaran paham ....`,c:`panteisme`,d:[`deisme`,`eklektisme`,`monoteisme fungsional dalam ajaran Islam yang memerankan ajaran Allah`],e:`Menurut modul, ucapan harapan semacam itu mencerminkan kesadaran panteisme — merasa Zat Tuhan hadir dan berperan menyertai manusia. Adapun "manusia merencanakan, Tuhan menentukan" adalah eklektisme.`},
+{m:1,q:`Di antara paham monoteisme modern, yang paling sejalan dengan paham demokrasi adalah ....`,c:`deisme`,d:[`panteisme`,`eklektisme`,`panteisme dan eklektisme`],e:`Demokrasi menyerahkan pengaturan kehidupan kepada manusia (rakyat). Ini sejalan dengan deisme yang memandang manusia berhak penuh mengatur kehidupannya dengan akal tanpa campur tangan wahyu.`},
+{m:1,q:`Titik kesamaan paham deisme, panteisme, dan eklektisme yang membedakannya dari konsep Islam adalah ketiganya ....`,c:`tidak memberi tempat bagi ajaran Allah untuk difungsikan dalam kehidupan`,d:[`menolak sama sekali keberadaan Tuhan sebagai pencipta alam semesta beserta seluruh isinya`,`meyakini alam semesta terjadi dengan sendirinya tanpa pencipta`,`mengakui banyak tuhan yang mengatur alam`],e:`Ketiga paham itu tetap mengakui Tuhan (bukan ateis), tetapi ajaran/wahyu-Nya dianggap tidak fungsional. Panteisme pun yang dianggap berperan adalah Zat-Nya, bukan ajaran-Nya. Islam sebaliknya: ajaran Allah difungsikan.`},
+{m:1,q:`Hakikat konsep ketuhanan dalam Islam adalah konsep ketuhanan secara fungsional, maksudnya ....`,c:`fokusnya memerankan ajaran Allah dalam memanfaatkan ciptaan-Nya`,d:[`mengakui Allah sebagai pencipta seluruh alam semesta dan mengagumi kebesaran hasil ciptaan-Nya itu`,`meyakini keberadaan Allah cukup di dalam hati secara mendalam`,`memikirkan keadaan Zat Allah melalui perenungan yang mendalam`],e:`Konsep ketuhanan Islam disebut fungsional karena intinya adalah MEMFUNGSIKAN ajaran Allah dalam kehidupan. Sekadar mengakui dan mengagumi Allah tanpa menjalankan ajaran-Nya adalah ciri deisme.`},
+{m:1,q:`Dalam Islam, Allah selain berperan sebagai Khalik (Pencipta) juga berperan sebagai Rabb, artinya ....`,c:`Pengatur, yang ajaran-Nya menjadi tata aturan hidup manusia`,d:[`Penyayang, yang selalu mengampuni segala kesalahan hamba-Nya tanpa syarat apa pun`,`Penguasa, yang memaksa manusia mengikuti takdirnya`,`Pemberi rezeki bagi makhluk yang dikehendaki-Nya`],e:`Rabb berarti Pengatur/Pemelihara. Inilah beda Islam dengan deisme: Allah tidak hanya mencipta lalu berlepas, tetapi juga mengatur kehidupan melalui ajaran-Nya yang wajib difungsikan manusia.`},
+{m:1,q:`Bertuhan atau tidaknya seseorang dipandang dari ajaran Islam diukur dari sikapnya, yaitu ....`,c:`menerima dan menerapkan ajaran Allah dalam kehidupannya`,d:[`mengakui keteraturan alam semesta sebagai bukti kebesaran ciptaan Allah yang sempurna`,`mengagumi kebesaran Allah setiap menyaksikan keindahan alam`,`meyakini keberadaan Allah di dalam hatinya`],e:`Parameter bertuhan menurut Islam adalah menerima ajaran Allah. Mengakui dan mengagumi ciptaan-Nya saja belum cukup — orang deis pun demikian — yang menentukan adalah kesediaan menjalankan ajaran-Nya.`},
+{m:1,q:`Al-Qur'an banyak mengungkap gejala alamiah seperti turunnya hujan yang menumbuhkan aneka tanaman dari bumi yang gersang. Salah satu fungsi pengungkapan itu adalah menyadarkan manusia agar ....`,c:`patuh kepada Allah`,d:[`tidak egois terhadap sesama manusia di lingkungan tempat tinggalnya`,`mampu memanfaatkan air hujan untuk pertanian`,`rajin meneliti gejala-gejala alam`],e:`Ayat-ayat tentang gejala alam berfungsi menyadarkan manusia akan kekuasaan Allah sehingga tumbuh kepatuhan kepada-Nya. Yang menghidupkan bumi yang mati tentu kuasa pula membangkitkan manusia — maka patuhlah kepada-Nya.`},
+{m:1,q:`Di kalangan umat Islam terdapat dua mazhab (aliran) teologi yang berseberangan pandangan tentang perbuatan manusia, yaitu ....`,c:`Jabariah dan Qadariah`,d:[`Syafi'iyah dan Hanafiah, dua mazhab besar yang banyak diikuti oleh umat Islam di Indonesia`,`Naqsyabandiyah dan Tijaniyah`,`Muhammadiyah dan Nahdlatul Ulama`],e:`Jabariah memandang manusia terikat sepenuhnya pada takdir (fatalistik), sedangkan Qadariah memandang manusia bebas menentukan perbuatannya. Syafi'iyah-Hanafiah adalah mazhab fikih, Naqsyabandiyah-Tijaniyah adalah tarekat.`},
+{m:1,q:`Menurut aliran Qadariah, manusia dalam melakukan perbuatannya ....`,c:`memiliki kebebasan dan kemampuan untuk menentukan pilihannya sendiri`,d:[`terikat sepenuhnya pada takdir yang telah ditetapkan Allah sejak zaman azali tanpa bisa memilih`,`hanya menjalankan peran seperti wayang yang digerakkan dalangnya`,`bergantung penuh pada nasib yang menimpanya`],e:`Qadariah menekankan qudrah (kemampuan/kebebasan) manusia dalam berbuat dan berikhtiar. Kebalikannya Jabariah (dari jabr = paksaan) yang fatalistik: manusia dianggap terpaksa menjalani takdir seperti wayang.`},
+{m:1,q:`Yang dimaksud dengan ma'rifatullah dalam keyakinan umat Islam adalah mengenal Allah melalui ....`,c:`sifat-sifat-Nya, bukan Zat-Nya`,d:[`Zat-Nya secara langsung, dengan perenungan batin yang sangat dalam hingga mencapai puncaknya`,`wujud-Nya yang tampak di alam`,`bentuk dan rupa-Nya`],e:`Ma'rifatullah = mengenal Allah dengan mengenal sifat-sifat dan perbuatan-Nya, bukan mengenal Zat-Nya — sebab Zat Allah di luar jangkauan indra dan akal manusia.`},
+{m:1,q:`Dua pendekatan yang digunakan untuk mengenal sifat-sifat Allah (ma'rifatullah) adalah ....`,c:`zikir dan pikir`,d:[`salat dan puasa yang dikerjakan secara rutin dan penuh kekhusyukan setiap harinya`,`membaca dan menulis`,`riyadhah dan uzlah`],e:`Zikir artinya mengingat/menyadari Allah dengan konsep-konsep-Nya, sedangkan pikir adalah memperhatikan kenyataan alam semesta ciptaan-Nya yang serba teratur dan bermanfaat. Keduanya jalan mengenal sifat Allah.`},
+{m:1,q:`Pemahaman bahwa iman hanya berarti percaya atau sikap batin dinilai kurang tepat karena tidak sesuai dengan ....`,c:`hadis Nabi`,d:[`kamus bahasa Arab yang menjadi rujukan utama dalam memahami istilah-istilah agama`,`pendapat kebanyakan ulama`,`keyakinan umat Islam pada umumnya`],e:`Hadis Nabi merumuskan iman sebagai aqdun bil qalbi wa iqrarun bil lisani wa amalun bil arkani — diyakini hati, diucapkan lisan, diamalkan anggota badan. Jadi iman bukan sekadar sikap batin, melainkan terpadu sampai perbuatan.`},
+{m:1,q:`Berdasarkan hadis Nabi "aqdun bil qalbi, wa iqrarun bil lisani, wa amalun bil arkani", iman didefinisikan sebagai kepribadian yang mencerminkan keterpaduan antara ....`,c:`kalbu, ucapan, dan perilaku`,d:[`pengetahuan, pengalaman, dan pengamalan yang diperoleh manusia sepanjang hidupnya`,`niat, ibadah, dan muamalah`,`akidah, syariah, dan tarekat`],e:`Aqdun bil qalbi = diyakini dalam hati, iqrarun bil lisani = diikrarkan dengan lisan, amalun bil arkani = diwujudkan dengan perbuatan anggota badan. Iman adalah keterpaduan ketiganya menurut ketentuan Allah.`},
+{m:1,q:`Tiga aspek iman yang harus dimiliki seseorang agar dapat hidup sesuai ajaran Al-Qur'an adalah ....`,c:`pengetahuan, kemauan, dan kemampuan`,d:[`kekayaan, kedudukan, dan kekuasaan yang digunakan untuk menegakkan ajaran Allah di masyarakat`,`membaca, memahami, dan menghafal`,`niat, ikhtiar, dan tawakal`],e:`Orang beriman kepada Allah adalah yang memiliki pengetahuan tentang ajaran-Nya, kemauan untuk menjalankannya, dan kemampuan untuk mewujudkannya dalam hidup seperti dicontohkan Rasulullah.`},
+{m:1,q:`Orang yang kafir kepada Allah dalam konteks pembahasan keimanan adalah orang yang ....`,c:`menolak ajaran Allah`,d:[`tidak pernah mengucapkan dua kalimat syahadat di hadapan orang banyak secara resmi`,`merusak lingkungan ciptaan Allah`,`meninggalkan salat karena lalai`],e:`Kafir (dari kafara = menutupi) hakikatnya adalah menolak/menutupi kebenaran ajaran Allah. Lawannya mukmin yang menerima ajaran Allah. Jadi parameternya penerimaan terhadap ajaran, bukan sekadar ritual formal.`},
+{m:1,q:`Pernyataan bahwa bangsa Indonesia adalah bangsa yang beriman dan bertakwa mengandung konsekuensi bahwa bangsa Indonesia harus ....`,c:`menerapkan ajaran Allah`,d:[`mencantumkan asas ketuhanan di dalam setiap peraturan perundang-undangan yang berlaku`,`mengakui adanya Allah`,`menghormati semua kepercayaan`],e:`Iman dan takwa baru bermakna bila ajarannya diterapkan. Sekadar pengakuan adanya Allah belum mencerminkan iman-takwa — konsekuensi logisnya adalah menerapkan ajaran Allah dalam kehidupan.`},
+{m:1,q:`Iman seseorang dapat bertambah dan berkurang. Langkah yang tepat untuk memperbarui dan memperkuat iman adalah ....`,c:`mempelajari Al-Qur'an secara rutin dan terjadwal`,d:[`memperbanyak doa kepada Allah setiap kali menghadapi kesulitan dan musibah dalam kehidupan`,`mempelajari Al-Qur'an ketika kondisi hati sedang panik`,`mengikuti pengajian ketika sempat saja`],e:`Kuat-lemahnya iman bergantung pada penguasaan terhadap Al-Qur'an, maka belajar Al-Qur'an harus terjadwal dan berkelanjutan sampai ajal — bukan sesekali atau hanya saat panik/kesulitan.`},
+{m:1,q:`Prasyarat untuk menjadi mukmin billah (orang yang benar-benar beriman kepada Allah) adalah memahami isi Al-Qur'an, karena ....`,c:`kehendak Allah hanya dapat diketahui manusia melalui Al-Qur'an`,d:[`Al-Qur'an adalah kitab suci kebanggaan umat Islam yang harus dijaga kemurniannya sepanjang masa`,`Al-Qur'an adalah senjata ampuh bagi umat Islam`,`membaca Al-Qur'an mendatangkan pahala yang besar`],e:`Iman berarti hidup menurut kehendak Allah, dan kehendak/konsep Allah itu dituangkan dalam Al-Qur'an. Karena itu memahami kandungan Al-Qur'an menjadi prasyarat mukmin billah — bukan sekadar kebanggaan atau pahala bacaan.`},
+{m:1,q:`Salah satu ciri orang beriman adalah bertawakal kepada Allah. Pengertian tawakal dalam hubungannya dengan iman adalah ....`,c:`menerima dan menerapkan ajaran Allah`,d:[`menyerahkan seluruh urusan hidup kepada Allah tanpa perlu disertai usaha apa pun dari dirinya`,`mengakui dan membenarkan keputusan Allah`,`menerima segala pemberian Allah dengan sabar`],e:`Dalam konteks iman, tawakal dimaknai menerima dan menerapkan ajaran Allah — menjadikan ketentuan-Nya sebagai sandaran hidup. Tawakal bukan pasrah tanpa usaha, dan bukan sekadar pengakuan batin.`},
+{m:1,q:`Menurut Abu Laits, berikut ini termasuk tanda-tanda orang yang takwa (takut) kepada Allah, KECUALI ....`,c:`hartanya selalu dibagikan seluruhnya kepada fakir miskin hingga tidak tersisa`,d:[`lidahnya sibuk berzikir dan tidak digunakan untuk berdusta, menggunjing, dan mengadu domba`,`penglihatannya tidak dipakai memandang yang haram`,`kakinya tidak digunakan berjalan menuju maksiat`],e:`Tujuh tanda takwa versi Abu Laits: lidah (zikir, tak dusta), hati (tak bermusuhan/dengki), mata (tak memandang haram), perut (tak diisi yang haram), tangan (tak menjamah haram), kaki (tak melangkah ke maksiat), dan ketaatan murni karena Allah. Membagikan seluruh harta bukan termasuk tanda itu.`},
+{m:1,q:`Secara istilah, takwa paling tepat diartikan sebagai ....`,c:`melaksanakan perintah Allah dan menjauhi larangan-Nya`,d:[`perasaan takut yang sangat mendalam terhadap siksa Allah sehingga selalu menangis saat berdoa`,`rajin melaksanakan ibadah ritual seperti salat dan puasa`,`menyerahkan seluruh hidup kepada takdir Allah`],e:`Takwa (imtitsalu awamirillah wajtinabu nawahih) berarti memelihara diri dengan menjalankan perintah Allah dan menjauhi larangan-Nya secara menyeluruh — lebih luas dari sekadar rasa takut atau ibadah ritual.`},
+{m:2,q:`Manusia disebut sebagai makhluk fisik karena manusia ....`,c:`memiliki otak dan jantung yang anggota badannya saling terhubung melalui susunan saraf yang sangat kompleks`,d:[`memiliki ruh dan jiwa yang memerankan proses berpikir dan merasa`,`mampu berserah diri dan mengabdi kepada Penciptanya`,`memiliki naluri untuk mempertahankan hidupnya`],e:`Sisi fisik manusia ditandai organ jasmani: otak, jantung, dan seluruh anggota badan yang terhubung susunan saraf kompleks. Adapun ruh dan jiwa (berpikir, merasa, bersikap) adalah sisi NON-fisik manusia.`},
+{m:2,q:`Manusia disebut sebagai makhluk non-fisik karena manusia ....`,c:`memiliki ruh dan jiwa yang memerankan proses berpikir, merasa, dan bersikap`,d:[`memiliki otak dan jantung yang saling berhubungan melalui susunan saraf yang sangat kompleks`,`memiliki panca indra yang lengkap dan berfungsi baik`,`mampu bergerak dan berkembang biak seperti makhluk hidup lainnya`],e:`Unsur non-fisik manusia adalah ruh dan jiwa — di sinilah berlangsung proses berpikir, merasa, bersikap, berserah diri, dan mengabdi. Otak-jantung-saraf adalah unsur fisik.`},
+{m:2,q:`Dalam Al-Qur'an disebutkan "wa laqad karramna bani Adam" (QS Al-Isra: 70). Ayat ini menunjukkan bahwa manusia adalah makhluk ....`,c:`yang dimuliakan Allah melebihi makhluk lainnya`,d:[`sosial yang tidak dapat hidup tanpa bantuan dan kerja sama dengan sesamanya di masyarakat`,`yang diciptakan untuk menghuni bumi`,`yang paling banyak jumlahnya di bumi`],e:`"Sungguh Kami telah memuliakan anak-anak Adam" — ayat ini menegaskan keunggulan/kemuliaan manusia atas makhluk lain, terutama karena dianugerahi akal dan berbagai potensi.`},
+{m:2,q:`Ditinjau dari asal penciptaannya, manusia menjadi makhluk Allah yang paling mulia karena memiliki ....`,c:`daya berpikir yang melebihi makhluk lain`,d:[`daya tahan tubuh dan insting yang jauh lebih kuat dibandingkan semua makhluk hidup lainnya`,`perasaan yang melebihi makhluk lain`,`bentuk tubuh yang paling sempurna`],e:`Keutamaan hakiki manusia terletak pada akal/daya berpikir yang tidak dimiliki makhluk lain. Dengan akal itulah manusia layak mengemban amanah sebagai khalifah. Insting dan daya tahan hewan justru banyak yang melebihi manusia.`},
+{m:2,q:`Tujuan Al-Qur'an menjelaskan asal mula kejadian manusia dari tanah adalah untuk menggambarkan bahwa ....`,c:`unsur-unsur jasmaniah manusia terbuat dari zat yang ada di dalam tanah`,d:[`manusia harus selalu rendah hati karena berasal dari tanah dan akan kembali lagi menjadi tanah`,`manusia menyenangi tanah sebagai lahan hidupnya`,`derajat manusia sama rendahnya dengan tanah`],e:`Penjelasan asal kejadian dari saripati tanah (QS Al-Mu'minun: 12) menggambarkan bahwa unsur jasmani manusia tersusun dari zat-zat yang terkandung dalam tanah — jawaban resmi Tes Formatif modul.`},
+{m:2,q:`Urutan proses penciptaan manusia menurut QS Al-Mu'minun ayat 12-14 adalah ....`,c:`saripati tanah → nutfah → 'alaqah → mudghah → tulang → daging → makhluk berbentuk lain`,d:[`saripati tanah → 'alaqah → nutfah → tulang → mudghah → daging → makhluk berbentuk lain`,`nutfah → saripati tanah → mudghah → 'alaqah → daging → tulang → makhluk berbentuk lain`,`saripati tanah → mudghah → 'alaqah → nutfah → daging → tulang → makhluk berbentuk lain`],e:`Urutannya: saripati tanah, lalu nutfah (air mani) di tempat yang kokoh, menjadi 'alaqah (segumpal darah), mudghah (segumpal daging), tulang-belulang yang dibungkus daging, kemudian dijadikan makhluk berbentuk lain (ditiupkan ruh).`},
+{m:2,q:`Allah menegaskan bahwa tujuan penciptaan jin dan manusia adalah untuk beribadah kepada-Nya. Penegasan itu terdapat dalam ....`,c:`QS Adz-Dzariyat ayat 56`,d:[`QS Al-Baqarah ayat 30 yang berisi dialog Allah dengan para malaikat tentang penciptaan khalifah`,`QS Al-Isra ayat 70`,`QS Al-Jatsiyah ayat 13`],e:`"Wa ma khalaqtul jinna wal insa illa liya'budun" (QS 51:56): jin dan manusia diciptakan hanya untuk mengabdi kepada Allah. QS 2:30 tentang khalifah, QS 17:70 kemuliaan manusia, QS 45:13 penundukan alam.`},
+{m:2,q:`Pengertian mengabdikan diri kepada Allah yang paling tepat adalah ....`,c:`hidup dan mati manusia seluruhnya untuk Allah`,d:[`manusia bekerja keras di bidang profesinya masing-masing agar memperoleh penghasilan yang halal`,`manusia menuntut ilmu setinggi-tingginya`,`manusia rajin beribadah ritual di tempat ibadah`],e:`Sesuai QS Al-An'am 162: "Sesungguhnya salatku, ibadahku, hidupku, dan matiku hanyalah untuk Allah". Pengabdian mencakup totalitas hidup, bukan hanya ritual, kerja, atau menuntut ilmu semata.`},
+{m:2,q:`Agama Islam bermanfaat sebagai pedoman hidup karena merupakan suprasistem yang mencakup bidang ....`,c:`aqidah, keimanan, syari'ah, dan akhlak`,d:[`ekonomi, politik, sosial, dan budaya yang menyatu dalam kehidupan masyarakat muslim sehari-hari`,`ibadah ritual dan muamalah saja`,`hukum halal dan haram saja`],e:`Islam adalah suprasistem yang memayungi seluruh sistem kehidupan, dengan kerangka pokok aqidah/keimanan, syariah, dan akhlak — bukan hanya ritual, hukum, atau salah satu bidang saja.`},
+{m:2,q:`Manfaat agama Islam bagi manusia yang paling lengkap meliputi ....`,c:`informasi tentang makhluk, Khalik, alam gaib dan nyata, serta petunjuk tentang yang baik dan buruk`,d:[`informasi tentang makhluk dan Khalik serta hubungan yang terjalin di antara keduanya saja`,`petunjuk tentang perintah dan larangan saja`,`informasi tentang alam gaib dan alam nyata saja`],e:`Manfaat Islam mencakup semuanya: informasi tentang makhluk dan Khalik, alam gaib dan nyata beserta fungsinya, serta petunjuk baik-buruk, benar-salah, perintah-larangan. Pilihan lain hanya sebagian sehingga kurang lengkap.`},
+{m:2,q:`Pengertian khalifah Allah yang paling tepat adalah ....`,c:`pengendali dan pengatur bumi untuk dan atas nama Allah`,d:[`hamba yang senantiasa taat beribadah kepada Allah sepanjang hidupnya tanpa pernah lalai sedikit pun`,`utusan Allah yang menyampaikan wahyu di dunia`,`pemimpin tertinggi umat Islam sedunia`],e:`Khalifah = wakil/pengganti yang diberi wewenang mengendalikan dan mengatur bumi UNTUK dan ATAS NAMA Allah, sesuai ketentuan-Nya. Utusan penyampai wahyu adalah rasul, bukan makna khalifah di sini.`},
+{m:2,q:`Tugas manusia sebagai khalifah Allah di bumi adalah ....`,c:`memakmurkan bumi dan menciptakan ketenteraman di dunia atas petunjuk agama Allah`,d:[`menguasai seluruh sumber daya alam yang terkandung di bumi demi kesejahteraan umat manusia modern`,`menjauhi larangan Allah dan menunaikan salat`,`menaklukkan seluruh makhluk ciptaan Allah`],e:`Inti tugas kekhalifahan: memakmurkan bumi dan menciptakan ketenteraman BERDASARKAN petunjuk Allah — bukan menguasai alam semaunya. Menjalankan salat adalah bagian tugas kehambaan, bukan rumusan tugas khalifah.`},
+{m:2,q:`Dalam konteks hukum Islam, hak paling tepat diartikan sebagai ....`,c:`imbalan dari kewajiban-kewajiban yang telah ditunaikan`,d:[`segala sesuatu yang boleh dituntut seseorang dari orang lain kapan pun tanpa syarat tertentu`,`kebebasan penuh untuk berbuat sekehendak hati`,`pemberian negara kepada setiap warganya`],e:`Menurut modul, hak adalah imbalan dari kewajiban yang telah ditunaikan — hak dan kewajiban berpasangan. Adapun kewajiban adalah pekerjaan yang mendapat sanksi hukum bila ditinggalkan.`},
+{m:2,q:`Kewajiban dalam konteks hukum Islam berarti ....`,c:`pekerjaan yang akan mendapat sanksi hukum apabila ditinggalkan`,d:[`pekerjaan yang dilakukan secara sukarela demi kepentingan bersama seluruh anggota masyarakat`,`pekerjaan yang mendatangkan keuntungan bagi pelakunya`,`tugas yang diberikan atasan kepada bawahan`],e:`Definisi kewajiban dalam hukum Islam: pekerjaan yang bersanksi bila ditinggalkan (dan berpahala bila dikerjakan). Bukan sekadar kesukarelaan atau perintah atasan.`},
+{m:2,q:`Hak seseorang terhadap dirinya sendiri menurut Islam adalah ....`,c:`memenuhi keinginan diri sendiri tanpa merugikan orang lain`,d:[`memenuhi seluruh kebutuhan pribadinya lebih dahulu sebelum memperhatikan kepentingan orang lain`,`berbuat bebas sesuai kata hatinya`,`mengutamakan kepuasan jasmani semata`],e:`Islam mengakui hak individu atas dirinya, tetapi dibatasi rambu: tidak boleh merugikan orang lain dan tidak melanggar ketentuan Allah. Mendahulukan diri secara egois bukan makna hak terhadap diri sendiri.`},
+{m:2,q:`Tujuan hukum (syariah) Islam bagi manusia pada hakikatnya adalah ....`,c:`kebahagiaan manusia itu sendiri, di dunia dan di akhirat`,d:[`mengatur tata cara hidup dan pergaulan manusia agar tercipta ketertiban umum di masyarakat luas`,`agar manusia menjadi muslim yang taat`,`membatasi kebebasan manusia`],e:`Maqashid syariah bermuara pada kemaslahatan/kebahagiaan manusia dunia-akhirat (menjaga agama, jiwa, akal, keturunan, harta). Ketertiban adalah efeknya; tujuan hakikinya kebahagiaan manusia.`},
+{m:2,q:`Bunuh diri dilarang keras oleh ajaran Islam dengan alasan ....`,c:`melanggar hak terhadap diri sendiri`,d:[`menimbulkan kerugian yang sangat besar bagi keluarga dan orang-orang yang ditinggalkannya`,`melawan takdir yang ditetapkan Allah`,`menunjukkan sikap putus asa dari pertolongan Allah`],e:`Jawaban paling tepat menurut modul: bunuh diri melanggar hak terhadap diri sendiri — hidup adalah amanah Allah yang wajib dipelihara, manusia tidak berhak menghilangkannya.`},
+{m:2,q:`Hak manusia atas harta yang dimilikinya menurut Islam adalah ....`,c:`memelihara dan memanfaatkan harta itu di jalan Allah`,d:[`menggunakan hartanya secara bebas sekehendak hati karena diperoleh dari jerih payahnya sendiri`,`menimbun harta untuk jaminan masa depan keturunannya`,`menikmati seluruh hartanya tanpa kewajiban apa pun`],e:`Harta hakikatnya milik Allah yang diamanahkan; hak manusia adalah memelihara dan memanfaatkannya di jalan Allah, dan di dalamnya ada hak orang lain (zakat, infak). Bukan kebebasan mutlak atau penimbunan.`},
+{m:2,q:`Manusia disebut dalam Al-Qur'an dengan kata "basyar". Secara harfiah basyar berarti kulit, sehingga manusia dimaknai sebagai makhluk yang ....`,c:`berperasaan, yang dengan kulitnya dapat meraba dan merasakan sesuatu`,d:[`berkelompok dan selalu hidup bersama-sama dengan sesamanya dalam sebuah ikatan masyarakat`,`sering lupa dan tidak luput dari kesalahan`,`memiliki akal untuk berpikir`],e:`Basyar (kulit sebagai alat peraba) menunjuk manusia sebagai makhluk berperasaan dan berdimensi biologis. Makhluk berkelompok adalah makna an-nas, sedangkan pelupa adalah konotasi al-insan (dari nasiya).`},
+{m:2,q:`Sebutan "an-nas" bagi manusia dalam Al-Qur'an mengandung arti bahwa manusia adalah makhluk yang ....`,c:`berkelompok`,d:[`berpikir dan mampu mengembangkan ilmu pengetahuan untuk kemajuan peradaban umat manusia`,`berperasaan halus`,`beragama`],e:`An-nas berarti jenis/korps manusia seluruhnya sebagai keturunan Adam — menegaskan dimensi sosial manusia sebagai makhluk berkelompok yang saling membutuhkan.`},
+{m:2,q:`Kata "insan" untuk menyebut manusia berkonotasi dengan kata "nasiya" yang artinya lupa. Ini menunjukkan manusia adalah makhluk yang ....`,c:`tidak luput dari kesalahan dan lupa`,d:[`memiliki daya ingat yang sangat kuat sehingga mampu menghafal berbagai macam pengetahuan`,`selalu ingat kepada Penciptanya`,`pandai menyimpan rahasia`],e:`Insan-nasiya mengisyaratkan sifat dasar manusia: bisa lupa dan berbuat salah. Karena itu manusia dituntut selalu belajar, berzikir, dan bertobat.`},
+{m:2,q:`Berikut ini adalah sebutan manusia yang terdapat di dalam Al-Qur'an, KECUALI ....`,c:`al-nisyan`,d:[`al-insan`,`an-naas`,`al-basyar`],e:`Sebutan manusia dalam Al-Qur'an: al-insan, an-nas, al-basyar (juga bani Adam). "Al-nisyan" (kelupaan) bukan sebutan manusia — nasiya hanyalah akar kata yang berkonotasi dengan insan.`},
+{m:2,q:`Sebagai khalifah di bumi, manusia harus mempertanggungjawabkan perbuatannya kepada Allah atas apa yang dilakukannya ....`,c:`selama ia hidup`,d:[`sejak sebelum dilahirkan ke dunia sampai ia meninggal dunia dan dibangkitkan kembali kelak`,`setelah ia dewasa dan mapan`,`sebatas saat ia menjadi pemimpin`],e:`Yang dihisab adalah amal perbuatan selama hidup di dunia (sejak balig/mukalaf). Sebelum lahir belum ada amal, dan tanggung jawab tidak terbatas hanya saat menjabat sebagai pemimpin.`},
+{m:2,q:`Peran manusia sebagai khalifah akan berfungsi dengan baik apabila didukung oleh ....`,c:`kemampuan dan keinginan`,d:[`pengetahuan luas dan pengalaman hidup yang panjang di tengah-tengah kehidupan masyarakat`,`kecerdasan dan keturunan yang baik`,`kekayaan dan kekuasaan`],e:`Menurut modul, khalifah berfungsi baik bila ada keinginan (kemauan berdasarkan pertimbangan ilmiah) dan kemampuan melaksanakan keinginan itu. Kekayaan, keturunan, atau pengalaman bukan syarat pokoknya.`},
+{m:2,q:`Manusia disebut makhluk istimewa karena diberi ....`,c:`kewenangan untuk mengatur dirinya sendiri`,d:[`kebebasan tanpa batas untuk berbuat apa saja sesuai dengan kehendak dan keinginan hatinya`,`kekuatan fisik melebihi semua makhluk`,`umur yang paling panjang di antara makhluk`],e:`Keistimewaan manusia: diberi kewenangan memilih dan mengatur dirinya (free will) — namun setiap pilihan akan dimintai pertanggungjawaban. Kebebasannya tidak tanpa batas.`},
+{m:2,q:`QS Al-Jatsiyah ayat 13 menyatakan Allah menundukkan apa yang ada di langit dan di bumi untuk manusia. Ayat tersebut menunjukkan bahwa manusia ....`,c:`dipercaya untuk mengelola alam`,d:[`menjadi pemilik mutlak alam semesta beserta segala kekayaan yang terkandung di dalamnya`,`berkuasa penuh atas hasil-hasil alam`,`bebas mengeksploitasi alam`],e:`Taskhir (penundukan alam) berarti alam diamanahkan untuk DIKELOLA manusia sebagai khalifah — bukan dimiliki mutlak atau dieksploitasi bebas, sebab pemilik hakikinya tetap Allah.`},
+{m:2,q:`Dalam beberapa hal manusia memiliki kesamaan dengan hewan, KECUALI dalam hal ....`,c:`berpikir, beragama, dan berbudaya`,d:[`merasakan lapar, haus, dan dahaga ketika tubuhnya membutuhkan asupan makanan dan minuman`,`berkelompok dan berkembang biak`,`memiliki rasa sayang terhadap sesamanya`],e:`Kebutuhan biologis, hidup berkelompok, dan kasih sayang juga ada pada hewan. Yang membedakan manusia: akal untuk berpikir, fitrah beragama, dan kemampuan berbudaya.`},
+{m:2,q:`Fungsi ganda manusia dalam istilah agama dikenal sebagai fungsi ....`,c:`kekhalifahan dan kehambaan`,d:[`kepemimpinan dan kekuasaan yang dijalankan manusia untuk menaklukkan alam semesta raya`,`keduniaan dan keakhiratan`,`individual dan sosial`],e:`Manusia mengemban dua fungsi sekaligus: khalifah (mengelola-memakmurkan alam untuk kesejahteraan dunia) dan hamba/abdi (beribadah kepada Pencipta untuk kebahagiaan akhirat).`},
+{m:3,q:`Menurut Emile Durkheim, yang dimaksud dengan masyarakat adalah ....`,c:`suatu kenyataan yang objektif secara mandiri, bebas dari individu-individu yang menjadi anggotanya`,d:[`penjumlahan dari individu-individu yang jumlahnya sangat banyak dan hidup pada wilayah yang sama`,`kumpulan individu yang hidup bersama dalam suatu wilayah`,`jalinan hubungan-hubungan sosial antarindividu`],e:`Durkheim memandang masyarakat sebagai fakta sosial: kenyataan objektif yang berdiri sendiri, tidak sekadar penjumlahan individu anggotanya. Definisi "kumpulan individu di suatu wilayah" adalah pengertian umum, bukan rumusan Durkheim.`},
+{m:3,q:`Berikut ini termasuk unsur pokok masyarakat, KECUALI ....`,c:`adanya tokoh pemersatu yang dihormati`,d:[`manusia yang hidup bersama dalam suatu wilayah`,`bergaul dalam jangka waktu yang cukup lama`,`adanya kesadaran setiap anggota bahwa mereka merupakan bagian dari satu kesatuan`],e:`Unsur pokok masyarakat: hidup bersama, bergaul lama, dan kesadaran sebagai satu kesatuan. Tokoh pemersatu bisa saja ada, tetapi bukan unsur pokok terbentuknya masyarakat.`},
+{m:3,q:`Asal usul terbentuknya masyarakat bermula dari ....`,c:`fitrah manusia sebagai makhluk sosial yang membutuhkan orang lain`,d:[`perjanjian resmi yang dibuat oleh sekelompok orang untuk mendirikan sebuah pemerintahan bersama`,`kebutuhan ekonomi untuk saling berdagang`,`perintah penguasa untuk hidup berkelompok`],e:`Masyarakat terbentuk dari fitrah sosial manusia: saling membutuhkan → berinteraksi lama → tumbuh kesadaran kesatuan → dibuat aturan untuk menjaga hubungan. Bukan dari perjanjian resmi atau perintah penguasa.`},
+{m:3,q:`Masyarakat beradab dan sejahtera dapat dikonseptualisasikan sebagai masyarakat ....`,c:`madani`,d:[`modern yang ditopang kemajuan ilmu pengetahuan dan teknologi dalam seluruh aspek kehidupannya`,`agamis yang seluruh warganya beragama sama`,`makmur secara ekonomi`],e:`Konsep masyarakat beradab dan sejahtera adalah masyarakat madani (civil society): adil, terbuka, demokratis, sejahtera, dengan kesadaran ketuhanan yang tinggi — bukan sekadar modern atau kaya.`},
+{m:3,q:`Istilah "madani" pada masyarakat madani merujuk pada ....`,c:`masyarakat kota Madinah yang dibangun Nabi Muhammad SAW`,d:[`kata "madaniyah" yang berarti peradaban maju dan berkembang pesat dalam bidang material`,`nama seorang ulama besar`,`masyarakat perkotaan yang modern`],e:`Madani dinisbatkan pada masyarakat Madinah bentukan Nabi SAW — masyarakat adil, terbuka, dan menjunjung hukum yang menjadi teladan. (Ia memang juga berkaitan dengan makna peradaban, tetapi rujukan utamanya Madinah.)`},
+{m:3,q:`Masyarakat madani yang dibangun Nabi merupakan alternatif bagi masyarakat jahiliah. Adapun masyarakat madani yang hendak dibangun di dunia modern merupakan alternatif bagi bentuk pemerintahan ....`,c:`otoriter`,d:[`parlementer yang kekuasaannya dipegang oleh perdana menteri bersama kabinet bentukannya`,`demokratis`,`monarki konstitusional`],e:`Civil society modern digagas sebagai penyeimbang/alternatif terhadap pemerintahan otoriter yang menutup partisipasi rakyat. Demokrasi justru sejalan dengan masyarakat madani.`},
+{m:3,q:`Berikut ini adalah prinsip-prinsip masyarakat beradab dan sejahtera (masyarakat madani), KECUALI ....`,c:`otoritarianisme`,d:[`keadilan sosial dan egalitarianisme`,`pluralisme`,`supremasi hukum dan pengawasan sosial`],e:`Lima prinsip masyarakat madani: keadilan sosial, egalitarianisme, pluralisme, supremasi hukum, pengawasan sosial. Otoritarianisme (kekuasaan sewenang-wenang) justru bertentangan dengannya.`},
+{m:3,q:`Prinsip masyarakat madani berupa kesamaan tanpa diskriminasi baik etnis, agama, maupun suku disebut ....`,c:`egalitarianisme`,d:[`pluralisme, yaitu sikap menghormati kemajemukan masyarakat dengan menerimanya secara tulus`,`keadilan sosial`,`supremasi hukum`],e:`Egalitarianisme = persamaan derajat tanpa diskriminasi. Pluralisme menekankan sikap menghormati KEMAJEMUKAN, sedangkan supremasi hukum menempatkan hukum di atas segalanya.`},
+{m:3,q:`Sikap menerima dengan tulus bahwa kemajemukan masyarakat merupakan bagian dari karunia Allah dan kebajikan disebut ....`,c:`pluralisme`,d:[`egalitarianisme, yakni pandangan bahwa semua manusia pada dasarnya sama derajatnya di dunia`,`toleransi pasif`,`liberalisme`],e:`Pluralisme bukan sekadar mengakui masyarakat itu majemuk, tetapi menerimanya dengan tulus sebagai anugerah Allah dan kebajikan bersama. Egalitarianisme fokus pada kesamaan derajat, bukan kemajemukan.`},
+{m:3,q:`Hukum harus ditegakkan kepada semua warga tanpa memandang "atas" dan "bawah". Hal ini merupakan penjabaran dari prinsip ....`,c:`supremasi hukum`,d:[`keadilan sosial yang menuntut perlakuan adil terhadap setiap orang di dalam kehidupan masyarakat`,`egalitarianisme`,`pengawasan sosial`],e:`Menempatkan hukum di atas segalanya dan menegakkannya tanpa pandang bulu adalah inti supremasi hukum. Keadilan sosial lebih luas (distribusi hak), egalitarianisme soal kesamaan derajat.`},
+{m:3,q:`Ayat yang berkenaan dengan prinsip pengawasan sosial dalam masyarakat madani terdapat dalam ....`,c:`QS Al-Ashr ayat 1-3`,d:[`QS Al-Alaq ayat 1-5 yang berisi perintah membaca dengan menyebut nama Tuhan yang menciptakan`,`QS An-Nashr ayat 1-3`,`QS Al-Baqarah ayat 168`],e:`QS Al-Ashr menegaskan manusia merugi kecuali yang beriman, beramal saleh, dan SALING MENASIHATI dalam kebenaran dan kesabaran — itulah dasar pengawasan sosial. QS Al-Alaq 1-5 tentang perintah membaca.`},
+{m:3,q:`Ayat "walau syaa'a rabbuka la aamana man fil ardhi kulluhum jami'a..." (QS Yunus: 99) — sekiranya Allah menghendaki niscaya berimanlah semua manusia — berkenaan dengan prinsip masyarakat madani, yaitu ....`,c:`pluralisme`,d:[`egalitarianisme`,`supremasi hukum yang menuntut penegakan aturan terhadap seluruh warga tanpa memandang bulu`,`otoritarianisme`],e:`Ayat ini menunjukkan kemajemukan (termasuk perbedaan iman) adalah kehendak/desain Allah, dan tidak boleh ada pemaksaan — landasan prinsip pluralisme.`},
+{m:3,q:`Indonesia dikenal sebagai bangsa yang jamak (plural). Arti kata jamak adalah ....`,c:`majemuk`,d:[`bersatu dalam satu ikatan kebangsaan yang kokoh meskipun tinggal di wilayah yang berjauhan`,`banyak jumlah penduduknya`,`beraneka wilayahnya`],e:`Jamak = majemuk/plural: terdiri dari pelbagai suku, etnis, bahasa, dan agama. Bukan soal jumlah penduduk atau luas wilayah.`},
+{m:3,q:`Kesatuan kebangsaan Indonesia untuk pertama kalinya dinyatakan secara tegas dalam ....`,c:`Sumpah Pemuda 1928`,d:[`Proklamasi Kemerdekaan 17 Agustus 1945 yang menandai lahirnya negara Republik Indonesia`,`Pancasila`,`UUD 1945`],e:`Ikrar satu nusa, satu bangsa, satu bahasa pada Sumpah Pemuda 1928 adalah pernyataan kesatuan kebangsaan yang pertama — mendahului Proklamasi dan konstitusi.`},
+{m:3,q:`Pluralitas bangsa Indonesia tidak dimaksudkan untuk perpecahan. Makna tersebut digambarkan secara simbolik oleh ....`,c:`Bhinneka Tunggal Ika`,d:[`Pancasila sebagai dasar negara dan pandangan hidup seluruh rakyat Indonesia dalam bernegara`,`UUD 1945`,`Garuda Pancasila`],e:`Semboyan Bhinneka Tunggal Ika ("berbeda-beda tetapi tetap satu") adalah simbol bahwa kemajemukan tidak memecah kesatuan. Pancasila adalah dasar/falsafah negara, bukan simbol semboyannya.`},
+{m:3,q:`Dalam perspektif Al-Qur'an, Pancasila dapat dipandang sebagai "kalimatun sawa" (titik temu bersama) di antara pelbagai kelompok di Indonesia. Pendapat ini dikemukakan oleh ....`,c:`Nurcholish Madjid`,d:[`Abdurrahman Wahid, tokoh yang dikenal gigih memperjuangkan pluralisme dan toleransi di Indonesia`,`Amien Rais`,`Syafi'i Ma'arif`],e:`Nurcholish Madjid (Cak Nur) yang menyamakan Pancasila dengan kalimatun sawa — platform bersama seperti Piagam Madinah. Gus Dur memang tokoh pluralisme, tetapi bukan pengemuka pendapat ini dalam modul.`},
+{m:3,q:`Pancasila dinilai sebanding dengan Piagam Madinah, KECUALI dalam hal ....`,c:`keduanya merupakan kitab suci yang wajib diimani oleh seluruh pemeluk agama`,d:[`keduanya merupakan kesepakatan bersama di antara pelbagai kelompok yang berbeda-beda`,`keduanya dibuat untuk menghindari konflik di antara kelompok yang ada`,`keduanya menjunjung tinggi hak-hak yang sama`],e:`Pancasila dan Piagam Madinah sama-sama platform/kesepakatan bersama antar kelompok berbeda untuk hidup damai dan setara — tetapi keduanya bukan kitab suci dan tidak menggantikan agama.`},
+{m:3,q:`Dalam upaya menjaga kerukunan umat beragama, dialog antarumat perlu dilakukan untuk hal-hal berikut, KECUALI ....`,c:`mengkritik dan mengoreksi ajaran penganut agama lain`,d:[`mengikis kecurigaan di antara pemeluk agama yang berbeda-beda dalam kehidupan bermasyarakat`,`menumbuhkan sikap saling percaya`,`menghasilkan kesepakatan yang tidak merugikan satu sama lain`],e:`Dialog bertujuan saling memahami, bukan saling menghakimi ajaran. Mengkritik akidah penganut lain justru merusak kerukunan dan keluar dari etika dialog.`},
+{m:3,q:`"Tidak ada perdamaian di antara bangsa-bangsa tanpa adanya dialog antaragama..." Pernyataan terkenal tersebut dikemukakan oleh ....`,c:`Hans Kung`,d:[`Nurcholish Madjid, cendekiawan muslim Indonesia penggagas gagasan pluralisme keagamaan modern`,`Abdurrahman Wahid`,`Mukti Ali`],e:`Teolog Hans Kung yang menyatakan: tak ada damai antarbangsa tanpa dialog antaragama, dan tak ada dialog tanpa investigasi fondasi agama-agama. Cak Nur penggagas "kalimatun sawa" Pancasila.`},
+{m:3,q:`Dalam bahasa Arab, secara etimologis kata "hak" (haqq) mengandung arti berikut, KECUALI ....`,c:`aman`,d:[`lawan dari kebatilan, yakni sesuatu yang benar dan nyata keberadaannya menurut ketentuan`,`bagian`,`nasib`],e:`Secara etimologis haqq berarti antara lain: lawan batil (benar), bagian, dan nasib/ketetapan. "Aman" bukan termasuk arti etimologis hak.`},
+{m:3,q:`"Hak asasi manusia adalah klaim moral yang tidak dapat dicabut dan melekat pada diri setiap individu berdasarkan kemanusiaannya." Definisi tersebut dikemukakan oleh ....`,c:`Leah Levin`,d:[`Abraham Lincoln, yang juga terkenal dengan rumusan pemerintahan dari, oleh, dan untuk rakyat`,`John Locke`,`Aristoteles`],e:`Definisi HAM sebagai klaim moral yang melekat itu dari Leah Levin. Abraham Lincoln dikenal dengan definisi demokrasi, bukan HAM.`},
+{m:3,q:`Berikut ini termasuk bagian dari penghormatan hak asasi manusia, KECUALI ....`,c:`memberikan upah yang sama rata kepada semua orang tanpa memandang jenis pekerjaannya`,d:[`menghormati hak hidup setiap manusia`,`melindungi hak kehormatan manusia`,`membiarkan orang mengekspresikan kebebasannya selama tidak bertentangan dengan hukum`],e:`HAM menjamin hak hidup, kehormatan, dan kebebasan. Upah sama rata tanpa memandang beban kerja bukan tuntutan HAM — keadilan justru memberi sesuai hak dan kontribusinya.`},
+{m:3,q:`Puncak pengakuan dunia internasional terhadap hak asasi manusia ditandai dengan ....`,c:`dikeluarkannya Deklarasi Universal HAM oleh PBB tahun 1948`,d:[`lahirnya piagam Magna Charta di Inggris yang membatasi kekuasaan raja atas para bangsawannya`,`Revolusi Prancis dengan semboyan kebebasannya`,`berdirinya Mahkamah Internasional`],e:`Universal Declaration of Human Rights (10 Desember 1948) adalah puncak kesepakatan internasional tentang HAM, disusul ketentuan-ketentuan pelengkapnya. Magna Charta (1215) dan Revolusi Prancis adalah tonggak awal, bukan puncaknya.`},
+{m:3,q:`Puncak komitmen Islam terhadap hak asasi manusia dinyatakan Rasulullah dalam peristiwa haji Wada, yang berpesan tentang ....`,c:`hak hidup, hak perlindungan harta, dan hak kehormatan`,d:[`hak berpolitik, hak berserikat, dan hak mengeluarkan pendapat bagi seluruh umat manusia di dunia`,`hak beribadah dan hak menuntut ilmu`,`hak waris dan hak perwalian`],e:`Dalam khutbah haji Wada, Rasulullah menegaskan kesucian darah (hidup), harta, dan kehormatan manusia — jauh sebelum Barat merumuskan HAM sejak masa Renaissance.`},
+{m:3,q:`Demokrasi secara singkat dirumuskan sebagai pemerintahan ....`,c:`dari rakyat, oleh rakyat, dan untuk rakyat`,d:[`oleh para wakil rakyat yang dipilih melalui pemilihan umum yang berlangsung jujur dan adil`,`dari negara, oleh negara, untuk rakyat`,`dari rakyat yang diserahkan sepenuhnya kepada penguasa`],e:`Rumusan klasik Abraham Lincoln: government of the people, by the people, for the people — dari rakyat, oleh rakyat, untuk rakyat. Perwakilan hanyalah salah satu mekanismenya.`},
+{m:3,q:`Demokrasi modern tumbuh dari tradisi pencerahan, salah satunya ide "negara kontrak" (kontrak sosial) yang digagas oleh ....`,c:`Thomas Hobbes (1588-1679)`,d:[`Baron de Montesquieu (1689-1755), yang terkenal dengan teori pemisahan kekuasaan negara`,`Niccolo Machiavelli (1469-1527)`,`Karl Marx (1818-1883)`],e:`Hobbes lewat Leviathan menggagas negara lahir dari kontrak/perjanjian masyarakat. Montesquieu terkenal dengan trias politica, Machiavelli dengan sekularisme politik (Il Principe).`},
+{m:3,q:`Pernyataan berikut sesuai dengan makna demokrasi, KECUALI ....`,c:`memberikan kebebasan kepada rakyat untuk bertindak anarkis atas nama kebebasan berpendapat`,d:[`memberi kebebasan seluruh rakyat berpartisipasi dalam proses berbangsa dan bernegara`,`memberi hak kepada rakyat untuk memperingatkan setiap bentuk penyelewengan`,`pemimpin dan wakil rakyat dipilih melalui pemilu`],e:`Demokrasi menjamin partisipasi, kontrol rakyat, dan pemilu — tetapi kebebasannya dibatasi hukum. Anarkisme justru merusak demokrasi.`},
+{m:3,q:`Diberlakukannya demokrasi dalam suatu negara akan menghalangi munculnya ....`,c:`pemerintahan yang otoriter`,d:[`perbedaan pendapat di kalangan masyarakat dalam menyikapi berbagai kebijakan pemerintahnya`,`pergantian kekuasaan secara berkala`,`kebebasan pers dan media massa`],e:`Demokrasi lahir justru sebagai respons terhadap pemerintahan otoriter yang menutup partisipasi rakyat. Perbedaan pendapat, pergantian kekuasaan, dan kebebasan pers adalah buah demokrasi, bukan yang dihalangi.`},
+{m:3,q:`Ayat "wa amruhum syura bainahum" — dan urusan mereka diputuskan dengan musyawarah di antara mereka (QS Asy-Syura: 38) — memuat salah satu prinsip demokrasi dalam Islam, yaitu ....`,c:`musyawarah`,d:[`musawah, yaitu persamaan derajat seluruh manusia di hadapan Allah tanpa ada perbedaan apa pun`,`mufakat`,`keadilan`],e:`Ayat ini secara tegas memerintahkan syura (musyawarah) dalam memutuskan urusan bersama — prinsip demokrasi yang inheren dalam Islam, dipraktikkan Rasulullah saat memimpin Madinah.`},
+{m:3,q:`Bukti historis sikap demokratis Rasulullah dalam memimpin Madinah antara lain lahirnya ....`,c:`Piagam Madinah`,d:[`Perjanjian Hudaibiyah antara kaum muslimin dengan kaum kafir Quraisy di Makkah`,`Deklarasi Kairo`,`Konstitusi Usmani`],e:`Piagam Madinah lahir dari ruang kebebasan, persamaan, dan penghormatan hak antarkelompok (muslim, Yahudi, dan kabilah lain) — bukti praktik demokratis Rasulullah. Hudaibiyah adalah perjanjian damai dengan Quraisy.`},
+{m:4,q:`Para ulama mendefinisikan hukum syariat (hukum Islam) sebagai ....`,c:`kumpulan aturan yang berasal dari pembuat syariat (Allah SWT) yang berhubungan dengan perbuatan manusia`,d:[`peraturan atau adat yang secara resmi dianggap mengikat dan dikukuhkan oleh penguasa atau pemerintah`,`keputusan yang ditetapkan oleh hakim di pengadilan`,`patokan mengenai peristiwa alam tertentu`],e:`Hukum syariat berasal dari Allah (Syari'/pembuat syariat), mengatur perbuatan mukalaf berupa tuntutan mengerjakan, meninggalkan, atau pilihan. Aturan dari penguasa atau putusan hakim adalah hukum positif, bukan definisi hukum syariat.`},
+{m:4,q:`Dalam QS Al-'Ankabut ayat 45 dijelaskan tuntutan hukum bagi manusia agar melakukan ibadah berupa ....`,c:`membaca Al-Qur'an dan salat`,d:[`menunaikan zakat dan bersedekah kepada fakir miskin yang membutuhkan bantuan di sekitarnya`,`puasa dan haji`,`berzikir dan berdoa`],e:`QS 29:45: "Bacalah Kitab (Al-Qur'an) yang telah diwahyukan kepadamu dan dirikanlah salat; sesungguhnya salat mencegah dari perbuatan keji dan mungkar."`},
+{m:4,q:`Secara garis besar hukum syariat (hukum taklifi) terbagi menjadi lima macam, yaitu ....`,c:`wajib, sunah, makruh, haram, dan mubah`,d:[`wajib 'ain, wajib kifayah, sunah muakkad, sunah ghairu muakkad, dan mubah sebagai pelengkapnya`,`fardhu, halal, haram, sah, dan batal`,`perintah, larangan, anjuran, cegahan, dan pilihan`],e:`Lima hukum taklifi: wajib, sunah (mandub), haram, makruh, dan mubah. Wajib 'ain/kifayah dan sunah muakkad/ghairu muakkad hanyalah pembagian lebih rinci dari wajib dan sunah.`},
+{m:4,q:`Suatu perbuatan yang apabila dikerjakan mendapat pahala dan apabila ditinggalkan mendapat siksa disebut ....`,c:`wajib`,d:[`sunah, yaitu perbuatan yang sangat dianjurkan untuk dikerjakan oleh setiap orang muslim mukalaf`,`mubah`,`makruh`],e:`Itulah definisi wajib. Sunah: dikerjakan berpahala, ditinggalkan tidak disiksa. Makruh: ditinggalkan berpahala, dikerjakan tidak disiksa. Mubah: netral keduanya.`},
+{m:4,q:`Perbuatan yang apabila ditinggalkan mendapat pahala dan apabila dikerjakan mendapat siksa disebut ....`,c:`haram`,d:[`makruh, yaitu perbuatan yang dibenci meskipun orang yang mengerjakannya tidak sampai berdosa`,`wajib`,`mubah`],e:`Haram: meninggalkannya berpahala, mengerjakannya berdosa/disiksa. Makruh mirip tetapi lebih ringan — dikerjakan TIDAK sampai disiksa. Inilah beda kunci haram dan makruh.`},
+{m:4,q:`Perbuatan yang apabila ditinggalkan mendapat pahala dan apabila dikerjakan tidak mendapat siksa disebut ....`,c:`makruh`,d:[`haram, yaitu larangan keras yang pelakunya diancam dengan siksa dan dosa oleh Allah SWT`,`sunah`,`mubah`],e:`Makruh = dibenci: ditinggalkan berpahala, dikerjakan tidak disiksa. Kalau dikerjakan tetap disiksa berarti haram. Sunah kebalikannya (dikerjakan berpahala).`},
+{m:4,q:`Pengertian sunnah muakkad adalah perbuatan yang ....`,c:`amat sering dilakukan Rasulullah SAW dan jarang sekali beliau tinggalkan`,d:[`hanya beberapa kali dilakukan oleh Rasulullah SAW dan tidak menjadi kebiasaan rutin beliau`,`diwajibkan Rasulullah SAW kepada seluruh umatnya`,`dilakukan Rasulullah SAW khusus untuk dirinya sendiri`],e:`Sunnah muakkad = sunah yang dikuatkan: amat sering dikerjakan Nabi, jarang ditinggalkan (contoh: salat witir, dua rakaat sebelum subuh). Yang jarang beliau kerjakan disebut sunnah ghairu muakkad.`},
+{m:4,q:`Kewajiban yang dibebankan kepada setiap individu muslim tanpa bisa diwakilkan, seperti salat lima waktu, disebut ....`,c:`wajib 'ain`,d:[`wajib kifayah, yang gugur kewajibannya apabila telah dikerjakan oleh sebagian orang muslim`,`sunnah muakkad`,`fardhu kifayah`],e:`Wajib/fardhu 'ain melekat pada tiap individu (salat, puasa Ramadhan). Wajib kifayah gugur bila sudah ada yang menunaikan (contoh: salat jenazah) — bila tak seorang pun mengerjakan, semua berdosa.`},
+{m:4,q:`Berikut ini ungkapan yang dapat diklasifikasikan bernilai haram dalam Al-Qur'an, KECUALI ....`,c:`kalimat yang secara tegas mengandung kata-kata perintah keharusan untuk dikerjakan`,d:[`larangan yang dinyatakan dengan jelas dan tegas, misalnya dengan kata "harrama"`,`kalimat larangan yang disertai petunjuk (qarinah) bahwa perbuatan itu benar-benar dilarang`,`perintah untuk menjauhi suatu perbuatan`],e:`Ciri haram: kata harrama, larangan tegas dengan qarinah, atau perintah menjauhi. Kalimat berisi KEHARUSAN MENGERJAKAN justru menunjukkan hukum wajib, bukan haram.`},
+{m:4,q:`Yang dimaksud dengan prinsip hukum Islam sebagaimana dijelaskan para ulama adalah ....`,c:`kebenaran universal yang melekat dalam hukum Islam dan menjadi titik tolak pembinaannya`,d:[`aturan-aturan yang ditetapkan oleh para ulama berdasarkan dalil-dalil yang terdapat dalam Al-Qur'an`,`kaidah-kaidah fikih yang disepakati mazhab`,`kumpulan fatwa para mujtahid`],e:`Prinsip hukum Islam = kebenaran universal yang inheren dalam hukum Islam, menjadi titik tolak pelaksanaan dan pembinaannya — bukan aturan buatan ulama atau kumpulan fatwa.`},
+{m:4,q:`Jumlah dan urutan prinsip-prinsip hukum Islam menurut para ulama adalah tujuh prinsip, yaitu ....`,c:`tauhid, keadilan, amar makruf nahi munkar, kebebasan, persamaan, tolong-menolong, dan toleransi`,d:[`tauhid, keadilan, musyawarah, persatuan, kebebasan, persamaan, dan perdamaian antarumat manusia`,`iman, islam, ihsan, taqwa, tawakal, sabar, dan syukur`,`akidah, ibadah, muamalah, munakahat, jinayat, siyasah, dan akhlak`],e:`Tujuh prinsip hukum Islam: tauhid, keadilan ('adl), amar makruf nahi munkar, al-hurriyah (kebebasan), musawah (persamaan), ta'awun (tolong-menolong), tasamuh (toleransi).`},
+{m:4,q:`QS Al-A'raf ayat 172 (perjanjian primordial manusia dengan Allah) menjelaskan prinsip utama hukum Islam yaitu tauhid, yang mengandung arti ....`,c:`seluruh manusia ada di bawah ketetapan yang sama sebagai hamba Allah`,d:[`hukum Islam mengatur permasalahan manusia dari berbagai aspek berdasarkan prinsip keadilan yang merata`,`hukum Islam tidak diterapkan berdasarkan paksaan`,`semua manusia sama meskipun lahiriahnya berbeda`],e:`Prinsip tauhid: semua manusia berada di bawah ketetapan yang sama, yakni sebagai hamba Allah (QS 7:172 — kesaksian primordial "alastu birabbikum"). Keadilan dan kebebasan adalah prinsip tersendiri.`},
+{m:4,q:`Kaidah "masalah-masalah dalam hukum Islam apabila telah menyempit maka menjadi meluas, dan apabila telah meluas maka kembali menyempit" merupakan cabang dari prinsip ....`,c:`keadilan`,d:[`tauhid, karena seluruh hukum Islam bersumber dari Allah Yang Maha Esa dan kembali kepada-Nya`,`amar makruf nahi munkar`,`toleransi (tasamuh)`],e:`Kaidah kelenturan hukum (saat sempit/darurat menjadi luas, saat luas kembali menyempit) adalah cabang prinsip KEADILAN — hukum Islam adil menimbang kondisi hamba-Nya.`},
+{m:4,q:`"Beban hukum yang diciptakan Allah bertujuan untuk kemaslahatan hidup manusia, bukan untuk kepentingan Allah SWT." Pernyataan ini didasarkan pada QS ....`,c:`Al-Isra' ayat 7`,d:[`Al-Hujurat ayat 13 tentang penciptaan manusia bersuku-suku dan berbangsa-bangsa agar saling mengenal`,`Al-Baqarah ayat 2-3`,`Al-Maidah ayat 3`],e:`QS 17:7: "Jika kamu berbuat baik, berarti kamu berbuat baik untuk dirimu sendiri..." — kebaikan hukum Allah kembali kepada manusia sendiri, bukan untuk kepentingan Allah.`},
+{m:4,q:`Prinsip hukum Islam yang menyatakan sesama warga masyarakat harus saling membantu demi tercapainya kemaslahatan bersama adalah prinsip ....`,c:`ta'awun (tolong-menolong)`,d:[`musawah (persamaan derajat), yakni semua manusia sama kedudukannya di hadapan hukum Allah`,`tasamuh (toleransi)`,`keadilan`],e:`Ta'awun = saling menolong dalam kebaikan dan takwa (QS Al-Maidah: 2). Musawah tentang persamaan, tasamuh tentang toleransi terhadap perbedaan.`},
+{m:4,q:`Secara sederhana sunah (hadis) Nabi SAW diartikan sebagai ....`,c:`segala perkataan, perbuatan, dan ketetapan Nabi SAW`,d:[`seluruh kebiasaan masyarakat Arab pada zaman Nabi yang kemudian dilestarikan oleh umat Islam`,`penafsiran para sahabat atas ayat Al-Qur'an`,`kesepakatan para ulama mujtahid`],e:`Sunah/hadis = perkataan (qauliyah), perbuatan (fi'liyah), dan ketetapan/persetujuan (taqririyah) Nabi SAW. Kebiasaan Arab bukan sunah, dan kesepakatan ulama disebut ijmak.`},
+{m:4,q:`Hadis yang disampaikan para sahabat dengan ungkapan awal "Nabi SAW bersabda" digolongkan sebagai hadis ....`,c:`qauliyah (ucapan)`,d:[`taqririyah (ketetapan), yaitu diamnya Nabi sebagai tanda setuju atas perbuatan para sahabatnya`,`fi'liyah (perbuatan)`,`sifatiyah (sifat-sifat Nabi)`],e:`"Bersabda" menunjukkan ucapan → hadis qauliyah. Fi'liyah = perbuatan Nabi yang diceritakan sahabat; taqririyah = ketetapan/persetujuan Nabi atas perbuatan sahabat.`},
+{m:4,q:`Di antara ayat Al-Qur'an yang secara tegas memerintahkan umat Islam untuk taat kepada Allah SWT dan Rasul-Nya adalah ....`,c:`QS An-Nisa' ayat 59`,d:[`QS An-Nisa' ayat 1 tentang penciptaan manusia dari diri yang satu dan perintah bertakwa kepada Allah`,`QS Al-Baqarah ayat 59`,`QS An-Nisa' ayat 95`],e:`QS 4:59: "Taatilah Allah dan taatilah Rasul serta ulil amri di antara kamu..." — dalil pokok ketaatan kepada Allah, Rasul, dan pemimpin.`},
+{m:4,q:`QS An-Nahl ayat 44 menjelaskan salah satu tugas Nabi SAW, yaitu ....`,c:`menyampaikan dan menjelaskan ayat-ayat Allah SWT kepada manusia`,d:[`menghukum setiap umatnya yang melanggar aturan yang telah ditetapkan Allah di dalam kitab-Nya`,`menciptakan hukum baru menurut kehendaknya sendiri`,`menghafalkan seluruh wahyu`],e:`QS 16:44: "...Kami turunkan kepadamu Al-Qur'an agar kamu MENERANGKAN kepada umat manusia apa yang telah diturunkan kepada mereka..." — Nabi bertugas menyampaikan sekaligus menjelaskan (bayan).`},
+{m:4,q:`Dua hal yang diwariskan Nabi SAW yang apabila umat Islam berpegang teguh kepada keduanya maka akan selamat adalah ....`,c:`Al-Qur'an dan sunah`,d:[`keluarga (ahlul bait) dan para sahabat beliau yang setia menemani perjuangan menyebarkan Islam`,`ilmu dan amal`,`iman dan takwa`],e:`Hadis: "Aku tinggalkan untuk kalian dua perkara; kalian tidak akan tersesat selama berpegang pada keduanya: Kitabullah (Al-Qur'an) dan sunahku."`},
+{m:4,q:`Al-Qur'an memerintahkan salat, dan Rasulullah SAW juga memerintahkannya. Dalam hal ini posisi hadis terhadap Al-Qur'an adalah ....`,c:`memperkuat hukum yang telah ditetapkan Al-Qur'an`,d:[`menetapkan hukum baru yang berdiri sendiri dan tidak terkait langsung dengan ayat Al-Qur'an mana pun`,`membatasi kemutlakan ayat Al-Qur'an`,`menghapus hukum yang sudah ada`],e:`Bila hadis memerintahkan hal yang sudah diperintahkan Al-Qur'an, fungsinya ta'kid — memperkuat/menegaskan. Fungsi lain sunah: menjelaskan yang global, dan menetapkan hukum mandiri.`},
+{m:4,q:`Cara Nabi SAW menjelaskan hukum-hukum yang masih global dalam Al-Qur'an antara lain sebagai berikut, KECUALI ....`,c:`menghapus ayat-ayat yang dianggap tidak sesuai dengan perkembangan zaman`,d:[`memberikan perincian terhadap ayat-ayat yang masih global (mujmal)`,`membatasi kemutlakannya (taqyid)`,`mengkhususkan ayat yang masih bersifat umum (takhsis)`],e:`Bayan sunah terhadap Al-Qur'an: merinci yang mujmal (contoh: tata cara salat), men-taqyid yang mutlak, men-takhsis yang umum. Nabi tidak menghapus ayat karena "tak sesuai zaman".`},
+{m:4,q:`Contoh bahwa Nabi Muhammad SAW juga menetapkan hukum baru yang tidak disebutkan secara langsung dalam Al-Qur'an adalah ....`,c:`diharamkannya binatang buas yang bertaring`,d:[`diharamkannya daging babi bagi seluruh umat Islam sebagaimana tercantum di dalam kitab suci`,`diwajibkannya puasa Ramadhan`,`diwajibkannya haji bagi yang mampu`],e:`Haramnya binatang buas bertaring (dan burung bercakar tajam) ditetapkan melalui hadis — hukum mandiri sunah. Babi, puasa, dan haji sudah tegas diatur dalam Al-Qur'an.`},
+{m:4,q:`Ayat yang menjelaskan bahwa ucapan Nabi Muhammad SAW pada dasarnya adalah wahyu dari Allah SWT adalah ....`,c:`QS An-Najm ayat 3-4`,d:[`QS An-Nisa' ayat 59 yang memerintahkan ketaatan kepada Allah, Rasul, dan ulil amri di antara kamu`,`QS Al-Ahzab ayat 50`,`QS An-Najm ayat 34`],e:`QS 53:3-4: "Dan tidaklah yang diucapkannya itu menurut kemauan hawa nafsunya; ucapannya itu tiada lain hanyalah wahyu yang diwahyukan (kepadanya)."`},
+{m:4,q:`Tidak semua yang dikerjakan Nabi SAW menjadi sumber hukum yang harus diikuti umatnya, KECUALI ....`,c:`segala sesuatu yang dianjurkan oleh Nabi Muhammad SAW untuk dikerjakan`,d:[`kebiasaan beliau sebagai manusia biasa seperti cara berjalan, duduk, atau aktivitas kesehariannya`,`kebijaksanaan beliau semata-mata dalam masalah keduniaan`,`perbuatan yang dijelaskan syariat berlaku khusus bagi diri beliau sendiri`],e:`Yang TIDAK mengikat: kebiasaan manusiawi, kebijaksanaan duniawi (contoh: taktik pertanian), dan kekhususan Nabi. Sedangkan segala yang beliau anjurkan untuk dikerjakan jelas menjadi sumber hukum.`},
+{m:4,q:`Urgensi sunah Nabi SAW sebagai sumber hukum Islam antara lain berdasarkan argumen keimanan, maksudnya ....`,c:`menerima segala yang bersumber dari Rasulullah adalah konsekuensi beriman kepada Allah SWT`,d:[`orang yang hafal banyak hadis akan semakin bertambah kuat imannya kepada Allah dan Rasul-Nya`,`iman seseorang diukur dari banyaknya amalan sunah`,`sunah lebih mudah dipahami daripada Al-Qur'an`],e:`Salah satu konsekuensi iman kepada Allah adalah menerima segala yang bersumber dari utusan-Nya. Menolak sunah berarti cacat dalam keimanan — inilah argumen iman bagi kehujahan sunah.`},
+{m:5,q:`Secara etimologis, kata "agama" berasal dari bahasa Sanskerta, yaitu ....`,c:`a artinya tidak, gama artinya kacau`,d:[`a artinya jalan, gama artinya keselamatan yang harus ditempuh oleh setiap orang dalam hidupnya`,`a artinya cara, gama artinya jalan`,`a artinya tidak, gama artinya benar`],e:`Agama = a (tidak) + gama (kacau): sesuatu yang membuat kehidupan tidak kacau, karena berisi aturan dan pedoman hidup.`},
+{m:5,q:`Secara terminologi, agama meliputi sistem-sistem berikut, KECUALI ....`,c:`sistem aturan agar hidup manusia tidak kacau`,d:[`sistem kredo (kepercayaan) atas adanya sesuatu yang mutlak di luar manusia`,`sistem ritus (tata cara peribadatan) manusia kepada yang mutlak`,`sistem norma yang mengatur hubungan manusia dengan sesama dan alam sesuai tata keimanan itu`],e:`Tiga unsur terminologis agama: sistem kredo, sistem ritus, dan sistem norma. "Agar tidak kacau" adalah makna ETIMOLOGIS (a-gama), bukan bagian definisi terminologis.`},
+{m:5,q:`Menurut Ahmad Abdullah al-Masdoosi, agama diklasifikasikan ke dalam ....`,c:`tiga kategori`,d:[`empat kategori besar yang masing-masing terbagi lagi menjadi beberapa sub-kategori turunannya`,`dua kategori`,`lima kategori`],e:`Al-Masdoosi membagi agama menjadi 3 kategori: (1) wahyu dan non-wahyu, (2) misionaris dan non-misionaris, (3) rasial-lokal dan universal.`},
+{m:5,q:`Berikut ini yang TIDAK termasuk klasifikasi agama menurut al-Masdoosi adalah agama ....`,c:`nabi dan agama manusia`,d:[`wahyu dan non-wahyu`,`misionaris dan non-misionaris`,`rasial dan universal`],e:`Tiga klasifikasi al-Masdoosi: wahyu/non-wahyu, misionaris/non-misionaris, rasial-lokal/universal. "Agama nabi dan agama manusia" bukan termasuk klasifikasinya.`},
+{m:5,q:`Yang TIDAK termasuk agama wahyu di bawah ini adalah ....`,c:`Hindu`,d:[`Islam`,`Kristen`,`Yahudi`],e:`Agama wahyu (revealed religion): Islam, Kristen, Yahudi — diturunkan melalui wahyu kepada rasul. Hindu (juga Buddha, Konghucu) tergolong agama non-wahyu/budaya.`},
+{m:5,q:`Ilmu yang mengkaji secara sistematis tentang baik dan buruk disebut etika. Karena itu etika dapat pula dikatakan sebagai ....`,c:`teori tentang moral`,d:[`perilaku spontan manusia yang dilakukan tanpa melalui banyak pertimbangan pemikiran lagi`,`kumpulan adat kebiasaan masyarakat`,`aturan sopan santun pergaulan`],e:`Etika = kajian sistematis tentang baik-buruk = ilmu/teori tentang moral. Adapun perilaku spontan tanpa pertimbangan adalah pengertian AKHLAK.`},
+{m:5,q:`Perbedaan pokok antara etika (umum) dengan ilmu akhlak (etika Islam) terletak pada sumbernya, yaitu ....`,c:`etika mendasarkan pada akal, ilmu akhlak mendasarkan pada wahyu`,d:[`etika membahas perilaku lahiriah manusia, sedangkan ilmu akhlak membahas gerak-gerik batin manusia`,`etika untuk non-muslim, ilmu akhlak untuk muslim`,`etika bersifat teori, ilmu akhlak bersifat praktik`],e:`Etika umum hanya bersandar pada akal; ilmu akhlak (etika Islam) bersandar pada wahyu, sementara akal membantu terutama dalam perumusannya.`},
+{m:5,q:`Akhlak paling tepat didefinisikan sebagai ....`,c:`perilaku yang dilakukan tanpa banyak pertimbangan tentang baik dan buruk`,d:[`kajian yang tersusun secara sistematis mengenai perbuatan baik dan buruk dalam kehidupan manusia`,`sopan santun dalam pergaulan sehari-hari`,`aturan berperilaku yang ditetapkan masyarakat`],e:`Akhlak adalah keadaan jiwa yang melahirkan perbuatan secara spontan, tanpa banyak pertimbangan — bila yang lahir baik disebut akhlak mahmudah, bila buruk madzmumah. Kajian sistematisnya bernama etika.`},
+{m:5,q:`Aliran yang berpandangan "kebaikan dan keburukan diukur dari kebahagiaan kebanyakan orang" disebut hedonisme universal, salah satu penggagasnya adalah ....`,c:`John Stuart Mill (1806-1873)`,d:[`Epicurus, filsuf Yunani kuno yang mengajarkan kebahagiaan pribadi sebagai tujuan hidup manusia`,`Plato`,`Immanuel Kant`],e:`Hedonisme universal (utilitarianisme) menilai kebaikan dari kebahagiaan sebanyak-banyaknya orang — digagas antara lain John Stuart Mill. Epicurus tokoh hedonisme egoistik (kebahagiaan pribadi).`},
+{m:5,q:`Sumber utama moral dalam Islam adalah ....`,c:`Al-Qur'an`,d:[`akal sehat manusia yang mampu menimbang mana perbuatan yang baik dan mana yang buruk`,`tradisi masyarakat`,`hati nurani`],e:`Sumber moral Islam yang utama dan absolut adalah Al-Qur'an (dan sunah sebagai penjelasnya). Akal, tradisi, dan nurani hanya membantu, bersifat relatif dan bisa keliru.`},
+{m:5,q:`Agama tetap berperan besar menyelamatkan manusia modern dari krisis moral karena ajaran-ajaran agama bersifat ....`,c:`absolut`,d:[`fleksibel sehingga selalu dapat disesuaikan dengan perkembangan zaman dan selera masyarakatnya`,`relatif`,`terbuka untuk diubah`],e:`Nilai moral agama bersifat absolut (mutlak dari Allah), sehingga menjadi pedoman kokoh dan tujuan luhur — berbeda dengan moral hasil akal yang relatif dan berubah-ubah, yang justru memicu krisis (dislokasi, disorientasi).`},
+{m:5,q:`Akhlak yang sesuai dengan ketentuan Allah dan Rasul-Nya disebut akhlak mahmudah, sedangkan yang tidak sesuai disebut akhlak ....`,c:`madzmumah`,d:[`sayyi'ah, yaitu segala bentuk perbuatan tercela yang mendatangkan dosa bagi para pelakunya`,`mazmunah`,`majhulah`],e:`Pasangan istilahnya: akhlak mahmudah (terpuji/mulia) dan akhlak madzmumah (tercela). Keduanya ada yang bersifat batin dan lahir; akhlak batin melahirkan akhlak lahir.`},
+{m:5,q:`Menurut Imam al-Ghazali, sendi akhlak mulia yang bersifat batin ada empat, salah satunya adalah ....`,c:`hikmah`,d:[`jujur, yaitu kesesuaian antara ucapan dan perbuatan seseorang dalam menjalani kehidupannya`,`pemaaf`,`qana'ah`],e:`Empat sendi akhlak mulia menurut al-Ghazali: hikmah, terkendalinya amarah, terjaganya nafsu, dan keseimbangan ketiganya. Jujur, pemaaf, qana'ah adalah BUAH yang lahir dari sendi-sendi itu.`},
+{m:5,q:`Empat sendi akhlak batin yang tercela menurut al-Ghazali adalah ....`,c:`keji, bodoh, rakus, dan aniaya`,d:[`sombong, riya, dengki, dan dusta yang tumbuh di dalam hati manusia akibat lemahnya iman`,`marah, boros, kikir, dan malas`,`putus asa, pesimis, ragu, dan lalai`],e:`Sendi akhlak tercela: keji, bodoh, rakus, aniaya — dari keempatnya lahir sifat pemarah, boros, peminta, pesimis, putus asa, dan sebagainya. Sombong/riya/dengki adalah turunannya, bukan sendinya.`},
+{m:5,q:`Berikut ini termasuk akhlak terhadap Allah, KECUALI ....`,c:`salat`,d:[`tauhid, yaitu mengesakan Allah dan tidak menyekutukan-Nya dengan sesuatu apa pun juga`,`mahabbah (mencintai Allah)`,`zikir dan tawakal`],e:`Akhlak kepada Allah menurut modul: tauhid, syukur, tawakal, mahabbah, zikir. Salat termasuk IBADAH ritual (syariah), bukan kategori akhlak dalam pembagian ini — inilah jawaban Tes Formatifnya.`},
+{m:5,q:`Salah satu akhlak terhadap diri sendiri adalah sabar. Makna sabar yang paling tepat adalah ....`,c:`melaksanakan kewajiban dengan ikhlas serta tabah menghadapi musibah`,d:[`pasrah menerima nasib apa pun yang terjadi karena semuanya sudah menjadi guratan takdir Allah`,`menahan diri untuk tidak pernah marah`,`diam ketika diperlakukan sewenang-wenang`],e:`Sabar bukan pasrah pasif: ia mencakup sabar dalam ketaatan (melaksanakan kewajiban), sabar menghadapi musibah, dan sabar menjauhi maksiat. Pasrah tanpa ikhtiar justru keliru.`},
+{m:5,q:`Iffah sebagai akhlak terhadap diri sendiri berarti ....`,c:`menjaga kesucian diri dari hal-hal yang haram`,d:[`menerima dengan rasa cukup segala pemberian Allah yang diperoleh dari hasil usahanya sendiri`,`rendah hati kepada sesama manusia`,`teguh memegang pendirian`],e:`Iffah = memelihara kesucian/kehormatan diri, menjaga diri dari yang haram dan hina. Menerima dengan cukup adalah qana'ah; rendah hati adalah tawadhu.`},
+{m:5,q:`Yang TIDAK termasuk sikap tasamuh (toleransi) di bawah ini adalah ....`,c:`mengamalkan ajaran agama orang lain secara sukarela`,d:[`menghormati keyakinan agama yang dianut orang lain`,`tidak mencaci maki keyakinan orang lain`,`memberi bantuan kemanusiaan kepada orang yang berbeda agama`],e:`Tasamuh menghormati perbedaan dalam urusan sosial-kemanusiaan, tetapi TIDAK sampai mengamalkan/mencampuradukkan akidah dan ibadah agama lain (QS Al-Kafirun: lakum dinukum waliyadin).`},
+{m:5,q:`Ayat "Ya ayyuhan-nas inna khalaqnakum min dzakarin wa untsa..." (QS Al-Hujurat: 13) tentang penciptaan manusia dari lelaki dan perempuan agar saling mengenal, berkenaan dengan akhlak terhadap orang lain, yaitu ....`,c:`musawah (persamaan)`,d:[`ta'awun, yaitu sikap saling menolong antar sesama manusia dalam kebaikan dan ketakwaan`,`musyawarah`,`tasyakur`],e:`QS 49:13 menegaskan semua manusia setara — kemuliaan hanya diukur ketakwaan. Inilah dasar musawah/persamaan. Ta'awun dalilnya QS Al-Maidah: 2.`},
+{m:5,q:`Manusia tidak mungkin hidup sendirian, karena secara fitrah manusia adalah makhluk ....`,c:`sosial`,d:[`individual yang memiliki kepribadian dan tanggung jawab masing-masing atas segala perbuatannya`,`rasional`,`spiritual`],e:`Fitrah sosial membuat manusia saling membutuhkan — inilah dasar akhlak terhadap sesama: ukhuwah, ta'awun, tasamuh, dan musawah.`},
+{m:5,q:`Perintah berbuat baik (berbakti) kepada kedua orang tua ditegaskan Allah dalam ....`,c:`QS Al-Isra ayat 23-24`,d:[`QS Al-Hujurat ayat 13 tentang penciptaan manusia yang bersuku-suku agar saling mengenal satu sama lain`,`QS Yunus ayat 101`,`QS Al-Baqarah ayat 28`],e:`QS 17:23-24: perintah menyembah hanya kepada Allah dan berbuat ihsan kepada ibu-bapak — bahkan berkata "ah" pun dilarang, serta doa "rabbirhamhuma kama rabbayani shaghira".`},
+{m:5,q:`Salah satu akhlak terhadap sesama adalah ta'awun, yang berarti saling ....`,c:`menolong`,d:[`menghormati antara orang yang lebih muda dengan orang yang lebih tua dalam kehidupan sehari-hari`,`mengasihi`,`mengingatkan`],e:`Ta'awun = saling menolong, sebagaimana QS Al-Maidah 2: "Tolong-menolonglah kamu dalam (mengerjakan) kebajikan dan takwa, dan jangan tolong-menolong dalam berbuat dosa dan permusuhan."`},
+{m:5,q:`Ayat "Inna fi khalqis-samawati wal-ardhi wakhtilafil-laili wan-nahari la ayatil li ulil albab" (QS Ali Imran: 190) berkaitan dengan akhlak terhadap ....`,c:`alam`,d:[`Allah, karena berisi perintah untuk senantiasa mengingat kebesaran-Nya dalam setiap keadaan apa pun`,`diri sendiri`,`sesama manusia`],e:`Ayat penciptaan langit-bumi dan pergantian malam-siang mengajak manusia MEMIKIRKAN (tafakur) alam — bagian akhlak terhadap alam: memikirkannya dan memanfaatkannya secara bertanggung jawab.`},
+{m:5,q:`Wujud akhlak manusia terhadap alam adalah ....`,c:`memikirkan (tafakur) dan memanfaatkan alam dengan bertanggung jawab`,d:[`menaklukkan seluruh isi alam untuk memenuhi segala macam kebutuhan hidup manusia modern saat ini`,`membiarkan alam apa adanya tanpa disentuh`,`menyembah kekuatan alam`],e:`Akhlak terhadap alam: men-tafakur-inya sebagai ayat Allah dan memanfaatkannya dengan amanah (tidak merusak). Bukan eksploitasi bebas, bukan pula dibiarkan tanpa dikelola.`},
+{m:5,q:`Qana'ah sebagai buah akhlak mulia berarti ....`,c:`merasa cukup dan menerima dengan ridha pemberian Allah disertai tetap berikhtiar`,d:[`menahan seluruh keinginan duniawi dengan meninggalkan kehidupan ramai untuk menyendiri beribadah`,`menabung sebanyak-banyaknya untuk masa depan`,`menolak semua kesenangan dunia`],e:`Qana'ah = ridha dan merasa cukup atas karunia Allah, jauh dari rakus — namun tetap bekerja dan berikhtiar. Ia bukan berarti meninggalkan dunia (uzlah) atau menolak semua kesenangan.`},
+{m:5,q:`Di tengah krisis moral manusia modern seperti dislokasi dan disorientasi, penyebab utamanya adalah karena manusia modern ....`,c:`menjadikan akal sebagai satu-satunya sumber moral`,d:[`terlalu sibuk bekerja sehingga tidak sempat lagi memikirkan nilai-nilai kebaikan dalam hidupnya`,`meninggalkan adat istiadat leluhur`,`terpengaruh budaya asing`],e:`Krisis moral modern lahir ketika akal dijadikan satu-satunya ukuran baik-buruk — padahal akal relatif. Agama dengan moralnya yang absolut hadir memberi pedoman yang jelas dan tujuan luhur.`},
+{m:6,q:`Meyakini dengan hati, mengucapkan dengan lisan, dan melakukan perbuatan dengan anggota tubuh merupakan pengertian dari ....`,c:`iman`,d:[`ihsan, yaitu beribadah kepada Allah seakan-akan melihat-Nya, dan bila tidak mampu maka yakin dilihat-Nya`,`islam`,`amal`],e:`Itulah rumusan iman: tashdiq bil qalbi, iqrar bil lisan, amal bil arkan. Ihsan adalah kualitas ibadah "seakan melihat Allah"; Islam menunjuk kepasrahan lewat rukun Islam.`},
+{m:6,q:`Jika iman didefinisikan sebagai pendirian yang diwujudkan dalam bentuk bahasa dan perilaku, maka istilah iman identik dengan ....`,c:`kepribadian manusia seutuhnya, pendirian yang konsisten, serta memiliki kecerdasan, kemauan, dan keterampilan`,d:[`kepribadian manusia yang memiliki kecerdasan intelektual tinggi dan berwawasan yang sangat luas`,`sikap batin yang tersimpan dalam hati`,`ketaatan menjalankan ritual keagamaan`],e:`Iman identik dengan kepribadian utuh: pendirian konsisten yang terwujud dalam ucapan dan perilaku, ditopang kecerdasan (pengetahuan), kemauan, dan keterampilan. Bukan sekadar sikap batin atau kecerdasan saja.`},
+{m:6,q:`Pandangan para sarjana muslim bahwa ilmu mencakup ilmu Allah yang dirumuskan dalam "lauhul mahfudz" yang disampaikan melalui Al-Qur'an dan As-Sunnah, tercantum dalam ....`,c:`QS Al-Buruj ayat 21-22`,d:[`QS Al-Baqarah ayat 21-22 tentang perintah menyembah Allah yang telah menciptakan manusia`,`QS Al-Maidah ayat 21-22`,`QS Al-Hajj ayat 21-22`],e:`QS 85:21-22: "Bahkan (yang didustakan itu) ialah Al-Qur'an yang mulia, yang (tersimpan) dalam (tempat) yang terjaga (lauhul mahfudz)." Dari sinilah pandangan Al-Qur'an sebagai sumber ilmu.`},
+{m:6,q:`Menurut pandangan Islam, cakupan ilmu yang paling lengkap meliputi ....`,c:`ilmu Allah yang disampaikan melalui Al-Qur'an dan As-Sunnah, serta pengetahuan (knowledge) dan sains (science)`,d:[`seluruh pengetahuan dan sains modern yang dikembangkan oleh para ilmuwan di perguruan tinggi`,`ilmu agama yang bersumber dari kitab suci saja`,`ilmu yang terbukti secara empiris saja`],e:`Ilmu dalam Islam tidak terbatas knowledge & science, tetapi mencakup pula ilmu Allah (lauhul mahfudz) yang disampaikan lewat Al-Qur'an dan As-Sunnah — jadi jawaban terlengkap yang mencakup semuanya.`},
+{m:6,q:`Selain didorong mencari dan menggunakan ilmu, seorang muslim juga diwajibkan menyebarkan ilmunya. Perintah ini antara lain terdapat dalam ....`,c:`QS At-Taubah ayat 122`,d:[`QS Al-Baqarah ayat 122 yang mengingatkan Bani Israil atas nikmat yang telah dilimpahkan kepadanya`,`QS Ali Imran ayat 122`,`QS Al-Maidah ayat 122`],e:`QS 9:122: hendaknya ada sekelompok orang yang memperdalam ilmu agama (tafaqquh fid-din) untuk MEMBERI PERINGATAN/mengajarkan kaumnya apabila telah kembali — dasar kewajiban menuntut sekaligus menyebarkan ilmu.`},
+{m:6,q:`Menurut sebagian ulama, ayat Al-Qur'an yang berbicara tentang alam materi dan fenomenanya serta memerintahkan manusia mengetahui dan memanfaatkannya berjumlah sekitar ....`,c:`750 ayat`,d:[`620 ayat yang tersebar di dalam berbagai surah, baik surah makkiyah maupun surah madaniyah`,`700 ayat`,`650 ayat`],e:`Sekitar 750 ayat Al-Qur'an berbicara tentang alam dan fenomenanya. Adapun angka 620 adalah jumlah KATA AMAL dalam Al-Qur'an — jangan tertukar.`},
+{m:6,q:`Kata "sakhkhara" dalam Al-Qur'an yang berkaitan dengan fenomena alam diartikan dengan ....`,c:`menundukkan`,d:[`menciptakan segala sesuatu yang ada di langit dan di bumi beserta seluruh isinya untuk manusia`,`memelihara`,`menghiasi`],e:`Sakhkhara = menundukkan: Allah menundukkan (memudahkan) alam — laut, sungai, matahari, bulan — agar dapat dimanfaatkan manusia (taskhir). Berbeda dengan khalaqa (menciptakan).`},
+{m:6,q:`Sikap Islam apabila penggunaan suatu hasil teknologi telah melalaikan seseorang dari zikir dan tafakur adalah ....`,c:`mengarahkan dan memperingatkan manusia penggunanya, bukan menolak teknologinya`,d:[`menolak dan mengharamkan hasil teknologi tersebut agar tidak semakin merusak kehidupan umat manusia`,`membatasi penggunaannya hanya untuk ulama`,`membiarkannya berkembang tanpa aturan`],e:`Bila teknologi melalaikan, yang dibenahi manusianya. Teknologi baru ditolak Islam bila SEJAK DINI diperkirakan mengalihkan manusia dari jati diri dan tujuan penciptaannya.`},
+{m:6,q:`Menurut Muhammad Quthb dalam Manhaj At-Tarbiyah Al-Islamiyah, seni Islam adalah ekspresi keindahan tentang alam, kehidupan, dan manusia yang mengantarkan menuju pertemuan sempurna antara ....`,c:`kebenaran dan keindahan`,d:[`akidah dan syariah yang bersumber dari wahyu Allah dan sunah Rasul-Nya secara bersama-sama`,`hak dan kewajiban`,`dunia dan akhirat`],e:`Seni Islam tidak harus berupa nasihat langsung; ia ekspresi keindahan sesuai fitrah yang mempertemukan secara sempurna kebenaran dan keindahan.`},
+{m:6,q:`Padanan kata "amal" dalam bahasa Indonesia adalah ....`,c:`bekerja`,d:[`beribadah kepada Allah dengan penuh keikhlasan sesuai tuntunan yang diajarkan oleh Rasulullah SAW`,`berpikir`,`berzikir`],e:`Amal = kerja/bekerja. Dalam Al-Qur'an terdapat 620 kata amal — menunjukkan besarnya perhatian Islam terhadap kerja nyata yang bermanfaat (amal saleh).`},
+{m:6,q:`Kata "amal" di dalam Al-Qur'an terdapat sebanyak ....`,c:`620 kata`,d:[`750 kata yang tersebar pada ayat-ayat makkiyah dan madaniyah di seluruh surah Al-Qur'an`,`260 kata`,`126 kata`],e:`Ada 620 kata amal dalam Al-Qur'an. Angka 750 adalah jumlah ayat tentang alam dan fenomenanya — dua angka ini sering dijadikan pengecoh satu sama lain.`},
+{m:6,q:`Empat pandangan Islam dalam etos kerja adalah ....`,c:`niat sebagai dasar nilai kerja, konsep ihsan dalam bekerja, bekerja sebagai bentuk keberadaan manusia, dan mukmin yang kuat lebih disukai`,d:[`bekerja keras, bekerja cerdas, bekerja ikhlas, dan bekerja tuntas sesuai bidang keahlian masing-masing`,`disiplin, jujur, hemat, dan tanggung jawab`,`profesional, produktif, kreatif, dan inovatif`],e:`Empat pandangan etos kerja Islam menurut modul: (1) niat/komitmen sebagai dasar nilai kerja, (2) ihsan dalam bekerja, (3) bekerja sebagai bentuk keberadaan manusia, (4) mukmin yang kuat lebih disukai Allah daripada yang lemah.`},
+{m:6,q:`Pengertian wajib (fardlu) adalah ....`,c:`melaksanakannya mendapat pahala, meninggalkannya mendapat siksa`,d:[`melaksanakan atau tidak melaksanakannya sama-sama mendapat pahala dari Allah SWT selama niatnya baik`,`melaksanakannya mendapat siksa, meninggalkannya mendapat pahala`,`melaksanakan atau meninggalkannya tidak berakibat apa-apa`],e:`Wajib: dikerjakan berpahala, ditinggalkan berdosa/disiksa. Menuntut ilmu termasuk yang hukumnya wajib bagi setiap muslim.`},
+{m:6,q:`Berpikir dalam perspektif ajaran Islam merupakan suatu keharusan bagi manusia, dengan landasan ....`,c:`tuntutan Allah kepada manusia sebagai ciptaan-Nya`,d:[`kebutuhan manusia untuk menjadi pandai agar mampu bersaing dengan bangsa-bangsa lain di dunia`,`tradisi para ilmuwan muslim terdahulu`,`anjuran para ulama kontemporer`],e:`Banyak ayat menuntut manusia berpikir (afala ta'qilun, afala tatafakkarun) — berpikir adalah tuntutan Allah kepada manusia sebagai ciptaan-Nya, bukan sekadar kebutuhan kompetisi atau tradisi.`},
+{m:6,q:`Penjelasan Al-Qur'an tentang kewajiban menuntut ilmu di antaranya tercantum pada surah ke- ....`,c:`9 ayat 122`,d:[`9 ayat 123 yang berisi perintah memerangi orang-orang kafir yang berada di sekitar kaum muslimin`,`9 ayat 124`,`9 ayat 125`],e:`QS At-Taubah (surah ke-9) ayat 122: perintah agar sebagian kaum memperdalam pengetahuan agama (liyatafaqqahu fid-din) lalu mengajarkannya — dalil kewajiban menuntut ilmu.`},
+{m:6,q:`Berpikir ilmiah yang sesuai dengan kaidah berpikir dalam Islam adalah menjadikan ....`,c:`Al-Qur'an sebagai sumber berpikir`,d:[`Allah sebagai objek berpikir dengan merenungkan Zat-Nya secara terus-menerus dan mendalam`,`Al-Qur'an sebagai objek berpikir`,`akal sebagai sumber kebenaran tertinggi`],e:`Kaidahnya: Al-Qur'an menjadi SUMBER/titik tolak berpikir (objek pikir adalah ciptaan Allah, alam semesta). Zat Allah tidak boleh dijadikan objek pikir; akal pun bukan sumber kebenaran tertinggi.`},
+{m:6,q:`Ciri-ciri berpikir ilmiah antara lain sebagai berikut, KECUALI ....`,c:`subjektif, mengikuti perasaan dan keinginan pribadi orang yang berpikir`,d:[`objektif, data yang menjadi acuan tidak ditambah atau dikurangi`,`integratif, berpikir secara utuh dan terpadu`,`sistematis dan rasional`],e:`Berpikir ilmiah itu objektif (tidak mengada-ada), salih-sahih (tepat-benar), integratif, sistematis (prosedural), dan rasional. Subjektivitas justru lawan dari berpikir ilmiah.`},
+{m:6,q:`"Al-'ilmu bila 'amalin kasy-syajari bila tsamarin" artinya adalah ilmu yang ....`,c:`tidak diamalkan bagaikan pohon yang tidak berbuah`,d:[`diamalkan dengan ikhlas bagaikan pohon rindang yang buahnya dapat dinikmati oleh banyak orang`,`tidak diamalkan bagaikan pohon yang berbuah`,`diamalkan bagaikan pohon yang tidak berbuah`],e:`Ungkapan tersebut berarti: ilmu tanpa amal bagaikan pohon tak berbuah — ada wujudnya tetapi tidak memberi manfaat. Ilmuwan berdosa bila ilmunya tidak diamalkan.`},
+{m:6,q:`Sebuah hadis menjelaskan "al-ulama'u waratsatul anbiya", artinya ulama/ilmuwan adalah ahli waris ....`,c:`para nabi`,d:[`para sahabat Nabi yang telah berjasa besar dalam menyebarkan ajaran agama Islam ke seluruh dunia`,`para tabi'in`,`para wali`],e:`Ulama adalah pewaris para nabi — yang diwariskan bukan harta, melainkan ilmu dan tugas membimbing umat. Karena itu kedudukan orang berilmu sangat mulia.`},
+{m:6,q:`Menuntut dan mengamalkan ilmu pengetahuan adalah suatu kewajiban. Istilah kewajiban dalam bahasa agama adalah ....`,c:`fardlu`,d:[`sunnah, yaitu perbuatan yang dianjurkan untuk dikerjakan oleh setiap orang muslim yang mampu`,`jaiz`,`mubah`],e:`Kewajiban = fardlu/wajib: dikerjakan berpahala, ditinggalkan berdosa. "Thalabul 'ilmi faridhatun 'ala kulli muslim" — menuntut ilmu itu fardlu bagi setiap muslim.`},
+{m:6,q:`Pengertian tanggung jawab dalam bahasa agama disebut ....`,c:`hisab`,d:[`akuntabilitas, yaitu kesediaan seseorang untuk mempertanggungjawabkan segala hal yang dikerjakannya`,`muhasabah`,`mizan`],e:`Dalam bahasa agama, tanggung jawab disebut hisab (perhitungan) — semua amal akan diperhitungkan. Akuntabilitas adalah istilah populernya dalam bahasa modern, bukan bahasa agama.`},
+{m:6,q:`Berikut ini adalah prinsip-prinsip tanggung jawab, KECUALI nilai ....`,c:`prestise`,d:[`amanah`,`keimanan`,`prestasi`],e:`Prinsip tanggung jawab: amanah, iman, dan prestasi. Prestise (gengsi/wibawa) bukan prinsip tanggung jawab — pengecoh yang mirip bunyinya dengan prestasi.`},
+{m:6,q:`Berikut ini adalah bentuk-bentuk tanggung jawab dalam pandangan Islam, KECUALI ....`,c:`mementingkan diri sendiri`,d:[`menjaga kualitas amal`,`bekerja tepat waktu`,`tidak merugikan orang lain`],e:`Tiga bentuk tanggung jawab: (1) menjaga kualitas amal, (2) bekerja tepat waktu, (3) tidak merugikan orang lain. Mementingkan diri sendiri justru bertentangan dengan tanggung jawab.`},
+{m:6,q:`Ayat Al-Qur'an yang menjelaskan bahwa pendengaran, penglihatan, dan hati akan dimintai pertanggungjawaban — sehingga dilarang mengikuti sesuatu tanpa ilmu — adalah ....`,c:`QS Al-Isra (17) ayat 36`,d:[`QS Yasin (36) ayat 65 tentang mulut yang dikunci dan tangan yang berbicara pada hari kiamat kelak`,`QS Hud (11) ayat 61`,`QS Al-Baqarah (2) ayat 111`],e:`QS 17:36: "Janganlah kamu mengikuti apa yang kamu tidak mempunyai pengetahuan tentangnya. Sesungguhnya pendengaran, penglihatan, dan hati, semuanya akan diminta pertanggungjawabannya."`},
+{m:6,q:`Penjelasan bahwa demi waktu semua manusia merugi kecuali yang beriman, beramal saleh, serta saling menasihati dalam kebenaran dan kesabaran, terdapat dalam Al-Qur'an surah ke- ....`,c:`103 ayat 1-3`,d:[`101 ayat 1-3 yang menggambarkan hari kiamat ketika manusia bagaikan anai-anai yang bertebaran`,`102 ayat 1-3`,`104 ayat 1-3`],e:`QS Al-Ashr adalah surah ke-103. Surah 101 = Al-Qari'ah, 102 = At-Takatsur, 104 = Al-Humazah. Al-Ashr menjadi dasar disiplin waktu dan pengawasan sosial.`},
+{m:6,q:`Ayat yang menjelaskan bahwa keindahan (wanita, anak-anak, harta benda) dijadikan sebagai kesenangan hidup manusia di dunia terdapat pada surah ke- ....`,c:`3 ayat 14`,d:[`3 ayat 15 yang menjelaskan balasan surga bagi orang-orang yang bertakwa kepada Tuhannya`,`3 ayat 16`,`3 ayat 17`],e:`QS Ali Imran (3) ayat 14: "Dijadikan indah pada (pandangan) manusia kecintaan kepada apa-apa yang diingini..." — dasar bahwa rasa keindahan adalah fitrah manusia (terkait pembahasan seni).`},
+{m:6,q:`Berikut ini termasuk tanggung jawab ilmuwan, KECUALI ....`,c:`cukup berdasarkan akal sehat semata`,d:[`bernilai ibadah`,`berdasarkan kebenaran ilmiah dan ilmu amaliah`,`menyebarluaskan ilmunya`],e:`Tanggung jawab ilmuwan (dan seniman): bernilai ibadah, berdasar kebenaran ilmiah, ilmu amaliah (diamalkan), dan menyebarluaskan ilmu. "Cukup akal sehat" bukan termasuk — ilmu harus berpijak kebenaran ilmiah dan wahyu.`},
+{m:6,q:`Tanggung jawab seniman muslim pada dasarnya lebih mengutamakan agar budaya yang berkembang tidak bertentangan dengan ....`,c:`fitrah insaniyah`,d:[`selera masyarakat modern yang terus berubah mengikuti perkembangan zaman dan teknologi terkini`,`ekspresi estetika`,`kreativitas seniman`],e:`Seni lahir dari fitrah manusia yang mencintai keindahan; maka seniman bertanggung jawab menjaga karyanya tetap sesuai fitrah insaniyah — tidak merusak nilai kemanusiaan dan tujuan penciptaan.`},
+{m:7,q:`Budaya akademik dalam Islam mengandung arti ....`,c:`kebiasaan atau tradisi membahas masalah keilmuan yang dikembangkan Islam`,d:[`kebiasaan tentang tata cara beribadah yang benar sesuai tuntunan Rasulullah SAW dan para sahabatnya`,`tradisi yang berkaitan dengan masalah ketuhanan`,`budaya kampus perguruan tinggi Islam`],e:`Budaya akademik Islam = tradisi ilmiah/kebiasaan membahas persoalan keilmuan yang berkembang di dunia Islam — bukan soal tata ibadah atau sebatas budaya kampus.`},
+{m:7,q:`Ayat Al-Qur'an yang pertama kali turun adalah ....`,c:`QS Al-'Alaq ayat 1-5`,d:[`QS Al-Fatihah ayat 1-7 yang menjadi induk Al-Qur'an dan selalu dibaca dalam setiap rakaat salat`,`QS Al-Qalam ayat 1-7`,`QS Al-Muddatstsir ayat 1-7`],e:`Wahyu pertama adalah QS Al-'Alaq 1-5, turun di Gua Hira — diawali perintah "iqra" (bacalah). Ini bukti Islam sejak awal mendorong ilmu pengetahuan.`},
+{m:7,q:`Ayat yang berbunyi "Bacalah dengan (menyebut) nama Tuhanmu yang menciptakan" adalah ....`,c:`QS Al-'Alaq ayat 1`,d:[`QS Al-'Alaq ayat 3 yang berbunyi bacalah dan Tuhanmulah Yang Maha Pemurah terhadap hamba-Nya`,`QS Al-'Alaq ayat 2`,`QS Al-Qalam ayat 1`],e:`"Iqra bismi rabbikal ladzi khalaq" adalah QS Al-'Alaq ayat 1. Ayat 2: manusia dari 'alaq; ayat 3: "iqra wa rabbukal akram" (bacalah, dan Tuhanmu Maha Pemurah).`},
+{m:7,q:`Berikut ini bentuk apresiasi Al-Qur'an terhadap pentingnya ilmu pengetahuan, KECUALI ....`,c:`diwajibkannya seorang muslim mengerjakan salat`,d:[`wahyu yang pertama turun berisi perintah membaca`,`tugas kekhalifahan di bumi akan sukses kalau didukung ilmu`,`Allah mengangkat derajat orang yang beriman dan berilmu`],e:`Apresiasi Al-Qur'an pada ilmu: perintah iqra, ilmu syarat sukses khalifah, muslim tak boleh berhenti menambah ilmu, dan derajat orang berilmu diangkat (QS 58:11). Kewajiban salat adalah perkara ibadah, bukan bentuk apresiasi ilmu.`},
+{m:7,q:`Allah akan mengangkat derajat orang-orang yang beriman dan berilmu pengetahuan beberapa derajat. Hal ini ditegaskan dalam ....`,c:`QS Al-Mujadilah ayat 11`,d:[`QS Al-Baqarah ayat 30 tentang penunjukan manusia sebagai khalifah Allah di muka bumi ini`,`QS Ali Imran ayat 191`,`QS Az-Zumar ayat 18`],e:`QS 58:11: "...niscaya Allah akan mengangkat (derajat) orang-orang yang beriman di antaramu dan orang-orang yang diberi ilmu beberapa derajat."`},
+{m:7,q:`Al-Qur'an mengecam orang-orang yang beragama hanya karena ikut-ikutan (taklid buta) tanpa dasar ilmu. Kecaman ini dijelaskan dalam ....`,c:`QS Al-Baqarah ayat 170 dan Al-Maidah ayat 104`,d:[`QS Al-Baqarah ayat 107 dan Al-Maidah ayat 140 tentang kekuasaan Allah atas langit dan bumi seisinya`,`QS Al-Baqarah ayat 117 dan Al-Maidah ayat 114`,`QS Al-Baqarah ayat 77 dan Al-Maidah ayat 40`],e:`QS 2:170 & 5:104 mengecam mereka yang berkata "cukuplah bagi kami apa yang kami dapati dari nenek moyang kami" — beragama harus berdasarkan ilmu, bukan ikut-ikutan.`},
+{m:7,q:`Tiga tahapan/metode yang diajarkan QS An-Nahl ayat 125 untuk mengajak manusia ke jalan Allah adalah ....`,c:`hikmah, nasihat yang baik, dan bantahan (debat) dengan cara yang lebih baik`,d:[`membaca ayat Al-Qur'an, menerjemahkannya, dan menafsirkannya secara mendalam kepada masyarakat`,`keteladanan, pembiasaan, dan pengajaran`,`lisan, tulisan, dan perbuatan nyata`],e:`QS 16:125: "Serulah ke jalan Tuhanmu dengan hikmah dan mauizhah hasanah (pelajaran yang baik), dan bantahlah mereka dengan cara yang lebih baik (jidal ahsan)."`},
+{m:7,q:`Muslim yang memiliki budaya akademik harus menggabungkan tiga unsur, yaitu ....`,c:`kecerdasan akal, iman yang kokoh, dan hati yang tunduk kepada Allah SWT`,d:[`gelar akademik yang tinggi, karya ilmiah yang banyak, dan jabatan yang terhormat di masyarakat luas`,`rajin membaca, rajin menulis, dan rajin berdiskusi`,`ilmu agama, ilmu umum, dan keterampilan`],e:`Budaya akademik Islam memadukan kecerdasan akal (pikir), iman yang kokoh, dan ketundukan hati (zikir) — bukan diukur gelar, jabatan, atau banyaknya karya semata.`},
+{m:7,q:`Karakteristik seorang muslim yang berbudaya akademik (ulul albab) dijelaskan dalam ....`,c:`QS Ali 'Imran ayat 191-193`,d:[`QS Al-Baqarah ayat 170-173 tentang larangan mengikuti tradisi nenek moyang yang tidak berdasar ilmu`,`QS Ali 'Imran ayat 91-93`,`QS Al-Baqarah ayat 30`],e:`QS 3:191-193 menggambarkan ulul albab: selalu mengingat Allah sambil berdiri, duduk, berbaring, dan memikirkan penciptaan langit dan bumi — paduan zikir dan pikir.`},
+{m:7,q:`Karakteristik orang berbudaya akademik menurut Al-Qur'an adalah selalu ....`,c:`mengingat Allah dan memikirkan ciptaan-Nya`,d:[`menghadiri berbagai forum ilmiah yang diselenggarakan oleh kampus-kampus di dalam dan luar negeri`,`berusaha mencari rezeki yang halal`,`menghafal ayat-ayat Al-Qur'an`],e:`Ciri ulul albab: zikir (mengingat Allah) dan fikir (memikirkan penciptaan langit-bumi) berjalan bersama, lalu melahirkan kesadaran akan kebesaran Allah.`},
+{m:7,q:`Dalam QS Az-Zumar ayat 18 dijelaskan salah satu karakter orang berbudaya akademik, yaitu ....`,c:`konsisten mendengarkan perkataan lalu mengikuti apa yang paling baik di antaranya`,d:[`istiqamah mengerjakan salat berjamaah di masjid pada awal waktu bersama-sama kaum muslimin`,`tidak pernah memikirkan Zat Allah`,`rutin menghadiri majelis ilmu setiap pekan`],e:`QS 39:18: "...yang mendengarkan perkataan lalu mengikuti apa yang paling baik di antaranya" — sikap terbuka terhadap informasi, kritis memilih, lalu mengikuti yang terbaik. Itulah ulul albab.`},
+{m:7,q:`Tujuan utama Allah menciptakan manusia seperti disebutkan Al-Qur'an adalah sebagai ....`,c:`khalifah dan hamba (abdi) Allah`,d:[`penguasa tunggal atas bumi beserta segala kekayaan alam yang terkandung di dalamnya untuk manusia`,`penyempurna proses penciptaan alam`,`pelengkap bagi makhluk yang lain`],e:`Dua tugas pokok manusia: khalifah Allah di bumi (QS 2:30) dan hamba yang beribadah (QS 51:56). Keduanya landasan memahami etos kerja muslim.`},
+{m:7,q:`Ayat yang menjelaskan tentang dua tugas pokok manusia (khalifah dan beribadah) antara lain terdapat pada ....`,c:`QS Al-Baqarah ayat 30 dan Adz-Dzariyat ayat 56`,d:[`QS Fathir ayat 12 dan Yasin ayat 62 tentang dua lautan yang berbeda serta godaan setan kepada manusia`,`QS Ali Imran ayat 191 dan Al-Maidah ayat 104`,`QS Al-Baqarah ayat 130 dan Adz-Dzariyat ayat 65`],e:`QS 2:30: "Aku hendak menjadikan khalifah di bumi"; QS 51:56: jin dan manusia diciptakan untuk beribadah. Pasangan ayat inilah dalil tugas ganda manusia.`},
+{m:7,q:`Salah satu petunjuk Al-Qur'an agar seorang muslim memiliki etos kerja yang tinggi adalah ....`,c:`mengatur waktu dengan sebaik-baiknya`,d:[`memperbanyak ibadah sunah di malam hari agar seluruh pekerjaan di siang hari menjadi berkah`,`bekerja tanpa mengenal waktu istirahat`,`mengutamakan pekerjaan di atas segalanya`],e:`Petunjuk etos kerja: (1) mengatur waktu sebaik-baiknya, (2) bekerja sesuai bidang/kompetensi — dengan catatan kerja tidak boleh melalaikan Allah. Bekerja tanpa istirahat atau menomorsatukan kerja di atas Allah justru keliru.`},
+{m:7,q:`Ajaran Al-Qur'an agar seseorang bekerja sesuai dengan bidang dan kompetensinya diisyaratkan dalam ....`,c:`QS Al-Isra ayat 84`,d:[`QS Al-Jumu'ah ayat 9 tentang perintah meninggalkan jual beli ketika seruan salat Jumat dikumandangkan`,`QS Al-Baqarah ayat 28`,`QS Ali Imran ayat 110`],e:`QS 17:84: "Katakanlah: tiap-tiap orang berbuat menurut keadaannya (syakilah/bidangnya) masing-masing..." — bekerjalah sesuai kompetensi agar hasilnya optimal.`},
+{m:7,q:`Etika seorang muslim yang memiliki etos kerja tinggi adalah ....`,c:`tidak boleh melalaikan Allah dan meninggalkan salat karena kesibukan kerja`,d:[`harus memiliki modal usaha dan jaringan koneksi yang luas agar pekerjaannya cepat berkembang maju`,`bersedia mengalah dalam setiap persaingan`,`menghindari pekerjaan yang berat`],e:`Etos kerja tinggi dalam Islam dibingkai iman: perniagaan dan jual beli tak boleh melalaikan zikrullah dan salat (QS An-Nur: 37). Modal dan koneksi bukan etika, melainkan sarana.`},
+{m:7,q:`Berikut ini adalah arti "adil" menurut kamus, KECUALI ....`,c:`menerima apa adanya`,d:[`tidak berat sebelah atau tidak memihak`,`berpihak kepada kebenaran`,`sepatutnya atau tidak sewenang-wenang`],e:`Arti adil (KBBI): tidak berat sebelah/tidak memihak, berpihak pada kebenaran, dan sepatutnya/tidak sewenang-wenang. "Menerima apa adanya" bukan arti adil — itu lebih dekat ke qana'ah.`},
+{m:7,q:`Ayat Al-Qur'an yang memerintahkan seorang mukmin menegakkan keadilan meskipun terhadap diri sendiri, orang tua, dan kaum kerabatnya adalah ....`,c:`QS An-Nisa' ayat 135`,d:[`QS Al-Maidah ayat 2 tentang perintah tolong-menolong dalam kebaikan dan larangan tolong-menolong dalam dosa`,`QS An-Nisa' ayat 153`,`QS Al-Maidah ayat 135`],e:`QS 4:135: "Jadilah kamu penegak keadilan, menjadi saksi karena Allah, walaupun terhadap dirimu sendiri atau ibu-bapak dan kaum kerabatmu..."`},
+{m:7,q:`Cara menjaga etos kerja agar tidak mudah putus asa adalah selalu berprasangka baik (husnuzhan) kepada Allah. Berikut sesuai dengan sikap itu, KECUALI ....`,c:`manusia wajar bila suka mengeluh atas ketetapan Allah`,d:[`semua yang ditetapkan Allah pasti baik`,`boleh jadi yang kita anggap baik sebenarnya buruk bagi kita, dan sebaliknya`,`Allah tidak akan membebani hamba di luar kemampuannya`],e:`Husnuzhan: yakin ketetapan Allah baik (QS 2:216) dan beban tak melampaui kemampuan (QS 2:286). Suka mengeluh justru lawan husnuzhan — bukan bagian sikap tersebut.`},
+{m:7,q:`Orang yang mempunyai etos kerja tinggi akan selalu bersikap adil, dan sikap adil itu dekat sekali dengan ....`,c:`ketakwaan dan kebaikan`,d:[`keberhasilan dan kesuksesan dalam meraih apa yang dicita-citakan seseorang di dalam hidupnya`,`kepasrahan dan sikap mengalah`,`kewibawaan dan kehormatan`],e:`QS Al-Maidah 8: "Berlaku adillah, karena adil itu lebih dekat kepada takwa." Keadilan buah dari keterbukaan, dan ia mendekatkan pelakunya pada takwa serta kebaikan.`},
+{m:7,q:`Seseorang tidak mungkin mencapai keberhasilan dengan etos kerja tinggi jika tidak memiliki sikap terbuka dan jujur, karena orang yang tidak jujur ....`,c:`energinya akan tersita untuk menutupi ketidakjujurannya`,d:[`biasanya dijauhi oleh teman-teman sekantornya sehingga sulit mendapatkan promosi jabatan yang baik`,`pasti gagal dalam semua usahanya`,`tidak akan pernah dipercaya siapa pun`],e:`Menurut modul: orang tak terbuka cenderung menutup diri sehingga sulit bekerja sama, dan orang tak jujur energinya habis untuk menutupi kebohongannya — itulah penghambat keberhasilan.`},
+{m:8,q:`Secara kebahasaan, kata "politik" dalam kamus mengandung arti berikut, KECUALI ....`,c:`segala cara untuk dapat merebut kekuasaan`,d:[`pengetahuan mengenai ketatanegaraan seperti sistem dan dasar pemerintahan`,`segala urusan dan tindakan mengenai pemerintahan atau terhadap negara lain`,`cara bertindak mengenai suatu masalah atau kebijakan`],e:`Arti kamus politik: ilmu ketatanegaraan, urusan/tindakan pemerintahan, dan kebijakan. "Segala cara merebut kekuasaan" (machiavellian) bukan arti kamus — itu penyimpangan praktik politik.`},
+{m:8,q:`Ayat utama yang berbicara tentang prinsip-prinsip kekuasaan politik menurut para ulama tercantum pada ....`,c:`QS An-Nisa ayat 58-59`,d:[`QS An-Nisa ayat 1-3 tentang penciptaan manusia dari diri yang satu dan aturan menikahi perempuan yatim`,`QS An-Nisa ayat 85-89`,`QS An-Nisa ayat 158-159`],e:`QS 4:58-59: perintah menunaikan amanat kepada yang berhak, menetapkan hukum dengan adil, serta taat kepada Allah, Rasul, dan ulil amri — pokok-pokok prinsip kekuasaan politik dalam Islam.`},
+{m:8,q:`Berikut ini prinsip-prinsip kekuasaan politik yang diajarkan Al-Qur'an, KECUALI ....`,c:`kewajiban mengerjakan salat lima waktu`,d:[`kewajiban menunaikan amanah`,`perintah menegakkan hukum dengan adil`,`perintah taat kepada Allah, Rasul, dan ulil amri`],e:`Empat prinsip politik dari QS 4:58-59: menunaikan amanat, menegakkan hukum dengan adil, taat kepada Allah-Rasul-ulil amri, dan kembali kepada Al-Qur'an & sunah saat berselisih. Salat adalah ibadah, bukan prinsip kekuasaan politik.`},
+{m:8,q:`Berikut ini contoh prinsip politik yang amanah, KECUALI ....`,c:`menggunakan fasilitas yang disediakan negara untuk kepentingan pribadi`,d:[`melaksanakan tugas sesuai dengan norma yang berlaku`,`selalu memikirkan kepentingan masyarakatnya`,`mementingkan kepentingan rakyat di atas kepentingan pribadi dan golongan`],e:`Amanah menuntut pemegang kekuasaan mendahulukan rakyat dan taat norma. Memakai fasilitas negara untuk kepentingan pribadi adalah pengkhianatan amanah (korupsi).`},
+{m:8,q:`Berikut ini beberapa jenis amanat yang diajarkan agama Islam, KECUALI amanat antara manusia dengan ....`,c:`berhalanya`,d:[`Allah SWT`,`manusia lainnya`,`dirinya sendiri`],e:`Amanat mencakup hubungan manusia dengan Allah, dengan sesama manusia, dan dengan dirinya sendiri. "Amanat dengan berhala" jelas tidak ada dalam ajaran Islam.`},
+{m:8,q:`Dalam QS Al-Baqarah ayat 151 disinggung salah satu amanat yang dipikul pemegang kekuasaan politik, yaitu ....`,c:`mencerdaskan rakyat dan membangun kekuatan bidang spiritual`,d:[`menyediakan kebutuhan sandang, pangan, dan papan yang terjangkau bagi seluruh lapisan masyarakat`,`membangun sarana dan prasarana umum`,`memperkuat pertahanan negara`],e:`QS 2:151 (rasul membacakan ayat, menyucikan, mengajarkan kitab dan hikmah) mengisyaratkan amanat penguasa: mencerdaskan rakyat dan membangun kekuatan spiritual — bukan sekadar pembangunan fisik.`},
+{m:8,q:`Contoh penegakan hukum yang adil adalah sebagai berikut, KECUALI ....`,c:`kalau atasan kita yang melanggar maka hukumannya harus diperingan`,d:[`penegakan hukum tidak tebang pilih`,`memberi perlakuan yang sama di muka hukum terhadap siapa pun yang melanggar`,`meskipun teman atau keluarga, hukum tetap harus menjadi panglima`],e:`Keadilan hukum menuntut perlakuan sama tanpa pandang kedudukan. Meringankan hukuman karena pelakunya atasan adalah tebang pilih — bertentangan dengan prinsip keadilan.`},
+{m:8,q:`Contoh sikap taat terhadap ulil amri adalah sebagai berikut, KECUALI ....`,c:`bersikap masa bodoh terhadap aturan dan lingkungan sekitar`,d:[`mengikuti setiap aturan yang ada sepanjang tidak bertentangan dengan agama`,`mematuhi rambu-rambu lalu lintas di jalan raya`,`mengikuti aturan yang berlaku di setiap instansi`],e:`Taat ulil amri diwujudkan dengan mematuhi aturan yang sah (selama tak bertentangan dengan agama). Masa bodoh terhadap aturan justru kebalikan dari ketaatan.`},
+{m:8,q:`Berikut ini hal-hal yang harus dilakukan oleh ulil amri (pemegang kekuasaan), KECUALI ....`,c:`mengatur ritual dan tata cara ibadah setiap muslim`,d:[`memberdayakan kaum duafa agar lebih sejahtera`,`membangun sekolah-sekolah dalam rangka mencerdaskan rakyat`,`menyediakan fasilitas kesehatan yang terjangkau bagi masyarakat`],e:`Tugas ulil amri: menyejahterakan, mencerdaskan, dan melayani rakyat. Tata cara ritual ibadah sudah diatur syariat — bukan wewenang penguasa untuk mengatur-aturnya.`},
+{m:8,q:`Berikut ini sifat yang harus dimiliki seseorang yang mendapat amanat memegang kekuasaan politik, KECUALI ....`,c:`harus pandai mengambil hati bawahan`,d:[`selalu bertindak dan berkata jujur`,`dapat menjadi teladan yang baik`,`amanah dengan jabatan yang diemban`],e:`Kriteria pemimpin ideal: benar/jujur (shiddiq), dapat dipercaya (amanah), terampil berkomunikasi (tabligh), cerdas (fathanah), dan teladan kebaikan. "Pandai mengambil hati" (menjilat/pencitraan) bukan kriteria Islam.`},
+{m:8,q:`Kriteria pemimpin ideal yang diajarkan Islam meliputi empat sifat rasul, yaitu ....`,c:`shiddiq, amanah, tabligh, dan fathanah`,d:[`sabar, syukur, ikhlas, dan tawakal dalam menjalankan seluruh roda pemerintahan sehari-harinya`,`zuhud, wara, qanaah, dan istiqamah`,`berani, tegas, kaya, dan berwibawa`],e:`Shiddiq (benar/jujur), amanah (terpercaya), tabligh (menyampaikan/komunikatif), fathanah (cerdas) — empat sifat rasul yang menjadi kriteria pemegang amanah kekuasaan.`},
+{m:8,q:`Berikut ini prinsip-prinsip yang diajarkan Islam untuk mewujudkan persatuan dan kesatuan bangsa, KECUALI prinsip ....`,c:`kekuasaan dan tangan besi`,d:[`persatuan dan persaudaraan`,`persamaan dan kebebasan`,`tolong-menolong dan musyawarah`],e:`Enam prinsip persatuan-kesatuan: persaudaraan, persamaan, kebebasan, tolong-menolong, perdamaian, musyawarah. Kekuasaan tangan besi (otoriter) justru memecah belah.`},
+{m:8,q:`Ayat Al-Qur'an yang menegaskan bahwa pada mulanya manusia adalah umat yang satu terdapat dalam ....`,c:`QS Al-Baqarah ayat 213`,d:[`QS Al-Baqarah ayat 123 tentang peringatan akan datangnya hari yang tidak berguna lagi tebusan apa pun`,`QS Yunus ayat 13`,`QS Yunus ayat 21`],e:`QS 2:213: "Kanannaasu ummatan wahidah" — manusia (dahulunya) satu umat, lalu Allah mengutus para nabi. Dasar anjuran menjaga persatuan sesama manusia.`},
+{m:8,q:`Allah menciptakan manusia bersuku-suku dan berbangsa-bangsa. Yang paling mulia di sisi Allah adalah karena ....`,c:`ketakwaannya`,d:[`kecerdasan dan kepandaiannya dalam menguasai berbagai bidang ilmu pengetahuan dan teknologi`,`jabatan dan kekayaannya`,`kekuatan dan penampilannya`],e:`QS Al-Hujurat 13: "Inna akramakum 'indallahi atqakum" — yang termulia di sisi Allah adalah yang paling takwa, bukan harta, jabatan, kepandaian, atau penampilan.`},
+{m:8,q:`Perbedaan suku bangsa dan bahasa yang diciptakan Allah dimaksudkan agar manusia ....`,c:`saling mengenal (ta'aruf)`,d:[`saling berlomba menunjukkan keunggulan kelompoknya masing-masing di hadapan kelompok yang lain`,`hidup terpisah menurut kelompoknya`,`saling melengkapi kebutuhan ekonominya`],e:`QS 49:13: "...Kami jadikan kamu berbangsa-bangsa dan bersuku-suku SUPAYA KAMU SALING MENGENAL." Perbedaan adalah sarana ta'aruf, bukan untuk saling membanggakan diri.`},
+{m:8,q:`Manusia diberi kebebasan memilih untuk beriman atau tidak, dan tugas manusia hanyalah menyampaikan kebenaran tanpa boleh memaksa. Pandangan ini disarikan dari ....`,c:`QS Al-Baqarah ayat 256 dan Yunus ayat 99`,d:[`QS Al-Baqarah ayat 265 dan Yunus ayat 89 tentang perumpamaan orang yang menafkahkan hartanya`,`QS Yunus ayat 25 dan Al-Baqarah ayat 99`,`QS Yunus ayat 256 dan Al-Baqarah ayat 255`],e:`QS 2:256: "La ikraha fid-din" (tak ada paksaan dalam agama); QS 10:99: sekiranya Allah menghendaki, semua manusia beriman — maka tidak patut memaksa manusia agar beriman.`},
+{m:8,q:`Untuk memelihara persatuan, Al-Qur'an memberi kode etik pergaulan sesama muslim, KECUALI dilarang saling ....`,c:`membantu dan bekerja sama`,d:[`mengolok-olok`,`memfitnah dan menyebarkan kebencian`,`membuka aib satu sama lain`],e:`Yang dilarang: mengolok-olok, memfitnah, menggunjing, membuka aib (QS Al-Hujurat 11-12). Saling membantu justru DIPERINTAHKAN — maka ia bukan larangan.`},
+{m:8,q:`Dalam QS Al-Hujurat ayat 11 Allah melarang sesama muslim saling mengolok-olok, dengan alasan ....`,c:`boleh jadi yang diolok-olok lebih baik daripada yang mengolok-olok`,d:[`orang yang suka mengolok-olok akan dijauhi oleh teman-temannya di dalam pergaulan sehari-hari`,`mengolok-olok menyakiti perasaan orang`,`mengolok-olok merusak nama baik keluarga`],e:`Alasan yang disebut ayat: "asa ay-yakunu khairam minhum" — boleh jadi mereka (yang diolok-olok) lebih baik daripada mereka (yang mengolok-olok).`},
+{m:8,q:`Perumpamaan orang yang suka menggunjingkan keburukan saudaranya (ghibah) dalam QS Al-Hujurat ayat 12 adalah seperti memakan ....`,c:`bangkai saudaranya sendiri`,d:[`buah yang sudah membusuk sehingga menimbulkan penyakit bagi siapa saja yang memakannya`,`bangkai ikan laut`,`makanan yang sudah kedaluwarsa`],e:`QS 49:12: "...Sukakah salah seorang di antara kamu memakan daging saudaranya yang sudah mati?" — ghibah diserupakan memakan bangkai saudara sendiri, betapa menjijikkannya.`},
+{m:8,q:`Apabila ada sesama muslim yang bersengketa, maka sesuai petunjuk Al-Qur'an mereka harus diperlakukan sebagai berikut, KECUALI ....`,c:`dianjurkan untuk saling menjauh supaya tidak sering bertemu`,d:[`diusahakan mencari titik temu sehingga kembali bersatu`,`didamaikan agar dapat bersilaturahim kembali`,`diupayakan rekonsiliasi agar terjadi keharmonisan kembali`],e:`QS Al-Hujurat 9-10 memerintahkan ishlah (mendamaikan) dua pihak mukmin yang bersengketa, sebab orang-orang mukmin itu bersaudara. Menganjurkan saling menjauh bukan solusi Qur'ani.`},
+{m:8,q:`Ketika muncul konflik yang dapat berakhir permusuhan di masyarakat, Islam tampil dengan menegakkan prinsip ....`,c:`perdamaian dan persaudaraan`,d:[`pembelaan terhadap kelompok sendiri agar tidak menjadi pihak yang kalah dalam pertikaian tersebut`,`senioritas dan rivalitas`,`kekuatan dan ketegasan`],e:`Islam mengedepankan perdamaian (ishlah) dan persaudaraan (ukhuwah) dalam menyelesaikan konflik — bukan pembelaan buta pada kelompok (ashabiyah) atau adu kekuatan.`},
+{m:8,q:`Islam menekankan bahwa semua masalah dan konflik dapat diatasi jika setiap komponen masyarakat mengedepankan cara ....`,c:`musyawarah dengan prinsip persamaan`,d:[`voting untuk mengambil keputusan secara cepat berdasarkan suara terbanyak dari seluruh anggota`,`arbitrase melalui pihak penguasa`,`kompromi demi kepentingan kelompok besar`],e:`Musyawarah yang dilandasi persamaan derajat adalah cara Qur'ani menyelesaikan persoalan bersama (QS 42:38, QS 3:159) — bukan sekadar voting atau kompromi kepentingan.`},
+{m:8,q:`Berikut ini contoh kerja sama antarumat beragama demi persatuan dan kesatuan bangsa, KECUALI ....`,c:`saling curiga dan waspada terhadap pemeluk agama yang berbeda`,d:[`duduk bersama dalam kepanitiaan peringatan proklamasi 17 Agustus`,`mengadakan kerja bakti membersihkan lingkungan secara bersama-sama`,`saling menghadiri undangan acara sosial kemasyarakatan`],e:`Kerja sama sosial-kemasyarakatan lintas agama dibolehkan dan dianjurkan. Saling curiga justru merusak kerukunan — itulah yang dikecualikan.`},
+{m:8,q:`Persaudaraan yang diajarkan Al-Qur'an antara lain dengan pihak-pihak berikut, KECUALI dengan sesama ....`,c:`musuh Allah dalam urusan akidah`,d:[`muslim dan juga dengan non-muslim`,`warga masyarakat`,`hamba Allah`],e:`Ukhuwah dianjurkan dengan sesama muslim (islamiyah), sesama warga bangsa (wathaniyah), dan sesama manusia (basyariyah) termasuk non-muslim dalam urusan sosial. Yang tidak ada: persekutuan dalam menentang Allah (urusan akidah).`},
+{m:8,q:`Persaudaraan dengan non-muslim tetap harus diupayakan dengan rambu-rambu tertentu. Di antara etika bertoleransi dengan non-muslim adalah tidak boleh ....`,c:`mencampuradukkan akidah agama masing-masing`,d:[`bekerja sama dalam bidang sosial kemasyarakatan seperti kerja bakti di lingkungan tempat tinggal`,`saling mengunjungi di tempat tinggalnya`,`menengok apabila ada yang sakit`],e:`Toleransi berlaku untuk urusan sosial-kemanusiaan; batasnya akidah — tidak boleh mencampuradukkan keyakinan/ibadah (QS Al-Kafirun 6: "lakum dinukum waliya din").`},
+{m:8,q:`Dalam QS Al-An'am ayat 108 dijelaskan bahwa seorang muslim tidak boleh memaki/menghina sesembahan agama lain, karena ....`,c:`mereka akan balas menghina Allah SWT dengan melampaui batas tanpa pengetahuan`,d:[`perbuatan menghina akan merusak nama baik umat Islam di mata masyarakat internasional secara luas`,`sesembahan itu akan marah kepada kita`,`mereka akan melaporkannya kepada yang berwajib`],e:`QS 6:108: "Janganlah kamu memaki sembahan-sembahan yang mereka sembah selain Allah, karena mereka nanti akan memaki Allah dengan melampaui batas tanpa pengetahuan."`},
+{m:8,q:`Agama merupakan fitrah dari Allah SWT, maksudnya ....`,c:`setiap manusia dianugerahi potensi untuk mengenal dan bertuhan kepada Allah`,d:[`setiap manusia secara otomatis akan menjadi orang yang taat beragama tanpa perlu bimbingan apa pun`,`agama diwariskan secara turun-temurun`,`manusia bebas menciptakan agamanya sendiri`],e:`Fitrah beragama (QS Ar-Rum 30): semua manusia dianugerahi potensi bertuhan yang sama; yang membedakan adalah aktualisasinya. Karena masih potensi, Allah menurunkan agama lewat rasul sebagai petunjuk pengaktualannya — manusia tidak berhak menetapkan sendiri agama untuk berhubungan dengan Allah.`},
+{m:8,q:`Manusia diberi kebebasan untuk mengikuti atau menolak petunjuk agama yang disampaikan para rasul. Konsekuensi dari kebebasan memilih tersebut adalah ....`,c:`pilihannya akan dipertanggungjawabkan dan menjadi dasar balasan Allah di akhirat`,d:[`semua pilihan manusia sama-sama benar di hadapan Allah karena merupakan hak asasi setiap orang`,`Allah membiarkan manusia tanpa penilaian`,`manusia bebas dari segala akibat pilihannya`],e:`Kebebasan memilih bukan tanpa akibat: pilihan itulah yang dihisab dan menjadi dasar balasan. Mengikuti petunjuk = bahagia dunia-akhirat; menolaknya = kerugian dan kehinaan.`},
+];
+
+/* ====== RINGKASAN MATERI ====== */
+const SUM={
+1:['Konsep ketuhanan menurut pemikiran manusia berkembang evolutif: animisme/dinamisme → politeisme → henoteisme → monoteisme.',
+   'Monoteisme pemikiran Barat: deisme (Tuhan mencipta lalu tak berperan; manusia mengatur dengan akal), panteisme (Zat Tuhan menentukan segalanya, manusia seperti wayang), eklektisme (manusia perencana, Tuhan penentu). Ketiganya tidak memfungsikan ajaran Allah.',
+   'Konsep Islam: ketuhanan fungsional — Allah sebagai Khalik (Pencipta) sekaligus Rabb (Pengatur); intinya memfungsikan ajaran Allah dalam kehidupan.',
+   'Dua mazhab teologi Islam yang berseberangan: Jabariah (manusia terikat takdir) vs Qadariah (manusia bebas berikhtiar).',
+   'Ma\'rifatullah = mengenal Allah lewat sifat-sifat-Nya (bukan Zat-Nya), dengan pendekatan zikir (ingat) dan pikir (memikirkan ciptaan-Nya).',
+   'Iman (hadis Nabi): aqdun bil qalbi (diyakini hati), iqrarun bil lisan (diucapkan lisan), amalun bil arkan (diamalkan anggota badan) — bukan sekadar percaya/sikap batin.',
+   'Tiga aspek iman: pengetahuan, kemauan, kemampuan. Prasyarat mukmin billah: memahami isi Al-Qur\'an; iman dipupuk dengan belajar Al-Qur\'an rutin & terjadwal.',
+   'Tanda takwa menurut Abu Laits ada 7: lidah (zikir, tak berdusta), hati (tak dengki), mata (tak memandang haram), perut (tak diisi barang haram), tangan (tak menjamah haram), kaki (tak melangkah ke maksiat), ketaatan murni karena Allah.'],
+2:['Manusia = makhluk fisik (otak-jantung terhubung saraf kompleks) sekaligus non-fisik (ruh & jiwa: berpikir, merasa, bersikap).',
+   'Sebutan manusia dalam Al-Qur\'an: al-Basyar (makhluk berperasaan/biologis), an-Nas (makhluk berkelompok/sosial), al-Insan (dari nasiya = lupa, makhluk yang bisa salah).',
+   '"Wa laqad karramna bani Adam" (QS 17:70): manusia makhluk paling mulia karena punya akal/daya pikir.',
+   'Proses penciptaan (QS 23:12-14): saripati tanah → nutfah → \'alaqah → mudghah → tulang → daging → ditiupkan ruh.',
+   'Fungsi ganda manusia: khalifah Allah di bumi (mengelola & memakmurkan alam atas nama Allah, QS 2:30) dan hamba/abdi (beribadah, QS 51:56).',
+   'Hak = imbalan dari kewajiban yang ditunaikan; kewajiban (hukum Islam) = pekerjaan yang bersanksi bila ditinggalkan. Bunuh diri dilarang karena melanggar hak terhadap diri sendiri.',
+   'Tujuan syariah Islam: kebahagiaan manusia dunia-akhirat. Manusia dipercaya mengelola alam (QS 45:13, taskhir) dan mempertanggungjawabkan pilihannya.'],
+3:['Masyarakat: individu-individu yang hidup bersama di suatu wilayah, bergaul lama, hingga sadar sebagai satu kesatuan. Durkheim: kenyataan objektif yang mandiri, bebas dari individu anggotanya.',
+   'Masyarakat beradab & sejahtera dikonseptualisasikan sebagai masyarakat madani (civil society) — merujuk masyarakat Madinah bentukan Nabi, alternatif bagi masyarakat jahiliah & pemerintahan otoriter.',
+   'Prinsip masyarakat madani: keadilan sosial, egalitarianisme (tanpa diskriminasi), pluralisme (menerima kemajemukan dengan tulus sebagai anugerah), supremasi hukum (hukum di atas segalanya), pengawasan sosial (QS Al-Ashr 1-3).',
+   'Indonesia bangsa plural; kesatuan diikrarkan Sumpah Pemuda 1928, disimbolkan Bhinneka Tunggal Ika. Pancasila = kalimatun sawa/platform bersama (Nurcholish Madjid), sebanding Piagam Madinah.',
+   'Peran umat beragama: dialog (mengikis curiga, menumbuhkan saling percaya — Hans Kung: tak ada damai antarbangsa tanpa dialog antaragama), studi agama, kesadaran pluralisme.',
+   'HAM: hak dasar yang melekat pada manusia (hidup, kebebasan, persamaan, keadilan). Puncaknya Deklarasi HAM PBB 1948; Islam mendahului lewat Al-Qur\'an & khutbah Haji Wada (hak hidup, harta, kehormatan).',
+   'Demokrasi = pemerintahan dari, oleh, untuk rakyat; lahir di Yunani Kuno, berkembang lewat tradisi pencerahan (negara kontrak Thomas Hobbes dkk). Islam memuat prinsipnya: musyawarah (QS 42:38), kebebasan, persamaan; praktiknya Piagam Madinah.'],
+4:['Hukum syariat: kumpulan aturan dari Allah (pembuat syariat) tentang perbuatan manusia — tuntutan mengerjakan, meninggalkan, atau pilihan.',
+   'Lima hukum taklifi: wajib (kerjakan pahala, tinggal siksa), sunah (kerjakan pahala, tinggal tak disiksa), haram (tinggal pahala, kerjakan siksa), makruh (tinggal pahala, kerjakan tak disiksa), mubah (netral).',
+   'Sunnah muakkad = amat sering dilakukan Rasul, jarang ditinggalkan; ghairu muakkad = tidak rutin dilakukan.',
+   'Tujuh prinsip hukum Islam: tauhid (QS 7:172), keadilan, amar makruf nahi munkar, al-hurriyah (kebebasan), musawah (persamaan), ta\'awun (tolong-menolong), tasamuh (toleransi).',
+   'Sunah/hadis = perkataan (qauliyah), perbuatan (fi\'liyah), dan ketetapan (taqririyah) Nabi SAW.',
+   'Posisi sunah terhadap Al-Qur\'an: memperkuat hukum, menjelaskan/merinci yang global (QS 16:44), menetapkan hukum mandiri (contoh: haramnya binatang buas bertaring).',
+   'Urgensi sunah: konsekuensi iman, perintah Al-Qur\'an taat Rasul (QS 4:59), ucapan Nabi pada dasarnya wahyu (QS 53:3-4), dua warisan Nabi = Al-Qur\'an & sunah.',
+   'Tidak semua perilaku Nabi jadi hukum: kebiasaan manusiawi, kebijaksanaan duniawi, dan kekhususan beliau tidak mengikat umat.'],
+5:['Agama (Sanskerta): a = tidak, gama = kacau. Terminologi: sistem kredo (keyakinan), sistem ritus (peribadatan), sistem norma (hubungan sesama manusia & alam).',
+   'Klasifikasi al-Masdoosi (3 kategori): agama wahyu vs non-wahyu (Islam, Kristen, Yahudi = wahyu; Hindu/Buddha = non-wahyu), misionaris vs non-misionaris, rasial-lokal vs universal.',
+   'Moral = baik-buruk menurut ide umum masyarakat; akhlak = perbuatan spontan tanpa banyak pertimbangan; etika = kajian sistematis tentang baik-buruk (teori/ilmu moral). Etika umum bersumber akal; etika Islam bersumber wahyu.',
+   'Sumber utama moral Islam: Al-Qur\'an (dan sunah). Ajaran agama bersifat absolut sehingga jadi pedoman kokoh di tengah krisis moral modern.',
+   'Empat sendi akhlak mulia (al-Ghazali): hikmah, terkendalinya amarah, terjaganya nafsu, dan keseimbangan di antara ketiganya. Empat sendi akhlak tercela: keji, bodoh, rakus, aniaya.',
+   'Akhlak kepada Allah: tauhid, syukur, tawakal, mahabbah, zikir. Kepada diri: sabar, iffah (menjaga diri), jujur, tawadhu, qana\'ah. Kepada orang tua: birrul walidain (QS 17:23-24).',
+   'Kepada sesama: ukhuwah, ta\'awun (menolong), tasamuh (toleransi — tapi tidak mengamalkan ajaran agama lain), musawah (QS 49:13). Kepada alam: memikirkan (tafakur) dan memanfaatkan dengan bertanggung jawab.'],
+6:['Iman = meyakini dengan hati, mengucapkan dengan lisan, mengamalkan dengan anggota tubuh; identik kepribadian utuh: kecerdasan, kemauan, keterampilan.',
+   'Ilmu menurut Islam: bukan hanya knowledge & science, tetapi juga ilmu Allah dalam lauhul mahfudz (QS Al-Buruj 21-22) yang disampaikan lewat Al-Qur\'an & As-Sunnah.',
+   '±750 ayat Al-Qur\'an bicara alam & fenomenanya; kata sakhkhara = menundukkan alam bagi manusia.',
+   'Teknologi: bila penggunaannya melalaikan, yang diarahkan manusianya; bila sejak awal merusak jati diri & tujuan penciptaan, kehadirannya ditolak Islam.',
+   'Seni Islam (Muhammad Quthb): ekspresi keindahan tentang alam, kehidupan, dan manusia menuju pertemuan sempurna kebenaran dan keindahan.',
+   'Menuntut ilmu hukumnya wajib (fardlu; QS 9:122); menyebarkannya juga wajib. Ilmu tanpa amal bagai pohon tak berbuah; ulama = pewaris para nabi. Kata amal (= bekerja) ada 620 dalam Al-Qur\'an.',
+   'Tanggung jawab (bahasa agama: hisab). Prinsipnya: amanah, iman, prestasi. Bentuknya: menjaga kualitas amal, tepat waktu, tidak merugikan orang lain.',
+   'Tanggung jawab ilmuwan & seniman: bernilai ibadah, berdasar kebenaran ilmiah, ilmu amaliah, menyebarluaskan ilmu; seni tak boleh bertentangan dengan fitrah insaniyah. Pendengaran, penglihatan, hati semuanya di-hisab (QS 17:36).'],
+7:['Budaya akademik Islam = tradisi/kebiasaan membahas masalah keilmuan yang dikembangkan Islam.',
+   'Wahyu pertama QS Al-\'Alaq 1-5 ("Iqra! — Bacalah dengan nama Tuhanmu" = ayat 1) mendorong manusia memperoleh ilmu.',
+   'Apresiasi Al-Qur\'an pada ilmu: tugas khalifah sukses dengan ilmu; muslim tak berhenti menambah ilmu; Allah mengangkat derajat orang beriman & berilmu (QS 58:11).',
+   'Al-Qur\'an mengecam beragama ikut-ikutan/taklid tanpa ilmu (QS 2:170 & 5:104). Dakwah dengan hikmah, nasihat yang baik, dan bantahan yang lebih baik (QS 16:125).',
+   'Muslim berbudaya akademik menggabungkan: kecerdasan akal, iman kokoh, hati tunduk kepada Allah. Cirinya ulul albab: zikir + pikir (QS 3:191-193); mendengarkan perkataan lalu mengikuti yang terbaik (QS 39:18).',
+   'Etos kerja: manusia diciptakan sebagai khalifah & hamba (QS 2:30, 51:56); tingkatkan dengan mengatur waktu dan bekerja sesuai bidang/kompetensi (QS 17:84), tanpa melalaikan Allah & salat.',
+   'Sikap terbuka & jujur syarat keberhasilan (orang tak jujur energinya habis menutupi kebohongan). Adil (KBBI): tidak berat sebelah, berpihak pada kebenaran, sepatutnya; tegakkan walau pada diri sendiri (QS 4:135); adil dekat dengan takwa (QS 5:8).'],
+8:['Politik (kamus): ketatanegaraan, urusan pemerintahan, kebijakan — bukan "segala cara merebut kekuasaan".',
+   'Ayat utama prinsip kekuasaan politik: QS An-Nisa 58-59 → menunaikan amanat, menegakkan hukum dengan adil, taat kepada Allah-Rasul-ulil amri, kembali kepada Al-Qur\'an & sunah saat berselisih.',
+   'Amanat meliputi: manusia dengan Allah, dengan sesama, dengan diri sendiri. QS 2:151: amanat mencerdaskan & membangun kekuatan spiritual.',
+   'Kriteria pemimpin ideal: benar & jujur (shiddiq), dapat dipercaya (amanah), terampil komunikasi (tabligh), cerdas (fathanah), teladan kebaikan.',
+   'Prinsip mewujudkan persatuan & kesatuan: persaudaraan, persamaan, kebebasan, tolong-menolong, perdamaian, musyawarah.',
+   'Manusia awalnya umat yang satu (QS 2:213); perbedaan untuk saling mengenal, yang termulia yang paling takwa (QS 49:13); tak ada paksaan beragama (QS 2:256, 10:99).',
+   'Kode etik ukhuwah: dilarang mengolok-olok (QS 49:11), ghibah = makan bangkai saudara sendiri (QS 49:12); yang bersengketa didamaikan (ishlah).',
+   'Toleransi dengan non-muslim: hanya urusan sosial-kemanusiaan, bukan akidah; tidak menghina keyakinan lain (QS 6:108 — nanti mereka balas menghina Allah) dan tidak mencampuradukkan akidah.'],
+};
+
+/* ====== STATE ====== */
+const state={mode:'belajar',modules:[1,2,3,4,5,6,7,8],count:50,queue:[],idx:0,stats:{},uniq:[],tHandle:null,tEnd:0};
+BANK.forEach((b,i)=>b.id=i);
+
+/* ====== UTIL ====== */
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+const LETTERS=['A','B','C','D'];
+const RUNNER_SEC=60;
+
+/* ====== SETUP HOME ====== */
+function buildHome(){
+  const mc=$('modChips'); mc.innerHTML='';
+  for(let m=1;m<=8;m++){
+    const c=document.createElement('div');
+    c.className='chip on'; c.dataset.m=m;
+    c.textContent=MODS[m].emo+' '+m+'. '+MODS[m].name;
+    c.onclick=()=>{c.classList.toggle('on');
+      state.modules=[...mc.querySelectorAll('.chip.on')].map(x=>+x.dataset.m);
+      if(!state.modules.length){c.classList.add('on');state.modules=[m];}
+      refreshCount();};
+    mc.appendChild(c);
+  }
+  const cc=$('countChips'); cc.innerHTML='';
+  [10,25,50,100,'Semua'].forEach(n=>{
+    const c=document.createElement('div');
+    c.className='chip mini'+((n===50)?' on':''); c.dataset.n=n;
+    c.textContent=(n==='Semua'?'✦ Semua soal':n+' soal');
+    c.onclick=()=>{cc.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+      state.count=(n==='Semua')?'all':n;};
+    cc.appendChild(c);
+  });
+  $('modeBox').querySelectorAll('.mode').forEach(md=>{
+    md.onclick=()=>{$('modeBox').querySelectorAll('.mode').forEach(x=>x.classList.remove('on'));
+      md.classList.add('on');state.mode=md.dataset.mode;};
+  });
+  const best=localStorage.getItem('agama_best');
+  if(best){$('bestChip').style.display='inline-flex';$('bestVal').textContent=best+'%';}
+  refreshCount();
+}
+function refreshCount(){
+  const avail=BANK.filter(x=>state.modules.includes(x.m)).length;
+  const cc=$('countChips');
+  cc.querySelectorAll('.chip').forEach(c=>{
+    const n=c.dataset.n;
+    if(n!=='Semua'){ c.style.opacity=(+n>avail)?'.4':'1'; }
+    else c.textContent='✦ Semua ('+avail+')';
+  });
+}
+
+/* ====== BUILD SUMMARIES ====== */
+function buildSum(){
+  const box=$('sumList'); box.innerHTML='';
+  for(let m=1;m<=8;m++){
+    const d=document.createElement('details'); d.className='sum'; if(m===1)d.open=true;
+    const s=document.createElement('summary');
+    s.innerHTML='<span>'+MODS[m].emo+' Modul '+m+' · '+MODS[m].name+'</span><span class="arw">▶</span>';
+    const b=document.createElement('div'); b.className='body';
+    const ul=document.createElement('ul');
+    SUM[m].forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li);});
+    b.appendChild(ul); d.appendChild(s); d.appendChild(b); box.appendChild(d);
+  }
+}
+
+/* ====== QUIZ FLOW ====== */
+function mkItem(b,isRepeat){
+  const opts=shuffle([{t:b.c,ok:true},...b.d.map(t=>({t,ok:false}))]);
+  return {b,opts,correctIdx:opts.findIndex(o=>o.ok),chosen:null,repeat:!!isRepeat};
+}
+function startQuiz(){
+  stopTimer();
+  let pool=BANK.filter(x=>state.modules.includes(x.m));
+  shuffle(pool);
+  if(state.count!=='all') pool=pool.slice(0,state.count);
+  state.uniq=pool;
+  state.stats={};
+  pool.forEach(b=>state.stats[b.id]={tries:0,wrong:0,first:null});
+  state.queue=pool.map(b=>mkItem(b,false));
+  state.idx=0;
+  $('qtimer').style.display = state.mode==='runner' ? 'block':'none';
+  $('tbar').style.display = state.mode==='runner' ? 'block':'none';
+  $('nextBtn').style.display='none';
+  show('quiz'); renderQ();
+}
+function renderQ(){
+  const it=state.queue[state.idx], total=state.queue.length;
+  $('qcount').textContent='Soal '+(state.idx+1)+'/'+total;
+  if(state.mode==='belajar'){
+    const firstOk=Object.values(state.stats).filter(s=>s.first===true).length;
+    $('qscore').style.display='block';
+    $('qscore').textContent='Benar: '+firstOk;
+  }else{
+    $('qscore').style.display='none';
+  }
+  $('qbar').style.width=(state.idx/total*100)+'%';
+  const tag=$('qtag');
+  tag.textContent=MODS[it.b.m].emo+' Modul '+it.b.m+' · '+MODS[it.b.m].name+(it.repeat?'  🔁 soal ulangan':'');
+  tag.classList.toggle('re',!!it.repeat);
+  $('qtext').textContent=it.b.q;
+  $('qexp').innerHTML='';
+  const box=$('qopts'); box.innerHTML='';
+  it.opts.forEach((o,i)=>{
+    const b=document.createElement('button'); b.className='opt'; b.type='button';
+    b.innerHTML='<span class="key">'+LETTERS[i]+'</span><span>'+escapeHtml(o.t)+'</span>';
+    b.onclick=()=>choose(i);
+    box.appendChild(b);
+  });
+  if(it.chosen!==null) paintChoice(it);
+  $('nextBtn').style.display = (it.chosen!==null && state.mode!=='runner') ? 'block':'none';
+  $('nextBtn').textContent = (state.idx===total-1)?'Lihat Hasil 🎀':'Lanjut →';
+  if(state.mode==='runner') startTimer();
+}
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function choose(i){
+  const it=state.queue[state.idx];
+  if(state.mode==='belajar'){
+    if(it.chosen!==null) return;
+    it.chosen=i;
+    const st=state.stats[it.b.id];
+    const ok=(i===it.correctIdx);
+    if(st.tries===0) st.first=ok;
+    st.tries++;
+    if(!ok){
+      st.wrong++;
+      // sisipkan lagi soal ini di posisi acak setelah beberapa soal berikutnya
+      const lo=Math.min(state.idx+2,state.queue.length);
+      const pos=lo+Math.floor(Math.random()*(state.queue.length-lo+1));
+      state.queue.splice(pos,0,mkItem(it.b,true));
+    }
+    paintChoice(it,true);
+  }else if(state.mode==='ujian'){
+    it.chosen=i;
+    [...$('qopts').children].forEach((el,k)=>el.classList.toggle('sel',k===i));
+  }else{ // runner
+    if(it.chosen!==null) return;
+    it.chosen=i;
+    stopTimer();
+    [...$('qopts').children].forEach((el,k)=>{el.disabled=true;el.classList.toggle('sel',k===i);});
+    setTimeout(nextQ,320);
+    return;
+  }
+  $('nextBtn').style.display='block';
+  $('nextBtn').textContent=(state.idx===state.queue.length-1)?'Lihat Hasil 🎀':'Lanjut →';
+}
+function paintChoice(it,animate){
+  const els=[...$('qopts').children];
+  if(state.mode==='belajar'){
+    els.forEach((el,k)=>{
+      el.disabled=true;
+      if(k===it.correctIdx) el.classList.add('correct');
+      else if(k===it.chosen) el.classList.add('wrong');
+    });
+    const ok=it.chosen===it.correctIdx;
+    if(animate){
+      if(ok) sparkleAt(els[it.chosen]); else els[it.chosen].classList.add('shake');
+    }
+    const e=document.createElement('div');
+    e.className='exp '+(ok?'ok':'no');
+    let body;
+    if(ok){
+      body='<div class="h">🌸 Yeay, jawabanmu benar!</div>'+
+        (it.repeat?'<div class="re">🔁 Soal ulangan berhasil kamu taklukkan — mantap, berarti sudah paham!</div>':'')+
+        '<div class="detail"><b>📖 Penjelasan:</b> '+escapeHtml(it.b.e)+'</div>';
+    }else{
+      body='<div class="h">🍂 Belum tepat, yuk pahami~</div>'+
+        '<span class="ans wrongpick">✗ Pilihanmu: '+escapeHtml(it.opts[it.chosen].t)+'</span>'+
+        '<span class="ans">✓ Jawaban benar: '+escapeHtml(it.opts[it.correctIdx].t)+'</span>'+
+        '<div class="detail"><b>📖 Penjelasan lengkap:</b> '+escapeHtml(it.b.e)+'</div>'+
+        '<div class="re">🔁 Soal ini akan muncul lagi nanti di posisi acak — siap-siap ya!</div>';
+    }
+    e.innerHTML=body;
+    $('qexp').innerHTML=''; $('qexp').appendChild(e);
+  }else{
+    els.forEach((el,k)=>el.classList.toggle('sel',k===it.chosen));
+  }
+}
+function nextQ(){
+  stopTimer();
+  if(state.idx<state.queue.length-1){state.idx++;renderQ();}
+  else finish();
+}
+function quitQuiz(){ if(confirm('Keluar dari kuis? Progres tidak disimpan ya~')){stopTimer();show('home');} }
+
+/* ====== RUNNER TIMER ====== */
+function startTimer(){
+  stopTimer();
+  state.tEnd=Date.now()+RUNNER_SEC*1000;
+  updateTimer();
+  state.tHandle=setInterval(updateTimer,200);
+}
+function stopTimer(){ if(state.tHandle){clearInterval(state.tHandle);state.tHandle=null;} }
+function updateTimer(){
+  const left=Math.max(0,state.tEnd-Date.now());
+  const sec=Math.ceil(left/1000);
+  const el=$('qtimer');
+  el.textContent='⏱️ '+sec;
+  el.classList.toggle('low',sec<=10);
+  const f=$('tbarFill');
+  f.style.width=(left/(RUNNER_SEC*1000)*100)+'%';
+  f.classList.toggle('low',sec<=10);
+  if(left<=0){
+    stopTimer();
+    const it=state.queue[state.idx];
+    if(it.chosen===null){ [...$('qopts').children].forEach(el2=>el2.disabled=true); }
+    setTimeout(nextQ,250);
+  }
+}
+
+/* ====== RESULT ====== */
+function finish(){
+  stopTimer();
+  const isBelajar=state.mode==='belajar';
+  const totalU=state.uniq.length;
+  let correct;
+  if(isBelajar){
+    correct=Object.values(state.stats).filter(s=>s.first===true).length;
+  }else{
+    correct=state.queue.filter(q=>q.chosen===q.correctIdx).length;
+  }
+  const pct=Math.round(correct/totalU*100);
+  $('qbar').style.width='100%';
+  const best=+(localStorage.getItem('agama_best')||0);
+  if(pct>best){localStorage.setItem('agama_best',pct);}
+  $('rRing').style.setProperty('--p',pct+'%');
+  $('rPct').innerHTML=pct+'<small>%</small>';
+  let v,sub,emo;
+  if(pct>=90){v='Luar biasa! Kamu siap ujian! ';emo='🏆';sub='Pertahankan ya, kamu keren banget! 🌟';}
+  else if(pct>=70){v='Bagus banget! ';emo='🌸';sub='Sedikit lagi sempurna, ayo ulang yang keliru ✨';}
+  else if(pct>=50){v='Lumayan, terus semangat! ';emo='🌼';sub='Baca lagi ringkasan & ulangi kuisnya 💪';}
+  else{v='Jangan menyerah ya! ';emo='🌷';sub='Pelan-pelan, coba lagi pasti bisa 💗';}
+  $('rMascot').textContent=emo;
+  $('rVerdict').textContent=v+'('+correct+'/'+totalU+' benar'+(isBelajar?' percobaan pertama':'')+')';
+  $('rSub').textContent=sub;
+  buildStats();
+  if(pct>=70) burst();
+  buildReview();
+  show('result');
+}
+function buildStats(){
+  const box=$('rStats'); box.innerHTML='';
+  const isBelajar=state.mode==='belajar';
+  if(isBelajar){
+    const vals=Object.values(state.stats);
+    const langsung=vals.filter(s=>s.first===true).length;
+    const diulang=vals.filter(s=>s.wrong>0).length;
+    const totalTanya=state.queue.length;
+    const bandel=vals.filter(s=>s.wrong>=2).length;
+    box.innerHTML='<div class="statgrid">'+
+      '<div class="stat"><div class="n">'+langsung+'</div><div class="t">✅ langsung benar</div></div>'+
+      '<div class="stat"><div class="n">'+diulang+'</div><div class="t">🔁 sempat salah, lalu dikuasai</div></div>'+
+      '<div class="stat"><div class="n">'+bandel+'</div><div class="t">🌶️ salah 2x atau lebih</div></div>'+
+      '<div class="stat"><div class="n">'+totalTanya+'</div><div class="t">📚 total soal ditanyakan</div></div>'+
+      '</div>';
+  }else if(state.mode==='runner'){
+    const kosong=state.queue.filter(q=>q.chosen===null).length;
+    box.innerHTML='<div class="statgrid">'+
+      '<div class="stat"><div class="n">'+(state.queue.length-kosong)+'</div><div class="t">🏃 soal terjawab</div></div>'+
+      '<div class="stat"><div class="n">'+kosong+'</div><div class="t">⏱️ kehabisan waktu</div></div>'+
+      '</div>';
+  }else box.innerHTML='';
+  // peta pemahaman per modul (semua mode)
+  const per={};
+  state.uniq.forEach(b=>{per[b.m]=per[b.m]||{ok:0,tot:0};per[b.m].tot++;});
+  if(state.mode==='belajar'){
+    state.uniq.forEach(b=>{if(state.stats[b.id].first===true)per[b.m].ok++;});
+  }else{
+    state.queue.forEach(it=>{if(it.chosen===it.correctIdx)per[it.b.m].ok++;});
+  }
+  const mods=Object.keys(per).map(Number).sort((a,b)=>a-b);
+  if(mods.length>1){
+    const mbox=$('rMods'); mbox.innerHTML='';
+    mods.forEach(m=>{
+      const p=Math.round(per[m].ok/per[m].tot*100);
+      const r=document.createElement('div'); r.className='mrow';
+      r.innerHTML='<span class="nm">'+MODS[m].emo+' M'+m+' '+MODS[m].name+'</span>'+
+        '<span class="tr"><i style="width:'+p+'%"></i></span><span class="pc">'+p+'%</span>';
+      mbox.appendChild(r);
+    });
+    $('rModCard').style.display='block';
+  }else $('rModCard').style.display='none';
+}
+function buildReview(){
+  const box=$('rReview'); box.innerHTML='';
+  if(state.mode==='belajar'){
+    $('rRevSub').textContent='Diurutkan dari yang paling sering salah — hafalkan dulu bagian atas ya 💪';
+    const arr=[...state.uniq].sort((a,b)=>state.stats[b.id].wrong-state.stats[a.id].wrong);
+    arr.forEach((b,n)=>{
+      const st=state.stats[b.id];
+      const ok=st.first===true;
+      const d=document.createElement('div'); d.className='item '+(ok?'ok':'no');
+      let html='<div class="q">'+(ok?'✓':'✗')+' '+(n+1)+'. '+escapeHtml(b.q)+
+        (st.wrong>0?' <span style="color:#c98a2d">(salah '+st.wrong+'x)</span>':'')+'</div>';
+      html+='<div class="ln cor">Benar: '+escapeHtml(b.c)+'</div>';
+      html+='<div class="ex">💡 '+escapeHtml(b.e)+'</div>';
+      d.innerHTML=html; box.appendChild(d);
+    });
+  }else{
+    $('rRevSub').textContent='Cek lagi soal yang keliru ya biar makin paham 💪';
+    state.queue.forEach((it,n)=>{
+      const ok=it.chosen===it.correctIdx;
+      const d=document.createElement('div'); d.className='item '+(ok?'ok':'no');
+      let html='<div class="q">'+(ok?'✓':'✗')+' '+(n+1)+'. '+escapeHtml(it.b.q)+'</div>';
+      if(!ok){
+        const your=it.chosen!==null?escapeHtml(it.opts[it.chosen].t):'(tidak dijawab — habis waktu)';
+        html+='<div class="ln you">Jawabanmu: '+your+'</div>';
+      }
+      html+='<div class="ln cor">Benar: '+escapeHtml(it.opts[it.correctIdx].t)+'</div>';
+      html+='<div class="ex">💡 '+escapeHtml(it.b.e)+'</div>';
+      d.innerHTML=html; box.appendChild(d);
+    });
+  }
+}
+
+/* ====== SPARKLES ====== */
+const EMO=['🌙','✨','💕','⭐','🕌','🐰','💖'];
+function sparkleAt(el){
+  const r=el.getBoundingClientRect();
+  spawn(r.left+r.width-24, r.top+r.height/2, 10);
+}
+function burst(){ spawn(window.innerWidth/2, window.innerHeight/3, 28); }
+function spawn(x,y,n){
+  for(let i=0;i<n;i++){
+    const s=document.createElement('div'); s.className='spark'; s.textContent=EMO[i%EMO.length];
+    s.style.left=x+'px'; s.style.top=y+'px';
+    const ang=Math.random()*Math.PI*2, dist=40+Math.random()*120;
+    s.style.setProperty('--tx',Math.cos(ang)*dist+'px');
+    s.style.setProperty('--ty',(Math.sin(ang)*dist - 40)+'px');
+    s.style.fontSize=(14+Math.random()*16)+'px';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),950);
+  }
+}
+
+/* ====== KEYBOARD ====== */
+document.addEventListener('keydown',e=>{
+  if(!$('quiz').classList.contains('active'))return;
+  if(['1','2','3','4'].includes(e.key)){
+    const b=$('qopts').children[+e.key-1]; if(b&&!b.disabled)b.click();
+  }else if(e.key==='Enter'&&$('nextBtn').style.display==='block'){nextQ();}
+});
+
+/* ====== WIRE UP ====== */
+$('startBtn').onclick=startQuiz;
+$('toRingkasan').onclick=()=>show('ringkasan');
+$('nextBtn').onclick=nextQ;
+$('retryBtn').onclick=startQuiz;
+buildHome(); buildSum();
+
+</script>
+</body>
+</html>
