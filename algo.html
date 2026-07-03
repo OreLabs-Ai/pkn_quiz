@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Algoritma &amp; Pemrograman 💻 Teman Belajar Ujian</title>
+<meta name="description" content="Latihan kuis Algoritma dan Pemrograman (Java) dengan pembahasan. Jawaban diacak otomatis, soal yang salah diulang sampai paham.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ff9ec7; --pink-soft:#ffd6e8; --lav:#c8a8f0; --lav-soft:#e9dcff;
+  --mint:#9ee6c4; --mint-soft:#d6f7e8; --peach:#ffc9a8; --cream:#fff7fb;
+  --ink:#6b5876; --ink-soft:#9c8aa6; --white:#ffffff;
+  --good:#5fcf9e; --good-bg:#e3f9ef; --bad:#ff8fa3; --bad-bg:#ffe6ec;
+  --shadow:0 10px 30px rgba(199,142,191,.18); --shadow-sm:0 4px 14px rgba(199,142,191,.16);
+  --radius:26px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Quicksand','Segoe UI',system-ui,sans-serif;
+  color:var(--ink); min-height:100vh; line-height:1.55;
+  background:linear-gradient(135deg,#fff0f7 0%,#f4ecff 45%,#eafaf4 100%);
+  background-attachment:fixed; overflow-x:hidden;
+}
+h1,h2,h3,.display{font-family:'Baloo 2','Quicksand',sans-serif;font-weight:700;line-height:1.2}
+.decor{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.decor span{position:absolute;font-size:26px;opacity:.5;animation:floaty 9s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(8deg)}}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:22px 16px 60px}
+.screen{display:none;animation:pop .4s cubic-bezier(.2,.9,.3,1.2)}
+.screen.active{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.brand{text-align:center;margin:10px 0 18px}
+.brand .mascot{font-size:48px;display:inline-block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.brand h1{font-size:34px;margin:6px 0 2px;color:#e86aa6;letter-spacing:.5px}
+.brand p{margin:0;color:var(--ink-soft);font-weight:600}
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:0 0 18px;border:2px solid #fff}
+.card h2{font-size:21px;margin:0 0 4px;color:#b072d6}
+.muted{color:var(--ink-soft);font-size:14px;font-weight:600}
+.label{font-weight:700;color:var(--ink);margin:16px 0 9px;font-size:15px;display:flex;align-items:center;gap:7px}
+.label:first-child{margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:2px solid var(--lav-soft);background:#fbf7ff;color:var(--ink);font-family:inherit;font-weight:700;
+  font-size:13.5px;padding:9px 15px;border-radius:999px;cursor:pointer;transition:.18s;user-select:none}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{background:linear-gradient(135deg,var(--pink),var(--lav));color:#fff;border-color:transparent;box-shadow:var(--shadow-sm)}
+.chip.mini{font-size:13px;padding:8px 16px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{border:2.5px solid var(--lav-soft);border-radius:20px;padding:14px;cursor:pointer;transition:.18s;background:#fdfbff}
+.mode:hover{transform:translateY(-2px)}
+.mode.on{border-color:var(--pink);background:linear-gradient(135deg,#fff2f8,#f6efff);box-shadow:var(--shadow-sm)}
+.mode.wide{grid-column:1/-1}
+.mode .big{font-size:24px}
+.mode b{display:block;margin:4px 0 2px;font-family:'Baloo 2',sans-serif;font-size:15.5px;color:#b072d6}
+.mode small{color:var(--ink-soft);font-size:12px;font-weight:600;line-height:1.35;display:block}
+.btn{font-family:'Baloo 2',sans-serif;font-weight:700;border:none;cursor:pointer;border-radius:999px;
+  font-size:18px;padding:15px 22px;width:100%;color:#fff;background:linear-gradient(135deg,#ff8fc0,#c79bf2);
+  box-shadow:0 8px 20px rgba(231,106,166,.35);transition:.18s;letter-spacing:.3px;text-decoration:none;display:inline-block;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(231,106,166,.42)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:#fff;color:#b072d6;border:2.5px solid var(--lav-soft);box-shadow:var(--shadow-sm);font-size:16px;margin-top:10px}
+.btn.sm{font-size:15px;padding:12px 18px;width:auto}
+.row{display:flex;gap:10px}
+.row .btn{width:auto;flex:1}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.pill{background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13.5px;color:#b072d6;box-shadow:var(--shadow-sm);white-space:nowrap}
+.pill b{color:#e86aa6}
+.pill.timer{color:#3fae82}
+.pill.timer.low{color:#ef6f86;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{50%{opacity:.55}}
+.bar{height:12px;background:#fff;border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(180,140,200,.18);margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--lav),var(--mint));transition:width .45s ease}
+.tbar{height:8px;background:#fff;border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(180,140,200,.18);margin:-8px 0 16px;display:none}
+.tbar i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--peach));transition:width .24s linear}
+.tbar i.low{background:linear-gradient(90deg,#ffb3c1,#ff8fa3)}
+.qtag{display:inline-block;font-size:12px;font-weight:700;color:#b072d6;background:var(--lav-soft);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.qtag.re{background:#fff3d6;color:#c98a2d}
+.qtext{font-family:'Baloo 2',sans-serif;font-size:20px;font-weight:600;color:var(--ink);margin:0 0 18px;line-height:1.4}
+.codebox{background:#332a47;color:#ece5fa;border-radius:14px;padding:13px 16px;font-family:'Consolas','Courier New',monospace;
+  font-size:13.5px;line-height:1.55;overflow-x:auto;margin:-6px 0 18px;white-space:pre;box-shadow:var(--shadow-sm);border:2px solid #4a3e63}
+code.inl{background:#f1e9fb;color:#8a5fb8;font-family:'Consolas','Courier New',monospace;font-size:.9em;padding:1px 6px;border-radius:7px;font-weight:700}
+.opt code.inl{background:#e9ddf8}
+.exp code.inl{background:#eadffa}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;font-family:inherit;font-weight:600;font-size:15.5px;
+  color:var(--ink);background:#fdfbff;border:2.5px solid var(--lav-soft);border-radius:18px;padding:14px 15px;cursor:pointer;transition:.15s;width:100%}
+.opt:hover:not(:disabled){border-color:var(--pink);transform:translateY(-1px)}
+.opt .key{flex:0 0 26px;height:26px;border-radius:50%;background:var(--lav-soft);color:#b072d6;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-size:13.5px;font-family:'Baloo 2',sans-serif;margin-top:1px}
+.opt.sel{border-color:var(--lav);background:#f6efff}
+.opt.sel .key{background:var(--lav);color:#fff}
+.opt.correct{border-color:var(--good);background:var(--good-bg)}
+.opt.correct .key{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .key{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.opt.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.exp{margin-top:16px;border-radius:18px;padding:15px 16px;font-size:14.5px;font-weight:600;line-height:1.55;
+  background:linear-gradient(135deg,#fff7fb,#f6efff);border:2px dashed var(--lav);animation:pop .35s}
+.exp .h{font-family:'Baloo 2',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.exp.ok .h{color:var(--good)}
+.exp.no .h{color:#ef6f86}
+.exp .ans{display:block;margin:6px 0;color:#3fae82;font-weight:700}
+.exp .ans.wrongpick{color:#ef6f86;text-decoration:line-through;text-decoration-color:rgba(239,111,134,.55)}
+.exp .detail{margin-top:10px;padding-top:10px;border-top:1.5px dashed rgba(180,140,200,.4);font-weight:600;color:var(--ink)}
+.exp .detail b{color:#b072d6;font-family:'Baloo 2',sans-serif}
+.exp .re{margin-top:8px;font-size:13px;color:#c98a2d;font-weight:700}
+.scorebig{text-align:center;padding:6px 0 2px}
+.scorebig .ring{width:150px;height:150px;border-radius:50%;margin:6px auto 12px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;color:#fff;box-shadow:var(--shadow);background:conic-gradient(var(--mint) var(--p),#ffe6f1 0)}
+.scorebig .ring .inner{width:120px;height:120px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.scorebig .pct{font-family:'Baloo 2',sans-serif;font-size:40px;font-weight:800;color:#e86aa6;line-height:1}
+.scorebig .pct small{font-size:15px;color:var(--ink-soft);font-weight:700}
+.scorebig .verdict{font-family:'Baloo 2',sans-serif;font-size:20px;color:#b072d6;margin:4px 0}
+.scorebig .sub{color:var(--ink-soft);font-weight:600;font-size:14px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{background:#fdfbff;border:2px solid var(--lav-soft);border-radius:16px;padding:11px 13px;text-align:center}
+.stat .n{font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:800;color:#e86aa6}
+.stat .t{font-size:12px;font-weight:700;color:var(--ink-soft)}
+.mrow{display:flex;align-items:center;gap:9px;margin:8px 0;font-size:13px;font-weight:700}
+.mrow .nm{flex:0 0 46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .tr{flex:1;height:9px;background:#f4edfb;border-radius:999px;overflow:hidden}
+.mrow .tr i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--lav))}
+.mrow .pc{flex:0 0 44px;text-align:right;color:#b072d6}
+.rev{margin-top:8px}
+.rev .item{background:#fdfbff;border:2px solid var(--lav-soft);border-radius:18px;padding:14px;margin-bottom:11px}
+.rev .item.ok{border-color:var(--good);background:var(--good-bg)}
+.rev .item.no{border-color:var(--bad);background:var(--bad-bg)}
+.rev .item .q{font-weight:700;font-size:14.5px;margin-bottom:7px;color:var(--ink)}
+.rev .item .ln{font-size:13.5px;font-weight:600;margin:3px 0}
+.rev .item .ln.you{color:#ef6f86}
+.rev .item .ln.cor{color:#3fae82}
+.rev .item .ex{font-size:13px;color:var(--ink-soft);font-weight:600;margin-top:7px;border-top:1.5px dashed var(--lav-soft);padding-top:7px}
+.rev .item .codebox{font-size:12px;margin:4px 0 8px;padding:10px 12px}
+details.sum{background:#fff;border-radius:20px;box-shadow:var(--shadow-sm);margin-bottom:12px;overflow:hidden;border:2px solid #fff}
+details.sum summary{cursor:pointer;list-style:none;padding:16px 18px;font-family:'Baloo 2',sans-serif;font-weight:700;
+  font-size:16px;color:#b072d6;display:flex;align-items:center;justify-content:space-between;gap:10px}
+details.sum summary::-webkit-details-marker{display:none}
+details.sum summary .arw{transition:.2s;color:var(--pink)}
+details.sum[open] summary .arw{transform:rotate(90deg)}
+details.sum .body{padding:0 18px 16px}
+details.sum ul{margin:0;padding-left:18px}
+details.sum li{margin:7px 0;font-size:14px;font-weight:600;color:var(--ink)}
+.foot{text-align:center;color:var(--ink-soft);font-size:12.5px;font-weight:600;margin-top:18px;line-height:1.6}
+.foot .quote{font-style:italic;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:var(--shadow-sm);margin-bottom:12px;color:var(--ink)}
+.best{display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:999px;padding:8px 16px;
+  box-shadow:var(--shadow-sm);font-weight:700;color:#b072d6;font-size:14px;margin:0 auto 16px;}
+.center{text-align:center}
+.spark{position:fixed;z-index:50;pointer-events:none;font-size:20px;will-change:transform,opacity;animation:sprk .9s ease-out forwards}
+@keyframes sprk{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(1.1);opacity:0}}
+@media(max-width:520px){
+  .brand h1{font-size:28px}.qtext{font-size:18px}.modes{gap:10px}
+  .card{padding:18px}.opt{font-size:14.5px}.statgrid{grid-template-columns:1fr 1fr}
+  .codebox{font-size:12.5px}
+}
+</style>
+</head>
+<body>
+<div class="decor" aria-hidden="true">
+  <span style="left:6%;top:12%">💻</span><span style="left:88%;top:8%;animation-delay:1s">✨</span>
+  <span style="left:80%;top:70%;animation-delay:2s">⚙️</span><span style="left:10%;top:78%;animation-delay:1.5s">☕</span>
+  <span style="left:50%;top:4%;animation-delay:.6s">⭐</span><span style="left:92%;top:40%;animation-delay:2.4s">🤖</span>
+</div>
+<div class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <section id="home" class="screen active">
+    <div class="brand">
+      <div class="mascot">🤖</div>
+      <h1>Quiz Algoritma &amp; Pemrograman 💻</h1>
+      <p>Teman belajar manis buat ujian nanti~</p>
+    </div>
+    <div class="center"><div class="best" id="bestChip" style="display:none">🏆 Skor terbaikmu: <b id="bestVal">0%</b></div></div>
+
+    <div class="card">
+      <h2>Atur kuismu dulu yuk ✨</h2>
+      <p class="muted">Pilih modul, jumlah soal, dan mode. Ada soal berisi potongan kode — baca pelan-pelan, semua pilihan terdengar masuk akal, cari yang <b>paling tepat</b> ya 💗</p>
+
+      <div class="label">📚 Pilih modul materi</div>
+      <div class="chips" id="modChips"></div>
+
+      <div class="label">🔢 Jumlah soal</div>
+      <div class="chips" id="countChips"></div>
+
+      <div class="label">🎀 Mode belajar</div>
+      <div class="modes" id="modeBox">
+        <div class="mode on" data-mode="belajar">
+          <div class="big">🍓</div><b>Mode Belajar</b>
+          <small>Pembahasan tiap soal. Soal yang salah muncul lagi di sesi ini sampai kamu jawab benar.</small>
+        </div>
+        <div class="mode" data-mode="ujian">
+          <div class="big">📝</div><b>Mode Ujian</b>
+          <small>Pembahasan muncul di akhir, mirip ujian sungguhan.</small>
+        </div>
+        <div class="mode wide" data-mode="runner">
+          <div class="big">🏃‍♀️</div><b>Mode Runner</b>
+          <small>Lari cepat! Maksimal 1 menit per soal — jawab langsung lanjut, waktu habis otomatis lewat. Latihan tempo ujian sungguhan.</small>
+        </div>
+      </div>
+
+      <div style="margin-top:20px"></div>
+      <button class="btn" id="startBtn">Mulai Kuis ✨</button>
+      <button class="btn ghost" id="toRingkasan">📖 Baca Ringkasan Materi</button>
+      <a class="btn ghost" href="index.html">🌸 Pindah ke Kuis PKn</a>
+      <a class="btn ghost" href="agama.html">🌙 Pindah ke Kuis Agama Islam</a>
+    </div>
+
+    <div class="foot">
+      <div class="quote">“Program harus ditulis agar bisa dibaca manusia, dan hanya kebetulan bisa dijalankan mesin.” — Harold Abelson ⚙️</div>
+      Dibuat dengan 💕 buat belajar bareng • Semangat ujiannya!
+    </div>
+  </section>
+
+  <!-- ================= RINGKASAN ================= -->
+  <section id="ringkasan" class="screen">
+    <div class="brand"><div class="mascot">📖</div><h1>Ringkasan Materi</h1><p>Baca cepat sebelum ngerjain kuis~</p></div>
+    <div id="sumList"></div>
+    <button class="btn ghost" onclick="show('home')">← Kembali ke Beranda</button>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section id="quiz" class="screen">
+    <div class="topbar">
+      <div class="pill" id="qcount">Soal 1/20</div>
+      <div class="pill" id="qscore">Benar: 0</div>
+      <div class="pill timer" id="qtimer" style="display:none">⏱️ 60</div>
+      <div class="pill" style="cursor:pointer" onclick="quitQuiz()">✕ Keluar</div>
+    </div>
+    <div class="bar"><i id="qbar"></i></div>
+    <div class="tbar" id="tbar"><i id="tbarFill"></i></div>
+    <div class="card">
+      <span class="qtag" id="qtag">Modul</span>
+      <p class="qtext" id="qtext"></p>
+      <pre class="codebox" id="qcode" style="display:none"></pre>
+      <div class="opts" id="qopts"></div>
+      <div id="qexp"></div>
+    </div>
+    <button class="btn" id="nextBtn" style="display:none">Lanjut →</button>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="result" class="screen">
+    <div class="brand"><div class="mascot" id="rMascot">🌟</div><h1>Selesai!</h1></div>
+    <div class="card">
+      <div class="scorebig">
+        <div class="ring" id="rRing"><div class="inner"><span class="pct" id="rPct">0<small>%</small></span></div></div>
+        <div class="verdict" id="rVerdict"></div>
+        <div class="sub" id="rSub"></div>
+      </div>
+      <div id="rStats"></div>
+    </div>
+    <div class="card" id="rModCard" style="display:none">
+      <h2>🧠 Peta Pemahamanmu</h2>
+      <p class="muted">Persentase jawaban benar percobaan pertama per modul — fokuskan belajar di bar yang pendek ya 💪</p>
+      <div id="rMods"></div>
+    </div>
+    <div class="row">
+      <button class="btn" id="retryBtn">🔁 Ulangi</button>
+      <button class="btn ghost" style="margin-top:0" onclick="show('home')">🏠 Beranda</button>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h2>📋 Pembahasan</h2>
+      <p class="muted" id="rRevSub">Cek lagi soal yang keliru ya biar makin paham 💪</p>
+      <div class="rev" id="rReview"></div>
+    </div>
+  </section>
+
+</div>
+<script>
+/* ====== META MODUL ====== */
+const MODS={
+ 1:{name:'Pengantar Algoritma & Pemrograman',emo:'🧭'},
+ 2:{name:'Flowchart & Pseudocode',emo:'📊'},
+ 3:{name:'Praktikum 1: draw.io & Eclipse',emo:'🛠️'},
+ 4:{name:'Bahasa Pemrograman Java',emo:'☕'},
+ 5:{name:'Operator, Perulangan & Kondisi',emo:'🔁'},
+ 6:{name:'Praktikum 2: Tipe Data–Perulangan',emo:'🧪'},
+ 7:{name:'Array, Method & Eksepsi',emo:'📦'},
+ 8:{name:'String, StringBuffer & Math',emo:'🔤'},
+ 9:{name:'Praktikum 3: Sorting & Error',emo:'🧮'},
+};
+
+/* ====== BANK SOAL ======
+   m=modul, q=soal, k=potongan kode (opsional, tampil di kotak kode),
+   c=jawaban paling tepat, d=[pengecoh yang terdengar benar], e=pembahasan.
+   Teks di antara backtick `...` tampil sebagai kode inline.
+   Urutan opsi & soal diacak otomatis saat dimainkan. */
+const BANK=[
+{m:1,q:'Suatu upaya dengan urutan operasi yang disusun secara logis dan sistematis untuk menyelesaikan suatu masalah sehingga menghasilkan output tertentu adalah definisi dari ....',c:'algoritma',d:['program komputer','logika pemrograman','logika informatika'],e:'Algoritma adalah urutan operasi yang logis dan sistematis untuk menyelesaikan masalah. Program komputer adalah wujud implementasinya dalam bahasa pemrograman, sedangkan logika pemrograman/informatika bukan istilah untuk definisi ini.'},
+{m:1,q:'Kata "algoritma" berasal dari nama seorang ilmuwan muslim penulis kitab aljabar, yaitu ....',c:'Abu Jafar Muhammad Ibnu Musa Al-Khawarizmi',d:['Andrey Andreyevich Markov, matematikawan asal Rusia','Donald E. Knuth, penulis The Art of Computer Programming','Ibnu Sina, ilmuwan muslim penulis ensiklopedia kedokteran'],e:'Istilah algoritma (algorism/algorithm) diambil dari nama Al-Khawarizmi, matematikawan muslim penulis kitab aljabar. Markov dan Knuth memberi definisi algoritma modern, tetapi bukan asal katanya.'},
+{m:1,q:'"Algoritma adalah hal umum untuk dipahami sebagai suatu keputusan yang tepat untuk mendefinisikan proses komputasi yang mengarahkan dari data awal hingga hasil yang diinginkan." Definisi ini dikemukakan oleh ....',c:'Andrey Andreyevich Markov',d:['Donald E. Knuth','David Bolton','Abu Jafar Muhammad Ibnu Musa Al-Khawarizmi'],e:'Definisi proses komputasi dari data awal menuju hasil yang diinginkan adalah rumusan A. A. Markov. Knuth menekankan sekumpulan aturan berhingga, sedangkan Al-Khawarizmi adalah asal kata algoritma.'},
+{m:1,q:'Seorang pengembang berhenti pada hasil yang tepat saja tanpa mempertimbangkan waktu CPU dan memori yang terkuras. Sikap ini bertentangan dengan alasan penggunaan algoritma pada poin ....',c:'efisiensi',d:['abstraksi','reusability','definiteness'],e:'Efisiensi menuntut algoritma menyeimbangkan waktu CPU, memori, dan keluaran yang tepat. Abstraksi soal mengurai kerumitan, reusability soal pemakaian ulang, dan definiteness adalah syarat kejelasan instruksi.'},
+{m:1,q:'Kemampuan algoritma memperlihatkan permasalahan yang tingkat kerumitannya besar menjadi terlihat mudah dan sederhana dengan alur yang tersusun baik disebut ....',c:'abstraksi',d:['efisiensi','reusability','fleksibilitas'],e:'Abstraksi adalah kelebihan algoritma dalam mengurai masalah rumit menjadi tampak sederhana melalui pendekatan-pendekatan umum yang tersusun baik dan jelas.'},
+{m:1,q:'Algoritma adalah metode, bukan program itu sendiri, sehingga dapat dipakai kembali berkali-kali pada berbagai bahasa pemrograman. Sifat ini disebut ....',c:'reusability',d:['portability','abstraksi','kompatibilitas'],e:'Reusability berarti algoritma tidak terikat bahasa pemrograman tertentu dan dapat digunakan kembali pada berbagai situasi untuk diterapkan dalam bahasa program apa pun.'},
+{m:1,q:'Tiga alasan mengapa algoritma penting digunakan dalam menyelesaikan masalah adalah ....',c:'efisiensi, abstraksi, dan reusability',d:['efektif, hemat waktu, dan minim biaya pembuatan','fleksibel, efektif, dan normatif dalam penerapan','input, proses, dan output yang jelas dan terukur'],e:'Menurut modul, tiga alasan mengadopsi algoritma adalah efisiensi (waktu CPU dan memori), abstraksi (mengurai kerumitan), dan reusability (dapat dipakai ulang lintas bahasa).'},
+{m:1,q:'Menurut modul, bahasa pemrograman yang pertama di dunia adalah ....',c:'ADA',d:['Visual Basic','Java','Delphi'],e:'Modul menyebut ADA sebagai bahasa pemrograman pertama di dunia, dinamai untuk menghormati Ada Lovelace yang dianggap sebagai programmer pertama.'},
+{m:1,q:'Program adalah satu set instruksi berkode yang dapat dimengerti komputer. Dua kelompok besar program komputer adalah ....',c:'sistem operasi dan program aplikasi',d:['program sumber dan program objek hasil kompilasi','perangkat lunak sistem dan perangkat keras komputer','compiler dan interpreter bahasa pemrograman'],e:'Dua kelompok besar program komputer: (1) sistem operasi yang menyediakan instruksi paling mendasar (Windows, Linux, MacOS) dan (2) program aplikasi yang berjalan di atas sistem operasi.'},
+{m:1,q:'Program yang berjalan di atas sistem operasi dan melakukan pekerjaan sesuai kehendak kita, misalnya pengolah kata dan olah data, disebut ....',c:'program aplikasi',d:['sistem operasi','bahasa pemrograman','program utilitas sistem'],e:'Program aplikasi berjalan di atas sistem operasi untuk pekerjaan tertentu seperti pengolah kata, perhitungan, pemutar video, dan aplikasi grafis.'},
+{m:1,q:'Instruksi komputer yang langsung memakai kode bahasa biner 0 dan 1 termasuk kelompok ....',c:'bahasa mesin',d:['bahasa tingkat rendah (assembly)','bahasa tingkat menengah','bahasa tingkat tinggi'],e:'Bahasa mesin memakai kode biner 0 dan 1. Bahasa tingkat rendah adalah bahasa rakitan (assembly), tingkat menengah memadukan bahasa manusia dengan simbolik, dan tingkat tinggi memakai perintah mendekati bahasa manusia.'},
+{m:1,q:'Bahasa rakitan (assembly) yang memberikan instruksi-instruksi singkat di luar bahasa manusia termasuk kelompok bahasa ....',c:'tingkat rendah',d:['tingkat menengah','mesin','tingkat tinggi'],e:'Assembly digolongkan bahasa tingkat rendah: satu tingkat di atas bahasa mesin, tetapi masih jauh dari bahasa manusia sehari-hari.'},
+{m:1,q:'Bahasa komputer yang perintahnya menggunakan bahasa manusia (bahasa Inggris) termasuk kelompok bahasa ....',c:'tingkat tinggi',d:['tingkat menengah','tingkat rendah','bahasa simbolik murni'],e:'Bahasa tingkat tinggi memakai perintah bahasa manusia (Inggris), contohnya Java. Bahasa tingkat menengah memadukan bahasa manusia dengan bahasa simbolik.'},
+{m:1,q:'Tiga konsep penting dalam penyelesaian masalah dengan program komputer secara berurutan adalah ....',c:'menganalisa masalah dan membuat algoritma, menuangkan algoritma ke bentuk program, mengeksekusi dan menguji program',d:['menulis kode program lengkap, mengkompilasi program, lalu langsung memasarkan program kepada pengguna akhirnya','menentukan bahasa pemrograman yang dipakai, membuat flowchart program, lalu menyusun dokumentasi teknis lengkapnya','mengidentifikasi kebutuhan calon pengguna, membuat desain antarmuka program, lalu menguji penerimaan pengguna akhirnya'],e:'Urutannya: (1) menganalisa masalah dan membuat algoritma, (2) menuangkan algoritma ke dalam bentuk program, (3) mengeksekusi dan menguji program.'},
+{m:1,q:'Dalam konsep penyelesaian masalah, "eksekusi" program berarti ....',c:'mengkompilasi kode-kode program yang sudah dibuat',d:['menguji apakah program sesuai dengan yang diinginkan','menjalankan program langsung tanpa proses kompilasi','menuangkan algoritma ke dalam bahasa pemrograman'],e:'Menurut modul, eksekusi adalah mengkompilasi kode program yang sudah dibuat, sedangkan uji adalah memeriksa apakah program sudah mencapai pemecahan yang diinginkan.'},
+{m:1,q:'"Mempertajam analisis ketika pembuatan program" merupakan bagian dari ....',c:'manfaat mempelajari algoritma',d:['ciri sebuah algoritma yang baik','syarat ketercapaian suatu algoritma','salah satu konsep penyelesaian masalah'],e:'Empat manfaat mempelajari algoritma: meningkatkan kemampuan berpikir logis, mengembangkan cara berpikir sistematis, mempertajam analisis saat membuat program, dan meningkatkan kemampuan mengatasi masalah.'},
+{m:1,q:'Mengidentifikasi data masukan/keluaran lalu membuat proses yang mengolah semua data masuk menjadi keluaran yang diinginkan, dengan instruksi yang jelas, urut, dan runtut, adalah tahap ....',c:'menganalisa masalah dan membuat algoritma',d:['mengeksekusi dan menguji program yang dibuat','menuangkan algoritma ke dalam bentuk program','mendokumentasikan program secara lengkap dan rapi'],e:'Tahap analisa adalah mengenali dan mengidentifikasi masalah, menentukan input/output, dan bila masalah cukup besar dipecah menjadi sub-sub proses.'},
+{m:1,q:'Syarat algoritma yang menyatakan setiap instruksi harus jelas dan tidak boleh bermakna ganda adalah ....',c:'definiteness',d:['effectiveness','finiteness','output'],e:'Definiteness: setiap instruksi harus jelas dan tidak ambigu. Finiteness: harus berakhir. Effectiveness: operasi sederhana dan selesai dalam waktu singkat.'},
+{m:1,q:'Syarat algoritma yang menyatakan bahwa apa pun kondisinya algoritma harus memiliki akhir adalah ....',c:'finiteness',d:['definiteness','effectiveness','input'],e:'Finiteness menyatakan setelah melakukan proses, apa pun kondisinya, algoritma harus berakhir — tidak boleh berjalan tanpa henti.'},
+{m:1,q:'Effectiveness sebagai syarat algoritma artinya ....',c:'semua operasi yang dilakukan bersifat sederhana dan dapat diselesaikan dengan waktu yang singkat',d:['setiap instruksi harus jelas dan tidak boleh bermakna ganda sehingga tidak membingungkan pembacanya','setelah melakukan proses maka apa pun kondisinya suatu algoritma harus memiliki akhir yang pasti','dalam satu algoritma dipersyaratkan memiliki minimal satu keluaran, bahkan boleh lebih dari satu'],e:'Effectiveness berarti algoritma bekerja efektif: semua operasinya sederhana dan dapat diselesaikan dalam waktu yang singkat.'},
+{m:1,q:'Pernyataan yang benar tentang syarat input pada algoritma adalah ....',c:'boleh nol atau lebih masukan dalam satu algoritma',d:['wajib minimal satu masukan dalam satu algoritma','masukan harus berupa angka agar dapat diproses komputer','jumlah masukan harus sama dengan jumlah keluarannya'],e:'Syarat input: algoritma boleh memiliki nol masukan atau lebih. Berbeda dengan output yang dipersyaratkan minimal satu keluaran.'},
+{m:1,q:'Struktur dasar algoritma yang mengerjakan semua langkah secara berurutan tanpa melompati satu perintah pun adalah ....',c:'skuensial',d:['seleksi','perulangan','prosedural'],e:'Struktur skuensial (sequential) mengerjakan instruksi berurutan dari atas ke bawah tanpa melompat. Seleksi untuk percabangan kondisi, perulangan untuk instruksi yang diulang.'},
+{m:1,q:'Sebuah algoritma yang mengandung 2 atau lebih alternatif penyelesaian termasuk struktur dasar ....',c:'seleksi',d:['skuensial','perulangan','rekursif'],e:'Struktur seleksi digunakan saat algoritma menemukan kasus dengan dua atau lebih alternatif penyelesaian, misalnya if .. else.'},
+{m:1,q:'Jika ingin mencetak angka 1 sampai 100, struktur dasar algoritma yang paling cocok adalah ....',c:'perulangan',d:['skuensial','seleksi','skuensial dan seleksi'],e:'Mencetak 1-100 berarti instruksi yang sama diulang berkali-kali, sehingga paling cocok memakai struktur perulangan (looping) daripada menulis 100 baris perintah.'},
+{m:1,q:'Algoritma yang di dalamnya ada yang dibandingkan dan ada pembandingnya menggunakan struktur ....',c:'seleksi',d:['perulangan','skuensial','iterasi bersarang'],e:'Adanya perbandingan (kondisi) menandakan struktur seleksi: algoritma memilih jalur berdasarkan hasil membandingkan suatu nilai.'},
+{m:1,q:'Menurut modul, struktur dasar yang bisa digabung dan saling mengisi adalah struktur dasar algoritma ....',c:'seleksi dan perulangan',d:['skuensial dan seleksi','skuensial dan perulangan','tidak ada struktur yang dapat digabungkan'],e:'Seleksi dan perulangan bisa digabung dan saling mengisi: di dalam perulangan boleh ada seleksi (misal mencetak bilangan ganjil saja), dan di dalam cabang seleksi boleh ada perulangan.'},
+{m:1,q:'Sebuah variabel `c = 5`. Dalam sebuah perulangan dilakukan operasi `c = c + 1` sebanyak 5 kali. Berapakah nilai `c` di akhir perulangan?',c:'10',d:['9','11','12'],e:'Nilai c bertambah 1 setiap iterasi: 5, 6, 7, 8, 9, lalu 10. Setelah 5 kali perulangan, c = 5 + 5 = 10.'},
+{m:1,q:'Variabel `c = 5`. Perulangan dilakukan 5 kali dengan aturan: jika `c` sama dengan 7 maka `c = c + 2`, jika tidak maka `c = c + 1`. Berapakah nilai `c` di akhir perulangan?',c:'11',d:['10','12','9'],e:'Runut per iterasi: c=5 menjadi 6, lalu 6 menjadi 7, saat c=7 berlaku c+2 sehingga menjadi 9, lalu 9 menjadi 10, dan 10 menjadi 11. Hasil akhir c = 11.'},
+{m:1,q:'Variabel `k = 10`. Perulangan dilakukan 6 kali dengan aturan: jika `k` sama dengan 11 maka `k = k + 1`, jika tidak maka `k = k + 2`. Berapakah nilai `k` di akhir perulangan?',c:'22',d:['20','21','16'],e:'Karena k mulai dari 10 dan selalu bertambah 2 (10, 12, 14, ...), k tidak pernah bernilai 11, sehingga selama 6 iterasi selalu berlaku k = k + 2. Hasil akhir: 10 + 6 x 2 = 22.'},
+{m:2,q:'Jenis diagram (grafis atau simbolik) yang mewakili suatu algoritma atau proses, dengan setiap langkah diwakili simbol berbeda, disebut ....',c:'flowchart',d:['pseudocode','data flow diagram (DFD)','entity relationship diagram'],e:'Flowchart adalah diagram grafis/simbolik yang mewakili algoritma; tiap langkah proses diwakili simbol dan penjelasan singkat. Pseudocode berbentuk teks, bukan diagram.'},
+{m:2,q:'Pernyataan berikut berkaitan dengan flowchart, kecuali ....',c:'flowchart harus dibuat lebih dulu daripada algoritmanya',d:['bentuknya berupa diagram grafis atau simbolik','mewakili suatu algoritma atau proses tertentu','tiap simbol berisi penjelasan singkat tentang langkah proses'],e:'Algoritma disusun lebih dulu, lalu direpresentasikan ke dalam flowchart — bukan sebaliknya. Pernyataan lainnya adalah ciri flowchart yang benar.'},
+{m:2,q:'Keuntungan flowchart berupa "komunikasi" artinya ....',c:'cara yang lebih baik untuk mengkomunikasikan logika suatu sistem kepada semua unit terkait',d:['komunikasi pengguna dengan sistem komputer menjadi lancar tanpa hambatan teknis apa pun','komunikasi antar fungsi program berjalan dengan sempurna pada saat program dieksekusi oleh komputer','komunikasi antara pengguna satu dengan pengguna yang lain menjadi lancar dan efektif'],e:'Flowchart mempermudah menjelaskan logika sistem kepada semua pihak terkait, misalnya saat diskusi kelompok atau menjelaskan alur program kepada orang lain.'},
+{m:2,q:'Jumlah simbol standar dalam flowchart menurut modul terdiri dari ....',c:'7 simbol: Terminator, Proses, Keputusan, Konektor, I/O, Delay, dan Arrow',d:['5 simbol: Terminator, Proses, Keputusan, Konektor, dan I/O saja','6 simbol: Terminator, Proses, Keputusan, Konektor, I/O, dan Arrow','8 simbol: Terminator, Proses, Keputusan, Konektor, I/O, Delay, Arrow, dan Print'],e:'Ada 7 simbol standar: terminator (awal/akhir), proses, keputusan, konektor, data I/O, delay, dan tanda panah (arrow).'},
+{m:2,q:'Simbol flowchart berbentuk oval yang menunjukkan awal dan akhir proses adalah ....',c:'terminator',d:['konektor (connector)','proses','delay'],e:'Terminator berbentuk oval menandai titik mulai dan selesai. Konektor berbentuk lingkaran kecil untuk lompatan aliran, proses berbentuk persegi panjang.'},
+{m:2,q:'Simbol yang digunakan untuk aliran proses (pengolahan) pada flowchart berbentuk ....',c:'persegi panjang',d:['jajaran genjang','belah ketupat (diamond)','oval'],e:'Proses digambarkan persegi panjang. Jajaran genjang untuk input/output, belah ketupat untuk keputusan, dan oval untuk terminator.'},
+{m:2,q:'Simbol diamond (bentuk ketupat) pada flowchart menunjukkan ....',c:'percabangan (keputusan)',d:['awal dan akhir proses','masukan dan keluaran data','lompatan aliran proses'],e:'Decision (keputusan) digambarkan belah ketupat/diamond dan dipakai saat ada percabangan kondisi dengan beberapa kemungkinan jawaban.'},
+{m:2,q:'Simbol lingkaran kecil yang kadang berlabel dan menunjukkan lompatan aliran proses adalah ....',c:'konektor',d:['terminator','delay','data (I/O)'],e:'Konektor berbentuk lingkaran kecil dipakai untuk menunjukkan lompatan aliran proses, misalnya saat flowchart bersambung ke bagian atau halaman lain.'},
+{m:2,q:'Input/Output data pada flowchart digambarkan dengan simbol berbentuk ....',c:'jajaran genjang',d:['persegi panjang','oval','lingkaran kecil'],e:'Data (I/O) memakai jajaran genjang; simbol ini dipakai untuk membaca masukan maupun menampilkan keluaran.'},
+{m:2,q:'Simbol yang menyatakan menunggu proses atau menunggu masukan adalah ....',c:'delay',d:['konektor','terminator','decision'],e:'Delay menunjukkan proses menunggu — menunggu proses lain selesai atau menunggu masukan datang.'},
+{m:2,q:'"Simbol ini menunjukkan aliran kontrol dalam suatu proses, datang dari satu simbol dan berakhir pada simbol lain untuk menunjukkan keterhubungan." Simbol yang dimaksud adalah ....',c:'arrow (tanda panah)',d:['konektor (lingkaran kecil)','proses','keputusan'],e:'Tanda panah (arrow) menunjukkan aliran kontrol antar simbol. Konektor berbeda: ia menandai lompatan aliran, bukan garis penghubungnya.'},
+{m:2,q:'Aturan arah membaca flowchart yang benar adalah ....',c:'dari kiri ke kanan atau dari atas ke bawah',d:['dari kanan ke kiri atau dari bawah ke atas','selalu dimulai dari bagian tengah diagram','bebas dari arah mana pun asalkan tetap rapi'],e:'Flowchart harus dibaca dari kiri ke kanan atau dari atas ke bawah, dicantumkan dalam urutan logis, rapi, jelas, dan tanpa ambiguitas.'},
+{m:2,q:'Menurut aturan simbol flowchart, sebuah simbol proses hanya dapat memiliki ....',c:'satu garis aliran yang keluar darinya',d:['beberapa garis aliran keluar sekaligus','dua garis masuk dan dua garis keluar','satu garis masuk tanpa garis keluar'],e:'Simbol proses hanya boleh punya satu garis aliran keluar. Yang boleh punya beberapa garis keluar adalah simbol keputusan.'},
+{m:2,q:'Aturan untuk simbol keputusan pada flowchart adalah ....',c:'hanya satu garis aliran yang masuk, tetapi beberapa garis boleh keluar untuk menunjukkan kemungkinan jawaban',d:['beberapa garis aliran boleh masuk sekaligus dan hanya satu garis saja yang keluar dari simbol keputusan tersebut','hanya satu garis masuk dan satu garis keluar agar diagram tetap rapi dan mudah diikuti pembacanya','garis masuk dan garis keluar jumlahnya harus selalu sama supaya alur diagram terlihat seimbang'],e:'Simbol keputusan menerima satu garis masuk dan boleh mengeluarkan beberapa garis sesuai kemungkinan jawaban kondisi (misal Ya/Tidak).'},
+{m:2,q:'Simbol terminal (terminator) hanya dapat memiliki ....',c:'satu garis aliran saja',d:['dua garis aliran','tiga garis aliran','garis aliran tak terbatas'],e:'Terminator (awal/akhir) hanya boleh punya satu garis aliran: keluar untuk simbol mulai, masuk untuk simbol selesai.'},
+{m:2,q:'Jika algoritma berikut dibuat menjadi flowchart yang utuh, simbol yang dibutuhkan (di luar tanda panah) adalah ....',k:'Start\nInput NilaiUTS\nInput NilaiUAS\nNilaiAkhir = (NilaiUTS + NilaiUAS)/2\nIf NilaiAkhir >= 60, then print "Lulus"\nElse print "Tidak Lulus"\nEnd',c:'2 terminator, 4 I/O, 1 keputusan, dan 1 proses',d:['2 terminator, 5 I/O, 2 keputusan, dan 2 proses','2 terminator, 3 I/O, 1 keputusan, dan 2 proses','1 terminator, 4 I/O, 2 keputusan, dan 1 proses'],e:'Terminator: Start dan End (2). I/O: input UTS, input UAS, print Lulus, print Tidak Lulus (4). Keputusan: cek NilaiAkhir >= 60 (1). Proses: perhitungan NilaiAkhir (1).'},
+{m:2,q:'Deskripsi singkat dan ringkas yang ditulis untuk dibaca oleh manusia, bukan oleh mesin, dan mudah ditransformasi programmer ke bahasa pemrograman adalah pengertian ....',c:'pseudocode',d:['flowchart','source code','bahasa rakitan'],e:'Pseudocode adalah narasi pendek yang mirip bahasa pemrograman, ditujukan untuk dibaca manusia dan mudah diterjemahkan ke Java, C/C++, atau bahasa lainnya.'},
+{m:2,q:'Pernyataan yang benar tentang aturan penulisan pseudocode adalah ....',c:'tidak memiliki aturan baku yang standar, yang penting alurnya jelas dan tidak ambigu',d:['harus mengikuti standar internasional ISO agar diakui secara resmi oleh industri perangkat lunak','wajib ditulis dalam bahasa Inggris karena paling mendekati bahasa pemrograman','harus bisa langsung dikompilasi oleh compiler bahasa pemrograman yang dituju'],e:'Penulisan pseudocode tidak punya aturan baku. Intinya memperlihatkan alur proses yang jelas, mudah dimengerti orang awam maupun programmer, dan tanpa ambiguitas. Bahasa Indonesia pun boleh dipakai.'},
+{m:2,q:'Jika terdapat sub proses dalam pseudocode, sebaiknya ....',c:'diberi indentasi menjorok ke dalam sebagai tanda sub blok, atau diberi nomor urut dan sub nomor urut',d:['tetap ditulis sejajar berurutan mulai dari awal hingga akhir supaya penyajiannya terlihat seragam dan rapi','cukup diberi keterangan berupa komentar singkat pada sub proses yang bersangkutan saja','dipisahkan menjadi berkas pseudocode tersendiri supaya tidak membingungkan para pembacanya'],e:'Sub proses ditandai indentasi (menjorok ke dalam) yang menunjukkan sub blok, atau memakai penomoran bertingkat seperti 13.1, 13.2, dan seterusnya.'},
+{m:2,q:'Struktur pseudocode yang bisa diterima secara umum berurutan adalah ....',c:'judul (nama program/kelas), deskripsi (deklarasi), lalu implementasi (inti algoritma)',d:['implementasi inti algoritma, deskripsi deklarasi, kemudian judul program di bagian akhir','deskripsi deklarasi variabel, implementasi inti, kemudian judul dan nama kelas programnya','judul program dan kelasnya, implementasi inti algoritma, kemudian deskripsi deklarasinya'],e:'Struktur umum pseudocode: Judul (nama program, kelas) lalu Deskripsi (deklarasi) lalu Implementasi (inti dari algoritma).'},
+{m:2,q:'Pseudocode yang TIDAK ideal adalah pseudocode yang ....',c:'memberikan daya khayal yang tinggi kepada programmer',d:['gamblang menyajikan baris demi baris lengkap dengan variabel dan tipe datanya','proses demi prosesnya seolah bercerita dan memberi instruksi yang informatif','memberi informasi jelas apakah hasil akhir akan dicetak atau tidak dicetak'],e:'Pseudocode ideal tidak membuat programmer menebak-nebak (berkhayal). Ia harus informatif: variabel, tipe data, formulasi, dan keluaran dijelaskan dengan gamblang.'},
+{m:2,q:'Formulasi pseudocode yang paling tepat untuk "Nilai Akhir adalah Nilai UTS ditambah Nilai UAS kemudian dibagi 2" adalah ....',c:'`NilaiAkhir <- (NilaiUTS + NilaiUAS) / 2`',d:['`NilaiAkhir <- NilaiUTS + NilaiUAS / 2`','`NilaiAkhir <- NilaiUTS + (NilaiUAS / 2)`','`NilaiAkhir <- NilaiUTS / 2 + NilaiUAS`'],e:'Tanda kurung wajib agar penjumlahan dikerjakan lebih dulu. Tanpa kurung, pembagian dikerjakan duluan (prioritas operator), sehingga hasilnya salah.'},
+{m:2,q:'Yang perlu diperhatikan dalam membuat pseudocode adalah ....',c:'singkat, padat, tidak bertele-tele, dan mudah ditransformasi ke bahasa pemrograman apa pun',d:['ketersampaian informasi dan semua prosesnya walaupun penyajiannya panjang dan bertele-tele','boleh ditulis panjang lebar yang penting seluruh informasi di dalamnya masih dapat dicerna','yang penting penyajiannya rapi, bahasanya sopan, dan enak dipandang oleh para pembacanya'],e:'Pseudocode yang baik singkat, padat, tak bertele-tele, dan sangat mudah ditransformasi ke dalam bahasa pemrograman apa pun.'},
+{m:2,q:'Mengapa bahasa Inggris umum dipilih dalam penulisan pseudocode?',c:'karena sudah sangat mendekati instruksi dan pernyataan dalam bahasa pemrograman, misalnya if, else, while, for',d:['karena merupakan satu-satunya bahasa yang diakui sebagai standar pseudocode internasional oleh industri perangkat lunak','karena compiler hanya mampu menerjemahkan kata kunci yang ditulis dalam bahasa Inggris saja','karena bahasa lain tidak diperbolehkan digunakan dalam dokumentasi teknis pemrograman komputer'],e:'Bahasa Inggris dekat dengan kata kunci bahasa pemrograman (if, else, while, do while, for). Meski begitu, bahasa Indonesia tetap boleh dipakai, misalnya "Hitung" untuk "Count".'},
+{m:2,q:'Tanda panah ke kiri pada pseudocode, misalnya `jumlah <- 0`, bermakna ....',c:'pengisian (assignment) nilai ke dalam variabel',d:['perbandingan kesamaan antara dua buah nilai variabel program','perpindahan alur ke baris sebelumnya','penghapusan nilai variabel dari memori'],e:'Tanda panah kiri berarti assignment: nilai di kanan dimasukkan ke variabel di kiri. Dalam Java ditulis dengan operator =.'},
+{m:3,q:'draw.io adalah software untuk ....',c:'menggambar diagram secara online, dan tersedia juga versi desktop',d:['mengkompilasi program Java secara online tanpa perlu instalasi apa pun','mengelola basis data diagram relasional milik perusahaan','membuat animasi presentasi interaktif berbasis web'],e:'draw.io adalah aplikasi menggambar diagram/flowchart secara online (mendukung HTML5, iOS, Android) dan tersedia pula versi desktop dengan beberapa keterbatasan.'},
+{m:3,q:'Alamat laman resmi untuk menggunakan draw.io versi online adalah ....',c:'https://www.draw.io',d:['https://www.drawio.org','https://draw-io.software.com','https://www.getdrawio.net'],e:'draw.io diakses di https://www.draw.io; begitu laman dibuka kita langsung bisa membuat diagram. Versi desktop diunduh lewat https://about.draw.io/integrations/.'},
+{m:3,q:'Software diagram komersial untuk Microsoft Windows yang menggunakan grafik vektor dan sangat direkomendasikan untuk flowchart adalah ....',c:'Microsoft Visio',d:['Microsoft Publisher','Microsoft Access','Microsoft Project'],e:'Microsoft Visio adalah program diagram komersial bergrafik vektor yang direkomendasikan untuk membuat flowchart diagram.'},
+{m:3,q:'Software flowchart online yang cukup drag and drop bentuk dan garis dari library, gratis, dan tanpa instalasi adalah ....',c:'Gliffy',d:['SmartDraw','Edraw Max','Microsoft Visio'],e:'Gliffy Flowchart disediakan online secara gratis: tinggal drag and drop bentuk dan garis dari library yang ada, tanpa perlu instalasi.'},
+{m:3,q:'Software berbasis web untuk menggambar flowchart, workflow diagram, process flow diagram, dan data flow diagram adalah ....',c:'Creately',d:['Notepad++','Eclipse','BlueJ'],e:'Creately adalah software flowchart berbasis web untuk flowchart, workflow diagram, process flow diagram, dan data flow diagram. Notepad++, Eclipse, dan BlueJ adalah editor/IDE untuk kode.'},
+{m:3,q:'Keuntungan utama menggunakan IDE (Integrated Development Environment) adalah ....',c:'banyak fitur yang bisa digunakan untuk mempercepat pengembangan software',d:['program yang dihasilkan otomatis bebas dari bug tanpa perlu diuji lagi','kode program menjadi jauh lebih cepat pada saat dieksekusi komputer','tidak perlu lagi memahami bahasa pemrograman apa pun untuk membuat program'],e:'IDE menyediakan banyak fitur (editor, compiler, debugger terpadu) yang mempercepat pengembangan software — tetapi tidak menjamin bebas bug atau mempercepat eksekusi program.'},
+{m:3,q:'Berikut yang termasuk IDE untuk pemrograman Java adalah ....',c:'NetBeans, Eclipse, BlueJ, JBuilder, dan JDeveloper',d:['NetBeans, Dev-C++, Code::Blocks, dan Turbo Pascal','Visio, Gliffy, SmartDraw, Creately, dan LucidChart','Photoshop, CorelDraw, Figma, dan Adobe Illustrator'],e:'IDE Java antara lain NetBeans, Eclipse, BlueJ, JBuilder (Borland), dan JDeveloper (Oracle). Visio dan kawan-kawan adalah software diagram, bukan IDE.'},
+{m:3,q:'IDE JBuilder dan JDeveloper masing-masing dikembangkan oleh ....',c:'Borland dan Oracle',d:['Oracle dan Microsoft','Sun Microsystems dan IBM','Apache dan Google'],e:'JBuilder dikembangkan Borland, sedangkan JDeveloper dikembangkan Oracle.'},
+{m:3,q:'Eclipse adalah IDE yang dapat berjalan di berbagai platform, yaitu ....',c:'Microsoft Windows, Linux, Solaris, dan Mac OS X',d:['hanya Microsoft Windows edisi profesional saja','hanya Linux dan turunannya karena bersifat open source','hanya Mac OS X karena dibuat khusus perangkat Apple'],e:'Eclipse multiplatform: berjalan di Windows, Linux, Solaris, AIX, HP-UX, dan Mac OS X. Unduhannya tersedia di https://www.eclipse.org/downloads/packages/installer.'},
+{m:3,q:'Shortcut Eclipse `Ctrl + D` berfungsi untuk ....',c:'menghapus baris atau beberapa baris',d:['membuka dialog pencarian teks','menduplikasi baris yang sedang dipilih','menyimpan seluruh berkas kerja aktif'],e:'Pada Eclipse, Ctrl + D menghapus baris (delete line) — berbeda dengan banyak editor lain yang memakainya untuk duplikasi baris.'},
+{m:3,q:'Shortcut Eclipse untuk membuka dialog pencarian (search) adalah ....',c:'`Ctrl + H`',d:['`Ctrl + D`','`Ctrl + Q`','`Ctrl + E`'],e:'Ctrl + H membuka dialog pencarian. Ctrl + D menghapus baris, Ctrl + Q pergi ke tempat terakhir diedit, Ctrl + E pindah ke editor lain.'},
+{m:3,q:'Shortcut Eclipse `Ctrl + Q` berfungsi untuk ....',c:'pergi ke tempat terakhir yang diedit',d:['keluar dari aplikasi Eclipse','menutup berkas yang sedang aktif','menjalankan program yang sedang dibuka'],e:'Ctrl + Q membawa kursor ke lokasi terakhir yang diedit — praktis saat berpindah-pindah berkas kerja.'},
+{m:3,q:'Shortcut Eclipse `Ctrl + E` berfungsi untuk ....',c:'pergi ke editor yang lain',d:['menghapus baris kode yang terpilih','memformat kode secara otomatis','menampilkan daftar error pada program'],e:'Ctrl + E menampilkan daftar editor yang terbuka sehingga kita bisa pindah ke editor lain dengan cepat.'},
+{m:3,q:'Program pertama yang dibuat pada Praktikum 1.2 untuk menguji instalasi IDE Eclipse adalah ....',c:'program Halo Java yang menampilkan tulisan ke layar',d:['program kalkulator ilmiah dengan antarmuka grafis lengkap','program pengolah basis data mahasiswa yang sederhana','program permainan sederhana berbasis teks interaktif'],e:'Praktikum 1.2 membuat program "Halo Java": public class HaloJava dengan System.out.println("Halo Java"); — program klasik untuk menguji instalasi IDE.'},
+{m:3,q:'Untuk penyimpanan berkas diagram, draw.io memberikan pilihan penyimpanan ....',c:'secara online maupun offline',d:['hanya online di server draw.io','hanya offline di komputer lokal','hanya di layanan Google Drive'],e:'Berkas draw.io bisa disimpan online maupun offline. Versi online butuh koneksi internet untuk bekerja; versi desktop bisa bekerja offline.'},
+{m:4,q:'Hasil survei perusahaan software Tiobe yang diumumkan April 2018 menempatkan bahasa pemrograman urutan teratas, yaitu ....',c:'Java dengan peminat 15,777%',d:['Python dengan peminat 15,777%','C++ dengan peminat 20,155%','Visual Basic dengan peminat 11,25%'],e:'Survei Tiobe terhadap 20 bahasa pemrograman (diumumkan April 2018) menempatkan Java di urutan teratas dengan peminat 15,777%.'},
+{m:4,q:'Berikut alasan bahasa Java banyak diminati, kecuali ....',c:'penggunaan memorinya sangat hemat',d:['tren teknologi — Java tetap stabil dengan OOP','banyak digunakan oleh perusahaan besar','efisiensi waktu dan biaya pengembangan'],e:'Alasan Java diminati: tren teknologi (stabil dengan OOP), banyak dipakai perusahaan besar, dan efisiensi waktu-biaya. Justru salah satu kelemahan Java adalah boros memori.'},
+{m:4,q:'Versi awal bahasa pemrograman Java dirilis pada tahun ....',c:'1996',d:['1994','1998','2000'],e:'Versi awal Java dirilis tahun 1996 dan terus berkembang hingga disebut dengan Java2.'},
+{m:4,q:'Perusahaan yang memprakarsai lahirnya bahasa pemrograman Java adalah ....',c:'Sun Microsystems',d:['Microsoft','Apple','International Business Machines (IBM)'],e:'Java diprakarsai Sun Microsystems (kini menjadi bagian dari Oracle).'},
+{m:4,q:'Sun Microsystems berhasil meluncurkan browser berteknologi Java yang diberi nama ....',c:'HotJava',d:['Netscape','Opera','Maxthon'],e:'Browser Java buatan Sun bernama HotJava. Netscape adalah browser lain yang kemudian mengadopsi teknologi Java.'},
+{m:4,q:'Menurut modul, browser Netscape berhasil mengadopsi teknologi Java pada ....',c:'Januari 1996',d:['Februari 1996','Maret 1996','April 1996'],e:'Modul menyebut Netscape mengadopsi teknologi Java pada Januari 1996.'},
+{m:4,q:'Kelebihan Java yang paling mencolok adalah ....',c:'multiplatform, library lengkap, dan konsep OOP',d:['ringan di memori, cepat dieksekusi, dan sulit didekompilasi','gratis, berbasis web, dan tidak memerlukan proses kompilasi','sederhana, prosedural, dan sangat dekat dengan bahasa mesin'],e:'Kelebihan Java: bahasa multiplatform, mempunyai library yang lengkap, dan konsep OOP. Kelemahannya justru boros memori dan mudah didekompilasi.'},
+{m:4,q:'Berikut yang merupakan kelemahan pemrograman Java adalah ....',c:'boros memori dan mudah didekompilasi',d:['tidak memiliki library bawaan yang memadai','tidak mendukung pemrograman berorientasi objek','hanya dapat dijalankan pada satu sistem operasi'],e:'Kelemahan Java: beberapa fitur tak tersedia di platform tertentu (misal Mac OS X), boros memori, dan mudah didekompilasi.'},
+{m:4,q:'Pemrograman Berorientasi Objek pertama kali diperkenalkan tahun 1960-an. Bahasa pertama yang menggunakan konsep tersebut adalah ....',c:'Simula',d:['C++','Smalltalk','Java'],e:'Simula (1960-an) adalah bahasa pertama berkonsep OOP. C++ dan Java datang jauh setelahnya dengan konsep yang sama.'},
+{m:4,q:'Istilah-istilah yang berkaitan dengan OOP adalah ....',c:'inheritance, encapsulation, dan abstraction',d:['trigger, encapsulation, dan compiler','class, variabel, behaviour, dan kompilasi program','object, method, trigger, dan interpreter'],e:'Konsep inti OOP: inheritance (pewarisan), encapsulation (pembungkusan), abstraction, dan polymorphism. Trigger adalah istilah basis data, bukan OOP.'},
+{m:4,q:'Desain pemrograman top-down adalah konsep pendekatan bahasa pemrograman terstruktur. Pola ini pertama kali diperkenalkan oleh ....',c:'Corrado Bohm dan Giuseppe Jacopini',d:['Edsger W. Dijkstra dan Niklaus Wirth','Blaise Pascal','James Gosling'],e:'Modul menyebut pola pemrograman terstruktur top-down pertama kali diperkenalkan Corrado Bohm dan Giuseppe Jacopini (teorema program terstruktur, 1966). Dijkstra terkenal lewat tulisan "Go To Statement Considered Harmful".'},
+{m:4,q:'Kepanjangan dari JDK adalah ....',c:'Java Development Kit',d:['Java Deploy Kit','Java Developer Kit','Java Description Kit'],e:'JDK = Java Development Kit, paket berisi tools pengembangan Java seperti javac, java, jdb, jar, dan javadoc.'},
+{m:4,q:'Komponen JDK yang bertugas mengkompilasi kode sumber Java menjadi file kelas (bytecode) adalah ....',c:'javac',d:['java','jdb','javadoc'],e:'javac adalah compiler Java. Tool java adalah loader/penerjemah hasil kompilasi, jdb adalah debugger, dan jar untuk mengemas library.'},
+{m:4,q:'Fungsi dari komponen Java yang bernama jdb adalah ....',c:'men-debug program Java — jika terjadi kesalahan, jdb menganalisa dan memunculkan pesan kesalahan ke layar',d:['mengelola file JAR dan bertugas mengemas library kelas ke dalam satu file JAR tunggal','loader untuk aplikasi Java yang menginterpretasikan file kelas yang dihasilkan kompiler javac saat program dijalankan','generator dokumentasi yang menghasilkan dokumentasi lengkap dari kode sumber program'],e:'jdb (Java debugger) dipakai men-debug program: menganalisa kesalahan dan menampilkan pesannya ke layar. jar untuk mengemas, java untuk menjalankan, javadoc untuk dokumentasi.'},
+{m:4,q:'Loader untuk aplikasi Java yang menerjemahkan dan menginterpretasikan file kelas hasil kompilasi javac adalah ....',c:'java',d:['javadoc','jdb','javap'],e:'Tool java adalah loader/interpreter yang menjalankan file kelas (.class) hasil kompilasi javac.'},
+{m:4,q:'Software yang bisa digunakan sebagai editor kode Java adalah, kecuali ....',c:'Power Point',d:['Notepad++','Notepad','IDE NetBeans'],e:'Editor Java bisa Notepad, Notepad++, NetBeans, atau Eclipse. Power Point adalah aplikasi presentasi, bukan editor kode.'},
+{m:4,q:'Urutan struktur program Java dari bagian paling awal adalah ....',c:'documentation section, package statement, import statement, interface statement, class definition, main method definition',d:['package statement, documentation section, class definition, import statement, main method definition, interface statement','main method definition, class definition, interface statement, import statement, package statement, documentation section','import statement, package statement, documentation section, main method definition, interface statement, class definition'],e:'Struktur program Java: Documentation Section, Package Statement, Import Statement, Interface Statement, Class Definition, lalu Main Method Definition.'},
+{m:4,q:'Dua kelompok besar tipe data yang dikenal pada pemrograman Java adalah ....',c:'tipe data primitif dan tipe data referensi',d:['tipe data bilangan dan tipe data bukan bilangan objek','tipe data global dan tipe data lokal','tipe data tunggal dan tipe data jamak'],e:'Java mengenal tipe data primitif (8 macam) dan tipe data referensi/objek (menunjuk instance dari class).'},
+{m:4,q:'Tipe data byte, short, int, long, float, double, char, dan boolean adalah jenis tipe data ....',c:'primitif',d:['referensi','objek','wrapper'],e:'Kedelapan tipe itu adalah tipe data primitif dan semuanya termasuk keyword Java. Tipe referensi menunjuk objek, sedangkan wrapper adalah versi kelas dari tipe primitif (Integer, Double, dst).'},
+{m:4,q:'Kedelapan tipe data primitif Java dapat dikelompokkan menjadi 4 kelompok, yaitu ....',c:'bilangan bulat, bilangan real (desimal), karakter, dan logika',d:['bilangan bulat, bilangan pecahan, teks panjang, dan tanggal','angka, huruf, simbol khusus, dan larik karakter panjang','numerik, alfanumerik, logika boolean, dan referensi objek lainnya'],e:'Empat kelompok tipe primitif: bilangan bulat (byte, short, int, long), bilangan real (float, double), karakter (char), dan logika (boolean).'},
+{m:4,q:'Yang termasuk kelompok tipe data bilangan bulat pada Java adalah ....',c:'byte, short, int, dan long',d:['byte, short, int, dan float','int, long, float, dan double','short, int, double, dan char'],e:'Bilangan bulat: byte, short, int, long. Float dan double masuk kelompok bilangan real (desimal).'},
+{m:4,q:'Batas minimum dan maksimum nilai tipe data int adalah ....',c:'-2.147.483.648 dan 2.147.483.647',d:['-32.768 dan 32.767','-9.223.372.036.854.775.808 dan 9.223.372.036.854.775.807','-128 dan 127'],e:'int (32 bit): -2.147.483.648 sampai 2.147.483.647. Rentang -32.768..32.767 milik short, rentang sangat besar milik long, dan -128..127 milik byte.'},
+{m:4,q:'Nilai default (awal) dari tipe data boolean pada variabel instance adalah ....',c:'false',d:['true','0','undefined'],e:'Default boolean adalah false. Default tipe numerik 0, dan tipe referensi null. Variabel lokal tidak punya nilai default sama sekali.'},
+{m:4,q:'Pernyataan yang benar tentang variabel lokal adalah ....',c:'dideklarasikan di dalam method, constructor, atau block',d:['dapat diakses oleh semua method dalam kelas tanpa terkecuali','memiliki nilai default otomatis sesuai tipe datanya masing-masing','harus dideklarasikan menggunakan keyword static di dalam kelas'],e:'Variabel lokal dideklarasikan dalam method/constructor/block, dibuat saat blok dijalankan dan dihapus saat selesai, tidak boleh diberi access modifier, dan tidak punya nilai default (wajib diinisialisasi sebelum dipakai).'},
+{m:4,q:'Pernyataan yang benar tentang variabel instance adalah ....',c:'tidak bisa dideklarasikan dengan keyword static, dan nilai default numeriknya adalah 0',d:['hanya dapat digunakan oleh satu method yang mendeklarasikannya saja','wajib diinisialisasi sebelum digunakan karena tidak memiliki nilai default','dideklarasikan menggunakan keyword static di luar method dan constructor pada sebuah class'],e:'Variabel instance melekat pada objek: tidak boleh static, dapat dipakai method/constructor lain, dan punya nilai default (numerik 0, boolean false, referensi null).'},
+{m:4,q:'Variabel class dideklarasikan menggunakan keyword ....',c:'static',d:['new','private','public'],e:'Variabel class/static memakai keyword static, dideklarasikan di dalam class di luar method, biasanya untuk konstanta data.'},
+{m:4,q:'Variabel adalah ....',c:'lokasi memori yang disediakan untuk menyimpan nilai',d:['simbol yang memberi perintah aksi kepada komputer','sekumpulan pernyataan untuk melakukan tugas tertentu','nilai tetap yang tidak dapat diubah selama program berjalan'],e:'Variabel adalah lokasi memori untuk menyimpan nilai; sistem operasi mengalokasikan memori sesuai tipe datanya. Yang nilainya tetap disebut konstanta.'},
+{m:4,q:'Laman yang dicontohkan modul untuk mengkompilasi/menjalankan program Java secara online adalah ....',c:'https://ide.geeksforgeeks.org',d:['https://www.draw.io','https://www.eclipse.org','https://www.oracle.com/java/technologies'],e:'Modul mencontohkan https://ide.geeksforgeeks.org/ untuk kompilasi Java online. draw.io untuk diagram, eclipse.org untuk unduh IDE, dan oracle.com adalah laman resmi teknologi Java.'},
+{m:5,q:'Sebuah ekspresi terdiri dari ....',c:'operand dan operator',d:['variabel dan konstanta','operand dan variabel','operator dan statement'],e:'Ekspresi adalah bentuk operasi yang menghasilkan nilai; di dalamnya terdapat operand (nilai yang dioperasikan) dan operator (simbol operasinya).'},
+{m:5,q:'Operator adalah ....',c:'simbol yang digunakan untuk memberikan perintah kepada komputer melakukan aksi pada satu atau lebih operand',d:['lokasi memori yang disediakan untuk menyimpan nilai selama program berjalan di komputer','sekumpulan pernyataan yang dikelompokkan bersama untuk melakukan tugas-tugas tertentu di dalam sebuah program komputer','nilai yang menjadi bahan operasi di dalam sebuah ekspresi pada program komputer'],e:'Operator adalah simbol perintah aksi terhadap operand. Operand adalah nilainya, variabel adalah lokasi memori, dan method adalah kumpulan pernyataan.'},
+{m:5,q:'Penambahan (+), pengurangan (-), perkalian (*), pembagian (/), dan modulus (%) termasuk kelompok operator ....',c:'aritmetika',d:['relasional','unary','ternary'],e:'Operator aritmetika melakukan operasi hitung dasar pada tipe data primitif: tambah, kurang, kali, bagi, dan modulus (sisa bagi).'},
+{m:5,q:'Makna ekspresi `hasil = a++;` pada operator unary adalah variabel a ....',c:'digunakan dulu, baru kemudian ditambah 1',d:['ditambah 1 dulu, baru kemudian digunakan','digunakan dulu, baru kemudian dikurangi 1','ditambah 1 dan hasilnya langsung dipakai dua kali'],e:'a++ (post-increment): nilai a dipakai dulu untuk diberikan ke hasil, setelah itu a bertambah 1. Kebalikannya ++a (pre-increment) menambah dulu baru dipakai.'},
+{m:5,q:'Ekspresi `a = a + 2;` dapat disingkat menjadi ....',c:'`a += 2;`',d:['`a =+ 2;`','`a ++ 2;`','`a = 2+;`'],e:'Operator penugasan gabungan += berarti "tambahkan lalu simpan": a += 2 sama dengan a = a + 2. Penulisan a =+ 2 justru berarti a = (+2).'},
+{m:5,q:'Hasil dari ekspresi modulus `20 % 3` adalah ....',c:'2',d:['6','0','1'],e:'Modulus mengambil sisa pembagian: 20 dibagi 3 = 6 sisa 2, jadi 20 % 3 = 2. Angka 6 adalah hasil pembagian bulatnya, bukan sisanya.'},
+{m:5,q:'Hasil dari `System.out.println(!(3 > 2));` adalah ....',c:'false',d:['true','1','error kompilasi'],e:'Ekspresi 3 > 2 bernilai true, lalu operator NOT (!) membaliknya menjadi false.'},
+{m:5,q:'Pernyataan logika yang BENAR di bawah ini adalah ....',c:'`true AND true = true`',d:['`true AND false = true`','`false AND false = true`','`true OR true = false`'],e:'Operator AND hanya menghasilkan true bila kedua operand true. OR menghasilkan true bila minimal satu operand bernilai true.'},
+{m:5,q:'Hasil ekspresi ternary `int n = 2 > 3 ? 5 : 4;` adalah n bernilai ....',c:'4',d:['5','3','2'],e:'Ternary: kondisi ? nilaiJikaBenar : nilaiJikaSalah. Karena 2 > 3 bernilai false, yang dipilih nilai setelah titik dua, yaitu 4. Ternary adalah versi singkat if-else.'},
+{m:5,q:'Operator yang digunakan untuk memasukkan nilai ke dalam variabel, dilambangkan dengan "=", adalah operator ....',c:'penugasan',d:['relasional','unary','aritmetika'],e:'Operator penugasan (assignment) memasukkan nilai ke variabel apa pun. Operator relasional membandingkan dan mengembalikan boolean.'},
+{m:5,q:'Operator yang memeriksa hubungan seperti kesetaraan dan mengembalikan hasil boolean setelah perbandingan adalah operator ....',c:'relasional',d:['penugasan','ternary','aritmetika'],e:'Operator relasional (==, !=, >, <, >=, <=) membandingkan dua nilai dan mengembalikan boolean true/false.'},
+{m:5,q:'Berapa nilai `a` setelah potongan kode berikut dieksekusi?',k:'int x = 10, y = 12;\nint a = x++ + (y >> 2);',c:'13',d:['14','15','12'],e:'y >> 2 menggeser bit 12 (1100) dua kali ke kanan menjadi 3 (sama dengan 12 dibagi 4). x++ memakai nilai lama x yaitu 10. Jadi a = 10 + 3 = 13, dan setelahnya x menjadi 11.'},
+{m:5,q:'Melanjutkan kode sebelumnya (x sudah menjadi 11), berapa nilai `b`?',k:'int b = x << 2;',c:'44',d:['40','22','48'],e:'x << 2 menggeser bit ke kiri dua kali, sama dengan mengalikan 4. Karena x = 11, maka b = 11 x 4 = 44.'},
+{m:5,q:'Perulangan yang melakukan pengecekan kondisi terlebih dahulu sebelum mengerjakan blok pernyataan adalah ....',c:'while',d:['do .. while','break','switch'],e:'while mengecek kondisi dulu; jika terpenuhi barulah blok dikerjakan. do..while sebaliknya: kerjakan dulu minimal sekali, baru cek kondisi.'},
+{m:5,q:'Perulangan yang mengerjakan blok pernyataan minimal satu kali sebelum pengecekan kondisi adalah ....',c:'do .. while',d:['while','for','repeat .. until'],e:'do..while mengeksekusi blok sekali dulu, lalu mengecek kondisi untuk menentukan apakah iterasi dilanjutkan.'},
+{m:5,q:'Cara ringkas penulisan perulangan yang menempatkan inisialisasi, kondisi, dan penambahan/pengurangan dalam satu baris adalah pernyataan ....',c:'for',d:['while','do .. while','continue'],e:'for merangkum tiga bagian dalam satu baris: for (inisialisasi; kondisi; penambahan). while dan do..while memisahkan inisialisasi dan penambahan di luar tanda kurungnya.'},
+{m:5,q:'Pada Java 5, Java memberikan cara singkat (penyederhanaan) perulangan for untuk menangani nilai-nilai ....',c:'array',d:['string','integer','logika'],e:'Java 5 memperkenalkan enhanced for (for-each) untuk menelusuri isi array tanpa indeks: for (String nama : namaArray) { ... }.'},
+{m:5,q:'Kode klasik berikut ingin disederhanakan dengan format for yang baru (Java 5). Penulisan yang benar adalah ....',k:'for (int i = 0; i < Sepeda.length; i++)\n   System.out.println(Sepeda[i]);',c:'`for (String nama_sepeda : Sepeda) System.out.println(nama_sepeda);`',d:['`for (String nama_sepeda : Sepeda) System.out.println(Sepeda[i]);`','`for (int i = 0; i <= Sepeda.length; i++) System.out.println(Sepeda[i]);`','`for (int i : Sepeda.length) System.out.println(Sepeda[i]);`'],e:'Bentuk for-each: for (TipeElemen namaVar : namaArray), lalu variabel namaVar itulah yang dicetak — tidak lagi memakai indeks i.'},
+{m:5,q:'Pernyataan yang berfungsi menghentikan perulangan atau keluar dari perulangan sebelum iterasi berakhir adalah ....',c:'break',d:['continue','return 0','default'],e:'break menghentikan perulangan seketika. continue hanya melompati sisa kode iterasi saat itu dan lanjut ke iterasi berikutnya.'},
+{m:5,q:'Pernyataan yang membuat iterasi melompat ke iterasi berikutnya tanpa mengerjakan kode program di bawahnya adalah ....',c:'continue',d:['break','skip','break label'],e:'continue melanjutkan ke iterasi berikutnya tanpa keluar dari perulangan; kode di bawahnya pada iterasi itu dilewati.'},
+{m:5,q:'Pernyataan yang benar tentang perulangan bersarang adalah ....',c:'di dalam sebuah perulangan boleh terdapat kombinasi perulangan for, while, maupun do .. while',d:['perulangan bersarang hanya boleh berisi jenis perulangan yang sama persis dengan perulangan induknya','perulangan bersarang maksimal hanya terdiri atas dua tingkat kedalaman perulangan saja','di dalam perulangan for tidak boleh terdapat pernyataan perulangan while apa pun'],e:'Perulangan bersarang bebas dikombinasikan: for di dalam for, for di dalam while, while di dalam do..while, dan seterusnya.'},
+{m:5,q:'Di antara bentuk berikut, yang merupakan perulangan bersarang adalah kode yang ....',c:'memiliki perulangan lain di dalam tubuh sebuah perulangan',d:['memiliki pernyataan if .. else di dalam tubuh sebuah perulangan','memanggil method lain berulang kali di dalam method utamanya','memiliki dua perulangan yang ditulis berurutan secara sejajar'],e:'Perulangan bersarang = perulangan di dalam perulangan, misalnya for di dalam for. if di dalam perulangan bukan bersarang, dan dua loop sejajar juga bukan.'},
+{m:5,q:'Variabel `perulangan` pada kode berikut harus dideklarasikan dengan tipe data ....',k:'while (perulangan <= 4)\n{\n   System.out.println("nilai " + perulangan);\n   perulangan++;\n}',c:'integer (int)',d:['string (teks)','boolean','char'],e:'Variabel itu dibandingkan dengan angka (<= 4) dan di-increment (++), sehingga harus bertipe bilangan bulat seperti int.'},
+{m:5,q:'Percabangan paling sederhana yang hanya memberikan satu pilihan (jika benar kerjakan, jika salah lewati) adalah ....',c:'if',d:['if .. else','switch .. case','if .. else if .. else'],e:'if tunggal hanya mengeksekusi blok saat kondisi true; jika false, blok dilewati dan program lanjut ke pernyataan di luar if. if..else memberi dua pilihan.'},
+{m:5,q:'Jika hanya ada dua pilihan jalur eksekusi, percabangan yang tepat digunakan adalah ....',c:'if .. else',d:['if tanpa else','switch dengan banyak case','continue'],e:'Dua pilihan (benar/salah) cocok dengan if..else. Banyak pilihan bertingkat memakai if..else if..else atau switch..case.'},
+{m:5,q:'Pernyataan cabang multi-arah yang mengirimkan eksekusi ke berbagai blok berdasarkan nilai suatu ekspresi adalah ....',c:'switch .. case',d:['if .. else if .. else','while .. do','try .. catch'],e:'switch..case adalah percabangan multi-arah: nilai ekspresi dicocokkan ke case yang sesuai, lebih rapi daripada if..else if yang panjang.'},
+{m:5,q:'Ekspresi switch .. case berupa String mulai bisa digunakan sejak ....',c:'JDK 7',d:['JDK 3','JDK 4','JDK 5'],e:'switch dengan ekspresi String didukung mulai JDK 7. Sebelumnya switch hanya menerima byte, short, int, char, dan enumeration.'},
+{m:5,q:'Selain int, tipe data yang bisa digunakan pada ekspresi switch .. case adalah ....',c:'byte, short, char, enumeration, dan String',d:['float, double, dan boolean saja','semua tipe data primitif tanpa terkecuali','hanya int dan long saja yang diperbolehkan'],e:'switch menerima byte, short, int, char, enumeration, dan String (sejak JDK 7). float, double, boolean, dan long tidak bisa dipakai.'},
+{m:5,q:'Fungsi default pada pernyataan switch .. case bersifat ....',c:'opsional',d:['wajib digunakan','program tidak jalan kalau tidak digunakan','hanya berlaku untuk tipe data String'],e:'default dieksekusi bila tidak ada case yang cocok, dan sifatnya opsional — program tetap valid tanpa default.'},
+{m:5,q:'Ekspresi kondisi if yang penulisannya benar adalah ....',c:'`if (x == 3)`',d:['`if (x => 12)`','`if (x = 2)`','`If (x <= 2)`'],e:'Perbandingan kesamaan memakai ==. Penulisan => salah (yang benar >=), x = 2 adalah penugasan bukan perbandingan, dan If dengan huruf kapital bukan keyword Java.'},
+{m:5,q:'Apa keluaran program berikut?',k:'int x = 13;\nif (x == 13) {\n   if (x < 15)\n      System.out.println("variabel x < 15");\n   if (x < 12)\n      System.out.println("variabel x < 12");\n   else\n      System.out.println("variabel x >= 12");\n}',c:'variabel x < 15 lalu variabel x >= 12',d:['variabel x < 15 lalu variabel x < 12','hanya variabel x < 15 saja','tidak ada keluaran karena kondisi luar salah'],e:'x=13: kondisi luar true. if pertama: 13 < 15 benar, cetak "variabel x < 15". if kedua: 13 < 12 salah, sehingga blok else mencetak "variabel x >= 12".'},
+{m:5,q:'Apa keluaran program switch .. case berikut?',k:'String nama = "Zahran";\nswitch (nama) {\n  case "Zahra":  System.out.println("Nama : Zahra");  break;\n  case "Zahran": System.out.println("Nama : Zahran"); break;\n  case "Zahira": System.out.println("Nama : Zahira"); break;\n  default:       System.out.println("Nama : Kani");\n}',c:'Nama : Zahran',d:['Nama : Zahra','Nama : Kani','Nama : Zahran lalu Nama : Zahira'],e:'Nilai "Zahran" cocok dengan case kedua sehingga tercetak "Nama : Zahran", lalu break menghentikan switch — case lain dan default tidak dieksekusi.'},
+{m:6,q:'Agar program menghasilkan keluaran "Nilai i : 5", "Nilai j : 8", "Nilai k : 12", bagian titik-titik harus dilengkapi dengan ....',k:'public class lengkapiScript1 {\n  public static void main(String[] args) {\n    ...\n    System.out.println("Nilai i : " + i);\n    System.out.println("Nilai j : " + j);\n    System.out.println("Nilai k : " + k);\n  }\n}',c:'`int i, j, k; i = 5; j = 8; k = 12;`',d:['`i = 5; j = 8; k = 12;` tanpa deklarasi tipe data','`int i = "5", j = "8", k = "12";`','`print i = 5; print j = 8; print k = 12;`'],e:'Variabel harus dideklarasikan dengan tipe datanya sebelum dipakai: int i, j, k; lalu diisi nilainya. Tanpa deklarasi compiler menolak, dan angka dalam tanda kutip adalah String, bukan int.'},
+{m:6,q:'Agar tidak error, penulisan nilai literal untuk tipe data float pada Java harus ....',c:'diakhiri huruf F, misalnya `float f = 4.7333436F;`',d:['diapit tanda petik ganda, misalnya `float f = "4.73";`','ditulis biasa saja, misalnya `float f = 4.7333436;`','diawali kata float lagi, misalnya `f = float 4.73;`'],e:'Literal desimal tanpa akhiran dianggap double. Untuk float harus ditambah akhiran F/f, contoh 4.7333436F, agar tidak terjadi error konversi tipe.'},
+{m:6,q:'Berapa nilai `c` yang dicetak program berikut?',k:'int a = 6 + 7;   // 13\nint b = a * 5;   // 65\nint c = b / 3;',c:'21',d:['21,67','22','20'],e:'b/3 = 65/3. Karena keduanya int, hasilnya pembagian bulat: 65 dibagi 3 = 21 (sisanya dibuang), bukan 21,67.'},
+{m:6,q:'Melanjutkan program sebelumnya (a=13, b=65, c=21), berapa nilai `e`?',k:'int d = (c - a) + 2;\nint e = -d - 5;',c:'-15',d:['15','-13','-5'],e:'d = (21 - 13) + 2 = 10, lalu e = -10 - 5 = -15.'},
+{m:6,q:'Berapa hasil `op_e` pada operasi boolean berikut?',k:'boolean op_a = !false;      // true\nboolean op_b = true;\nboolean op_e = op_a ^ op_b;',c:'false',d:['true','1','error karena operator ^ tidak dikenal'],e:'Operator ^ adalah XOR: hasilnya true hanya bila kedua operand berbeda. Karena op_a dan op_b sama-sama true, hasilnya false.'},
+{m:6,q:'Untuk menampilkan pola bertingkat di bawah, konstruksi yang diperlukan adalah ....',k:'1\n12\n123\n1234\n12345',c:'perulangan di dalam perulangan, misalnya for i 1..5 dan di dalamnya for j 1..i yang mencetak j',d:['cukup satu perulangan tunggal for i 1..5 yang langsung mencetak nilai variabel i','lima pernyataan println yang ditulis manual tanpa perulangan adalah satu-satunya cara membuat pola ini','percabangan switch .. case dengan lima buah case untuk setiap baris tampilannya'],e:'Baris ke-i berisi angka 1 sampai i, sehingga perlu nested loop: loop luar untuk baris, loop dalam mencetak 1..i. Bisa juga for di dalam while — tidak harus for dalam for.'},
+{m:6,q:'Untuk menampilkan pola bilangan ganjil 1, 13, 135, 1357, 13579 (tiap baris), selain perulangan bersarang diperlukan ....',c:'kondisi if dan operator modulus untuk menyaring bilangan ganjil',d:['method Math.round untuk membulatkan bilangan ke atas','operator pembagian bulat untuk memisahkan angka genapnya dari deret bilangan','array dua dimensi untuk menampung seluruh bilangannya'],e:'Bilangan ganjil disaring dengan if (j % 2 == 1) — sisa bagi 2 sama dengan 1 berarti ganjil. Operator modulus adalah kuncinya.'},
+{m:6,q:'Pola menurun dari "1 2 3 ... 10" pada baris pertama hingga "1" saja pada baris terakhir dibuat dengan ....',c:'loop luar menurun `for (int i = 10; i >= 1; i--)` dan loop dalam `for (int j = 1; j <= i; j++)`',d:['loop luar menaik `for (int i = 1; i <= 10; i++)` dan loop dalam yang juga menaik sampai sepuluh','satu loop tunggal yang mencetak angka 10 sampai 1 secara langsung tanpa loop dalam sama sekali','rekursi tanpa perulangan karena pola menurun tidak mungkin dibuat dengan pernyataan for'],e:'Loop luar mundur dari 10 ke 1 menentukan panjang baris; loop dalam mencetak 1 sampai i. Baris pertama berisi 10 angka, baris terakhir 1 angka.'},
+{m:6,q:'Pustaka yang harus di-import agar program dapat mengambil input dari keyboard dengan Scanner adalah ....',c:'`import java.util.Scanner;`',d:['`import java.io.Keyboard;`','`import java.lang.Input;`','`import java.util.InputReader;`'],e:'Class Scanner berada di paket java.util, sehingga perlu import java.util.Scanner; sebelum dipakai membaca input keyboard.'},
+{m:6,q:'Objek Scanner untuk membaca input keyboard dibuat dengan pernyataan ....',c:'`Scanner input = new Scanner(System.in);`',d:['`Scanner input = new Scanner(System.out);`','`Scanner input = Scanner.keyboard();`','`Scanner input = System.in.read();`'],e:'Scanner dibuat dengan new Scanner(System.in) — System.in adalah aliran masukan keyboard. System.out justru aliran keluaran ke layar.'},
+{m:6,q:'Method Scanner `input.nextLine()` berfungsi untuk ....',c:'menangkap input keyboard berupa satu baris teks',d:['mencetak satu baris teks ke layar lalu pindah baris','membaca satu karakter pertama dari keyboard saja','memindahkan kursor ke baris berikutnya pada layar'],e:'nextLine() membaca masukan keyboard satu baris penuh (String) sampai pengguna menekan Enter, lalu bisa dimasukkan ke variabel atau array.'},
+{m:6,q:'Penulisan literal karakter (char) yang benar pada Java adalah ....',c:'`char a = \'G\';`',d:['`char a = "G";`','`char a = G;`','`char a = (G);`'],e:'Literal char memakai petik tunggal. Petik ganda "G" bertipe String, dan tanpa petik dianggap nama variabel.'},
+{m:6,q:'Bagian struktur program Java yang paling awal adalah ....',c:'documentation section (bagian dokumentasi)',d:['package statement, tempat deklarasi paket program','class definition','import statement'],e:'Urutan struktur: Documentation Section, Package Statement, Import Statement, Interface Statement, Class Definition, lalu Main Method Definition.'},
+{m:6,q:'Variabel lokal wajib diinisialisasi sebelum digunakan karena ....',c:'tidak ada nilai default untuk variabel lokal',d:['nilai default variabel lokal selalu berupa null','compiler otomatis mengisinya dengan angka acak','memori variabel lokal berada di luar method'],e:'Berbeda dengan variabel instance/static yang punya nilai default, variabel lokal tidak punya — memakainya sebelum diisi menimbulkan error kompilasi.'},
+{m:6,q:'Berapa kali karakter `*` dicetak oleh program berikut?',k:'for (int i = 1; i <= 3; i++)\n   for (int j = 1; j <= 2; j++)\n      System.out.print("*");',c:'6 kali',d:['5 kali','9 kali','3 kali'],e:'Loop luar berjalan 3 kali dan tiap kalinya loop dalam mencetak 2 bintang: 3 x 2 = 6.'},
+{m:6,q:'Keluaran program do .. while berikut adalah ....',k:'int m = 5;\ndo {\n   System.out.print(m + " ");\n   m--;\n} while (m > 3);',c:'5 4',d:['5 4 3','4 3','5'],e:'Iterasi 1: cetak 5, m jadi 4, kondisi 4>3 true. Iterasi 2: cetak 4, m jadi 3, kondisi 3>3 false sehingga berhenti. Keluaran: 5 4.'},
+{m:7,q:'Indeks sebuah array pada Java selalu dimulai dari angka ....',c:'0',d:['1','-1','bebas ditentukan programmer'],e:'Indeks array Java dimulai dari 0; array {10,5,7,3,1} memiliki indeks 0,1,2,3,4.'},
+{m:7,q:'Dua komponen yang harus disertakan ketika membuat array pada Java adalah ....',c:'tipe data dan variabel',d:['tipe data dan alokasi harddisk','alokasi memori dan data awalnya','data dan penyertaan method'],e:'Array memiliki dua komponen: tipe data (primitif atau referensi objek) dan variabel (nama array-nya).'},
+{m:7,q:'Deklarasi `int nilai[];` memberikan informasi bahwa program ....',c:'mendeklarasikan array satu dimensi',d:['mendeklarasikan array dua dimensi','langsung mengalokasikan memori 4 elemen','membuat variabel int biasa bernama nilai'],e:'Satu pasang kurung siku berarti array satu dimensi. Dua dimensi memakai dua pasang: int nilai[][];. Deklarasi ini belum mengalokasikan memori.'},
+{m:7,q:'Agar array `int nilai[];` bisa digunakan, memori harus dialokasikan dengan ....',c:'`nilai = new int[4];`',d:['`nilai = new int[];`','`int nilai = new single[4];`','`nilai[4] = new int;`'],e:'Alokasi memakai new diikuti tipe dan jumlah elemen: nilai = new int[4];. Jumlah elemen wajib disebutkan, dan single bukan tipe data Java.'},
+{m:7,q:'Poin penting yang benar tentang array pada Java adalah ....',c:'semua array dialokasikan secara dinamis dan array adalah objek sehingga jumlah anggotanya dapat diketahui',d:['ukuran array dapat diubah kapan saja setelah dialokasikan tanpa perlu membuat array yang baru lagi di memori','indeks array dimulai dari angka 1 seperti kebiasaan penomoran pada matematika umumnya','array hanya dapat menampung tipe data primitif dan tidak dapat menampung objek referensi'],e:'Array Java dialokasikan dinamis, merupakan objek (punya length), indeks mulai 0, bisa menampung tipe primitif maupun referensi objek, dan ukurannya tetap setelah dibuat.'},
+{m:7,q:'Untuk menampilkan nilai data 3 dari array berikut, kode yang benar adalah ....',k:'int array2D[][] = { {2, 1, 8},\n                    {3, 6, 9},\n                    {1, 7, 4} };',c:'`System.out.print(array2D[1][0]);`',d:['`System.out.print(array2D[0][1]);`','`System.out.print(array2D[0][0]);`','`System.out.print(array2D[1][1]);`'],e:'Nilai 3 ada di baris indeks 1, kolom indeks 0 sehingga ditulis array2D[1][0]. Ingat indeks dimulai dari 0: [0][1] adalah 1, [0][0] adalah 2, dan [1][1] adalah 6.'},
+{m:7,q:'Dari array 2D yang sama ({2,1,8},{3,6,9},{1,7,4}), nilai variabel `BooleanLogic` berikut adalah ....',k:'boolean BooleanLogic = array2D[1][1] > array2D[1][0];',c:'true',d:['false','6','error karena membandingkan elemen array'],e:'array2D[1][1] = 6 dan array2D[1][0] = 3. Karena 6 > 3 benar, BooleanLogic bernilai true.'},
+{m:7,q:'Dari array 2D yang sama ({2,1,8},{3,6,9},{1,7,4}), nilai variabel pada `nilai = array2D[2][1];` adalah ....',c:'7',d:['1','4','9'],e:'Baris indeks 2 adalah {1, 7, 4}; kolom indeks 1 dari baris itu adalah 7.'},
+{m:7,q:'Pada array dua dimensi `Nilai[x][y]`, data x dan y berturut-turut menyatakan ....',c:'baris dan kolom',d:['kolom dan baris','keduanya baris','keduanya kolom'],e:'Konvensi array 2D: indeks pertama menyatakan baris, indeks kedua menyatakan kolom — Nilai[baris][kolom].'},
+{m:7,q:'Fungsi utama dari `System.arraycopy(arraySumber, 7, arrayTujuan, 5, 6);` adalah ....',c:'menyalin data dari array lain — 6 elemen mulai indeks 7 sumber ke indeks 5 tujuan',d:['mengkloning seluruh isi arraySumber menjadi sebuah array baru yang berdiri sendiri','menggabungkan dua buah array menjadi satu array baru berukuran lebih besar','menukar posisi elemen indeks 7 dan indeks 5 di dalam array yang sama persis'],e:'System.arraycopy(sumber, posisiAwalSumber, tujuan, posisiAwalTujuan, jumlah) menyalin sebagian elemen antar array — di sini 6 elemen dari indeks 7 sumber ke indeks 5 tujuan.'},
+{m:7,q:'Pernyataan kloning untuk array satu dimensi dengan array dua dimensi adalah ....',c:'berbeda',d:['sama persis','sama untuk beberapa hal teknis','tidak dapat dibandingkan karena array 2D tidak bisa diklon'],e:'Klon array 1D menyalin seluruh nilai (deep copy), sedangkan klon array 2D hanya menyalin referensi sub-array-nya (shallow copy), sehingga perilakunya berbeda.'},
+{m:7,q:'Untuk mengetahui jumlah elemen sebuah array bernama data, digunakan ....',c:'`data.length`',d:['`data.length()`','`data.size()`','`count(data)`'],e:'Array memakai atribut length tanpa tanda kurung. length() dengan kurung milik String, dan size() milik koleksi seperti ArrayList.'},
+{m:7,q:'Sekumpulan pernyataan yang dikelompokkan bersama untuk melakukan tugas tertentu, yang pada bahasa Pascal disebut function atau procedure, dalam Java disebut ....',c:'method',d:['class','package','constructor'],e:'Method adalah kumpulan pernyataan untuk tugas tertentu; di Pascal disebut function/procedure. Class adalah cetak biru objek yang menampung method.'},
+{m:7,q:'Supaya suatu method tidak perlu mengembalikan nilai, di depan nama method harus disertakan keyword ....',c:'void',d:['break','null','static'],e:'void menandakan method tanpa nilai balik, sehingga tidak wajib ada pernyataan return yang membawa nilai.'},
+{m:7,q:'Pada method `public static int CekGanjilGenap(int nilai)`, bagian `public static` adalah ....',c:'modifier',d:['nama method','tipe data kembalian','parameter'],e:'public static adalah modifier (penentu akses dan sifat). int adalah tipe kembalian, CekGanjilGenap nama method, dan (int nilai) parameternya.'},
+{m:7,q:'Jika method dideklarasikan dengan tipe data double, maka nilai baliknya harus bertipe ....',c:'double',d:['int','boolean','bebas tipe apa pun'],e:'Tipe nilai return harus sesuai deklarasi method: method double harus mengembalikan double.'},
+{m:7,q:'Contoh kode program dengan nilai return yang benar adalah ....',c:'`public static boolean nilaix(int n) { return true; }`',d:['`public static void nilaix(int n) { return nilaix; }`','`public static boolean nilaix(int n) { return 5; }`','`public static int nilaipi(int nilai) { return 3.14; }`'],e:'Method boolean mengembalikan true/false — cocok. Method void tidak boleh mengembalikan nilai, boolean tidak boleh mengembalikan 5, dan int tidak boleh mengembalikan 3.14 (double).'},
+{m:7,q:'Kemampuan sebuah class memiliki beberapa method dengan nama sama tetapi parameternya berbeda disebut ....',c:'method overloading',d:['method overriding','method overtime','method inheritance'],e:'Overloading: nama method sama, parameter berbeda — method menyesuaikan diri berdasarkan parameter pemanggilnya. Overriding: method super-class dideklarasikan ulang di sub-class.'},
+{m:7,q:'Method yang sudah dideklarasikan pada super-class kemudian dideklarasikan kembali pada sub-class disebut ....',c:'method overriding',d:['method overloading','method overflow','encapsulation'],e:'Overriding bertujuan mewariskan (inheritance) method dari super-class ke sub-class melalui extends, lalu sub-class mendefinisikan ulang perilakunya.'},
+{m:7,q:'Cara memanggil method `public static double contoh(int nilai, boolean logik, double kecepatan)` yang tepat adalah ....',c:'`y = contoh(2, false, 2.5);`',d:['`y = contoh(2.5, false, 2);`','`y = contoh(2.5, 3, 2);`','`y = contoh(2.5, 4, false);`'],e:'Urutan dan tipe argumen harus sesuai parameter: int dulu (2), lalu boolean (false), lalu double (2.5). Opsi lain menaruh 2.5 di posisi int atau angka di posisi boolean.'},
+{m:7,q:'Aturan penempatan method dalam sebuah class adalah ....',c:'method boleh berada di bawah atau di atas method utama',d:['method harus selalu berada tepat di atas method utama program','method harus selalu di bawah method utama','method harus ditulis di luar class'],e:'Posisi method dalam class bebas — sebelum atau sesudah main sama-sama valid, karena Java tidak membaca kode berurutan seperti skrip.'},
+{m:7,q:'Contoh yang SALAH dalam memanggil sebuah method adalah ....',c:'`a = nilaiX{2,2};`',d:['`a = nilaiX(2,2);`','`if (nilaiX(2,2) == true) { ... }`','`int c = minFunction(a, b);`'],e:'Argumen method diapit tanda kurung biasa ( ), bukan kurung kurawal { }. Pemanggilan dalam ekspresi if maupun penugasan variabel sah-sah saja.'},
+{m:7,q:'Peristiwa yang menyebabkan program berjalan tidak normal, dipicu misalnya oleh masukan tidak valid atau indeks array terlampau besar, disebut ....',c:'eksepsi (exception)',d:['interupsi (interrupt)','iterasi','deklarasi'],e:'Eksepsi adalah peristiwa abnormal saat runtime: input tak valid, file tidak ada, indeks array di luar batas, dan sebagainya.'},
+{m:7,q:'Tiga kategori error dalam bahasa pemrograman Java adalah ....',c:'compilation error, runtime error, dan logic error',d:['compilation error, error handling, dan logic error','compilation error, bugs, dan statement error','syntax error, semantic error, dan cascading error'],e:'Tiga kategori: Compilation Error (saat kompilasi), Runtime Error (saat program berjalan), Logic Error (program jalan tapi hasil salah). Sintaksis-semantik-cascading adalah sub-jenis dari compilation error.'},
+{m:7,q:'Kesalahan penulisan program yang tidak sesuai aturan bahasa, misalnya lupa mengakhiri pernyataan dengan titik koma, termasuk ....',c:'kesalahan sintaksis pada compilation error',d:['kesalahan semantik pada compilation error','runtime error yang muncul saat program dijalankan','logic error yang membuat hasil program salah'],e:'Lupa titik koma melanggar aturan penulisan bahasa sehingga tergolong kesalahan sintaksis, terdeteksi compiler saat kompilasi.'},
+{m:7,q:'Pesan error "variable a might not have been initialized" pada saat kompilasi termasuk kesalahan ....',c:'semantik',d:['sintaksis','cascading','runtime'],e:'Kesalahan semantik adalah kesalahan makna/logika seperti salah menginisiasi variabel. Sintaksis soal aturan penulisan; cascading adalah error yang menunjuk ke tempat lain sehingga membingungkan.'},
+{m:7,q:'Kesalahan yang tidak ditampilkan saat kompilasi tetapi muncul ketika program sudah dijalankan disebut ....',c:'runtime error',d:['compilation error','logic error','cascading error'],e:'Runtime error muncul saat eksekusi, misalnya pengguna diminta memasukkan angka tetapi mengetik huruf. Kompilasinya sendiri tetap sukses.'},
+{m:7,q:'Eksepsi yang diperiksa pada saat kompilasi sehingga pesan kesalahannya bisa diprediksi, dan bisa ditangani dengan throws, disebut ....',c:'checked exception',d:['unchecked exception','runtime exception','logic exception'],e:'Checked exception diperiksa compiler saat kompilasi dan wajib ditangani (try..catch atau throws). Unchecked meliputi RuntimeException dan Error.'},
+{m:7,q:'Eksepsi yang tidak diperiksa saat kompilasi, mencakup class RuntimeException dan Error, disebut ....',c:'unchecked exception',d:['checked exception','compile-time exception','handled exception'],e:'Unchecked exception tidak diperiksa compiler; contohnya ArithmeticException dan NullPointerException (turunan RuntimeException) serta class Error.'},
+{m:7,q:'Yang BUKAN termasuk keyword penanganan eksepsi adalah ....',c:'case',d:['finally','throws','try'],e:'Keyword penanganan eksepsi: try, catch, finally, throw, dan throws. case adalah bagian dari switch, bukan penanganan eksepsi.'},
+{m:7,q:'Pembagian bilangan dengan nol seperti `int data = 50/0;` akan memunculkan eksepsi ....',c:'ArithmeticException',d:['NullPointerException','ArrayIndexOutOfBoundsException','NumberFormatException'],e:'Pembagian integer dengan nol melempar java.lang.ArithmeticException: / by zero. NullPointer untuk referensi null, ArrayIndexOutOfBounds untuk indeks di luar batas.'},
+{m:7,q:'Mengakses `myNumbers[10]` padahal array hanya berisi {1, 2, 3} akan memunculkan eksepsi ....',c:'ArrayIndexOutOfBoundsException',d:['StringIndexOutOfBoundsException','ClassNotFoundException','StackOverflowError'],e:'Indeks 10 melebihi batas array berukuran 3 (indeks sah 0-2), sehingga dilempar ArrayIndexOutOfBoundsException.'},
+{m:7,q:'Kerusakan fatal pada sistem internal Java dikelompokkan pada Class Error, contohnya ....',c:'LinkageError dan VirtualMachineError',d:['ArithmeticException dan NullPointerException','IndexOutOfBoundException dan IOException','try, catch, dan finally'],e:'Class Error menampung kerusakan fatal sistem internal: LinkageError, VirtualMachineError, dan lainnya. ArithmeticException dan kawan-kawan adalah sub-class dari Class Exception.'},
+{m:7,q:'Penanganan eksepsi dengan konsep "apa pun yang terjadi, kode pada blok ini tetap dijalankan" adalah ....',c:'finally',d:['try .. catch','catch','throw'],e:'Blok finally selalu dieksekusi, baik eksepsi terjadi maupun tidak — biasa dipakai untuk menutup file atau koneksi.'},
+{m:7,q:'Eksepsi yang dapat ditangani dengan membangun method atau class (dideklarasikan pada tanda tangan method) menggunakan ....',c:'throws',d:['throw','catch','finally'],e:'throws ditulis pada deklarasi method untuk menyatakan method itu bisa melempar eksepsi ke pemanggilnya, sedangkan throw melempar satu objek eksepsi secara eksplisit di dalam kode.'},
+{m:8,q:'Pada Java, String direpresentasikan sebagai class yang bersifat ....',c:'final, diturunkan dari library java.lang',d:['abstract, diturunkan dari java.util','primitif, sama seperti int dan char','statis, hanya bisa diakses lewat method static'],e:'String adalah class final turunan java.lang yang berisi banyak utilitas pengolah teks. String bukan tipe primitif.'},
+{m:8,q:'Method untuk mengetahui panjang string pada class String adalah ....',c:'length',d:['concat','charAt','valueOf'],e:'length() mengembalikan jumlah karakter string, contoh "The Java Tutorials".length() menghasilkan 18.'},
+{m:8,q:'Hasil dari kode berikut adalah ....',k:'String message = "The Java Tutorials";\nSystem.out.println(message.length());',c:'18',d:['17','19','16'],e:'Hitung semua karakter termasuk 2 spasi: "The"(3) + spasi + "Java"(4) + spasi + "Tutorials"(9) = 18.'},
+{m:8,q:'Fungsi dari method concat adalah ....',c:'menggabung string dengan string yang lain',d:['mengganti string dengan string yang lain','menghapus beberapa bagian karakter dari string','memotong string menjadi beberapa bagian kecil'],e:'concat menggabungkan (concatenate) dua string, misalnya "Halo ".concat("Java") menghasilkan "Halo Java".'},
+{m:8,q:'Eksepsi StringIndexOutOfBoundsException muncul apabila method charAt diberikan ....',c:'nomor indeks lebih besar dari atau sama dengan panjang string, atau angka negatif',d:['nomor indeks yang lebih kecil dari panjang string atau berupa angka positif biasa','karakter huruf sebagai argumen alih-alih sebuah angka indeks yang seharusnya','string kosong yang tidak memiliki karakter pertama sama sekali di dalamnya'],e:'charAt(i) valid untuk 0 <= i < panjang string. Indeks >= panjang atau negatif memicu StringIndexOutOfBoundsException.'},
+{m:8,q:'Untuk mengubah berbagai jenis nilai (angka, boolean, dll.) ke bentuk string dapat digunakan method ....',c:'valueOf',d:['trim','valueIn','parseInt'],e:'String.valueOf() mengonversi berbagai tipe nilai ke String, misalnya String.valueOf(25) menghasilkan "25". parseInt justru sebaliknya: String ke int.'},
+{m:8,q:'Method compareTo berfungsi untuk ....',c:'membandingkan string dengan string yang lain',d:['membandingkan string dengan bilangan float','menggabungkan string dengan string yang lain','menyalin string ke variabel string yang lain'],e:'compareTo membandingkan dua string secara leksikografis dan mengembalikan selisih (0 jika sama, negatif/positif jika berbeda).'},
+{m:8,q:'Hasil `"Cow".compareTo("")` (dibandingkan dengan string kosong) adalah ....',c:'3',d:['0','-3','true'],e:'compareTo dengan string kosong mengembalikan selisih panjangnya: panjang "Cow" (3) dikurangi 0 = 3.'},
+{m:8,q:'Method yang memeriksa apakah string dimulai dengan awalan tertentu dan mengembalikan true/false adalah ....',c:'startsWith',d:['beginsWith','trim','subString'],e:'startsWith mengembalikan true jika string diawali awalan yang diberikan, contoh "Belajar Java".startsWith("Bel") menghasilkan true.'},
+{m:8,q:'Method yang membandingkan string dengan objek string dan bernilai true jika isinya sama adalah ....',c:'equals',d:['trim','substring','compareWith'],e:'equals mengembalikan boolean: true bila isi kedua string sama persis. Berbeda dengan compareTo yang mengembalikan angka selisih.'},
+{m:8,q:'Untuk mengubah karakter dari huruf kecil menjadi huruf kapital digunakan method ....',c:'toUpperCase',d:['toLowerCase','trim','substring'],e:'toUpperCase mengubah semua huruf menjadi kapital; kebalikannya toLowerCase mengubah kapital menjadi huruf kecil.'},
+{m:8,q:'Method yang digunakan untuk menghilangkan spasi di awal dan akhir string adalah ....',c:'trim',d:['substring','toLowerCase','replaceAll'],e:'trim membuang spasi (whitespace) di awal dan akhir string — spasi di tengah tidak ikut terhapus.'},
+{m:8,q:'Hasil dari kode substring berikut adalah ....',k:'String testString = "ABCDEFGHIJ";\nSystem.out.println(testString.substring(7));',c:'HIJ',d:['GHIJ','ABCDEFG','H'],e:'substring(7) mengambil karakter mulai indeks 7 sampai akhir. Indeks 7 adalah H (indeks mulai dari 0), jadi hasilnya "HIJ".'},
+{m:8,q:'Class yang menjadi alternatif fleksibel dari class String karena isinya dapat dimodifikasi berulang kali adalah ....',c:'StringBuffer',d:['StringFinal','StringStatic','CharSequenceFix'],e:'StringBuffer dapat dimodifikasi berulang kali (mutable), berbeda dari String yang final. Kapasitas buffernya pun otomatis melebar bila penuh.'},
+{m:8,q:'Tiga konstruktor dari StringBuffer adalah ....',c:'`StringBuffer()`, `StringBuffer(int length)`, dan `StringBuffer(String str)`',d:['`append(String str)`, `delete(int start, int end)`, dan `insert(int offset, String str)`','`insert()`, `delete()`, dan `subString()`','`reverse()`, `delete()`, dan `replace()`'],e:'Konstruktor StringBuffer: tanpa argumen (buffer kosong), dengan int (kapasitas ditentukan), dan dengan String (isi awal berupa string). append/insert/delete adalah method, bukan konstruktor.'},
+{m:8,q:'Fungsi dari method append() pada StringBuffer adalah ....',c:'menambahkan string ke dalam buffer string',d:['menghapus string dari dalam buffer string','menimpa string yang ada di dalam buffer','membalik urutan karakter di dalam buffer'],e:'append menambahkan (menyambung) string ke akhir buffer — dipakai misalnya menggabung nama depan, tengah, dan belakang.'},
+{m:8,q:'Method StringBuffer untuk memasukkan string yang ditentukan pada posisi tertentu adalah ....',c:'insert',d:['append','replace','delete'],e:'insert(posisi, str) menyisipkan string di posisi tertentu. append hanya menambah di akhir, replace menimpa, delete menghapus.'},
+{m:8,q:'Method StringBuffer yang digunakan untuk menimpa string yang ditentukan adalah ....',c:'replace',d:['append','insert','reverse'],e:'replace(start, end, str) menimpa bagian buffer dari indeks start sampai end dengan string yang baru.'},
+{m:8,q:'Method yang berfungsi menghapus satu atau lebih karakter dalam substring, dengan parameter bertipe data integer, adalah ....',c:'delete',d:['replace','insert','append'],e:'delete(start, end) menghapus karakter dari indeks start sampai sebelum end — kedua parameternya integer.'},
+{m:8,q:'Fungsi method reverse pada class StringBuffer adalah ....',c:'membalikkan urutan karakter',d:['menghapus karakter tertentu','menyisipkan karakter di awal','membuang beberapa karakter terakhir'],e:'reverse membalik urutan karakter buffer, misalnya "Java" menjadi "avaJ".'},
+{m:8,q:'Yang BUKAN termasuk method dari StringBuffer adalah ....',c:'move',d:['append','delete','insert'],e:'Method StringBuffer antara lain append, insert, replace, delete, dan reverse. Tidak ada method bernama move.'},
+{m:8,q:'Class Math adalah turunan dari java.lang yang berisi method untuk ....',c:'operasi numerik dasar seperti trigonometri, logaritma, akar kuadrat, dan eksponensial',d:['pengolahan string seperti menggabung dan memotong teks yang panjang','pembacaan masukan angka dari keyboard pengguna program secara langsung','pengelolaan memori otomatis pada mesin virtual Java saat program berjalan di komputer pengguna'],e:'java.lang.Math menyediakan operasi numerik dasar: abs, max, min, round, sqrt, cbrt, log, exp, sin, cos, tan, dan banyak lainnya.'},
+{m:8,q:'Program mengolah array {1.9, 2.9, 4.7, 2.4, 5.8, 1.01} dan keluarannya 1.01 dan 5.8. Method yang digunakan adalah ....',c:'min() dan max()',d:['round() dan abs()','floor() dan ceil()','abs() dan max()'],e:'1.01 adalah nilai terkecil (min) dan 5.8 nilai terbesar (max) dari array tersebut.'},
+{m:8,q:'2.3 dibulatkan menjadi 2, 6.68 menjadi 7, dan 7.50 menjadi 8. Method yang cocok untuk ketiga proses di atas adalah ....',c:'round()',d:['floor()','sqrt()','cbrt()'],e:'Math.round membulatkan ke bilangan bulat terdekat; nilai .5 dibulatkan ke atas. abs untuk nilai mutlak, sqrt akar kuadrat, cbrt akar pangkat tiga.'},
+{m:8,q:'Fungsi method sqrt() adalah ....',c:'mengembalikan akar kuadrat dari nilai masukan',d:['mengembalikan akar pangkat tiga dari nilai masukan','mengembalikan nilai tangen dari sudut masukannya','mengembalikan nilai tertinggi dari dua nilai masukan'],e:'sqrt = square root (akar kuadrat). Akar pangkat tiga memakai cbrt, tangen memakai tan, dan nilai tertinggi memakai max.'},
+{m:8,q:'Method trigonometri yang mengembalikan nilai antara -1 hingga 1 adalah ....',c:'sin()',d:['tan()','sinh()','atan()'],e:'Nilai sinus (juga kosinus) selalu berada pada rentang -1 sampai 1. tan bisa menuju tak terhingga, dan sinh tidak terbatas.'},
+{m:8,q:'Method trigonometri hiperbolik yang didefinisikan sebagai (e^x - e^-x)/2 adalah ....',c:'sinh()',d:['cosh()','asin()','tanh()'],e:'sinh (sinus hiperbolik) = (e^x - e^-x)/2, sedangkan cosh = (e^x + e^-x)/2.'},
+{m:8,q:'Method yang dianggap invers (kebalikan) dari tangen adalah ....',c:'atan()',d:['tanh()','tan()','cot()'],e:'atan (arcus tangent) adalah invers dari tangen. tanh adalah tangen hiperbolik, bukan inversnya.'},
+{m:8,q:'Sebelum menghitung `Math.sin(x)` untuk sudut dalam derajat (misal 105 derajat), nilai x harus dikonversi dulu dengan ....',c:'`Math.toRadians(x)`',d:['`Math.toDegrees(x)`','`Math.radian(x)`','`x / 180`'],e:'Math.sin menerima satuan radian, jadi derajat dikonversi dengan Math.toRadians. Program modul mencari sin 105 + sin 15 = 1.225 dengan cara ini.'},
+{m:9,q:'Untuk mengurutkan array `int a[]` dari terkecil ke terbesar dengan cepat, Java menyediakan ....',c:'`Arrays.sort(a);` dengan import java.util.Arrays',d:['`a.sort();` langsung pada array-nya','`Collections.sort(a);` tanpa perlu import sama sekali','`System.sort(a);` bawaan java.lang'],e:'java.util.Arrays menyediakan method statis sort untuk mengurutkan array secara menaik: Arrays.sort(a). Collections.sort untuk List, bukan array primitif.'},
+{m:9,q:'Agar bisa menampilkan array asli bersanding dengan versi terurutnya, langkah yang tepat adalah ....',c:'salin dulu isi array dengan System.arraycopy, lalu urutkan array salinannya',d:['urutkan langsung array aslinya lalu tampilkan hasilnya dua kali berturut-turut','buat dua array kosong lalu isi manual satu per satu elemennya dari keyboard','gunakan Arrays.sort dua kali agar array kembali ke urutan semula seperti awal'],e:'Sort mengubah array asli. Supaya versi asli tetap ada, salin dulu (System.arraycopy atau clone), lalu sort salinannya dan tampilkan berdampingan.'},
+{m:9,q:'Algoritma pengurutan yang menempatkan data terbesar pada bagian bawah di setiap tahap, dengan membandingkan dan menukar elemen bersebelahan, adalah ....',c:'Bubble Sort',d:['Selection Sort','Insertion Sort','Merge Sort'],e:'Bubble Sort membandingkan pasangan elemen bersebelahan dan menukarnya, sehingga tiap tahap nilai terbesar "tenggelam" ke posisi bawah/akhir.'},
+{m:9,q:'Pada program Bubble Sort menaik (ASC), untuk mengubahnya menjadi menurun (DESC) cukup ....',c:'mengubah operator pembanding dari > menjadi <',d:['membalik array hasil dengan method reverse sebanyak dua kali','mengganti algoritmanya menjadi Selection Sort terlebih dahulu','menukar posisi loop luar dan loop dalam pada programnya'],e:'Arah pengurutan bubble sort ditentukan operator pembanding pada if (arr[j] ... arr[j+1]): tanda > menghasilkan ASC, tanda < menghasilkan DESC.'},
+{m:9,q:'Algoritma pengurutan yang dimulai dengan menemukan nilai terkecil, menukarnya dengan elemen posisi pertama, lalu mengulanginya untuk terkecil kedua, adalah ....',c:'Selection Sort',d:['Bubble Sort','Insertion Sort','Quick Sort'],e:'Selection Sort "memilih" nilai terkecil dari sisa data lalu menukarnya ke posisi depan, berulang sampai semua elemen terurut.'},
+{m:9,q:'Algoritma pengurutan sederhana yang membandingkan dua elemen pertama, mengurutkannya, lalu mengecek elemen berikutnya satu per satu terhadap bagian yang telah terurut, adalah ....',c:'Insertion Sort',d:['Selection Sort','Bubble Sort','Shell Sort'],e:'Insertion Sort menyisipkan tiap elemen baru ke posisi yang tepat pada bagian yang sudah terurut, seperti mengurutkan kartu di tangan.'},
+{m:9,q:'Apa keluaran baris pertama dari program berikut?',k:'int a, b;\ntry {\n   a = 0;\n   b = 62 / a;\n   System.out.println(b);\n   System.out.println("ini adalah blok try");\n} catch (ArithmeticException e) {\n   System.out.println("Anda tidak boleh membagi dengan Nol");\n} catch (Exception e) {\n   System.out.println("Pengecualian");\n} finally {\n   System.out.println("Finally : tetap dikerjakan");\n}',c:'Anda tidak boleh membagi dengan Nol',d:['ini adalah blok try','Pengecualian','java.lang.ArithmeticException: / by zero'],e:'62/0 melempar ArithmeticException sebelum println mana pun di blok try dijalankan. Catch pertama yang cocok (ArithmeticException) menangkapnya, lalu blok finally menyusul dieksekusi.'},
+{m:9,q:'Pada program try .. catch pembagian nol di atas, mengapa tulisan "ini adalah blok try" tidak pernah tercetak?',c:'karena eksepsi terjadi pada baris pembagian, sehingga sisa pernyataan di blok try dilewati',d:['karena pernyataan println memang tidak boleh berada di dalam blok try pada program bahasa Java','karena blok catch selalu dijalankan lebih dulu daripada blok try','karena blok finally menghapus keluaran yang sudah sempat dicetak'],e:'Begitu eksepsi terjadi, eksekusi blok try langsung berhenti dan melompat ke catch yang cocok — pernyataan setelah baris pemicu eksepsi tidak dikerjakan.'},
+{m:9,q:'Jika ada `catch (ArithmeticException e)` dan `catch (Exception e)` sekaligus, saat terjadi pembagian nol yang dijalankan adalah ....',c:'catch ArithmeticException, karena catch pertama yang cocok dan paling spesifik yang menangkap',d:['kedua blok catch dijalankan berurutan dari atas ke bawah sampai selesai menangani eksepsi tersebut','catch Exception, karena class induk selalu lebih diprioritaskan oleh Java','program tetap berhenti karena eksepsi tertangkap dua kali sekaligus'],e:'Eksepsi hanya ditangkap satu blok catch: yang pertama cocok. ArithmeticException lebih spesifik dan ditulis lebih dulu, jadi dialah yang menangkap.'},
+{m:9,q:'Blok finally pada try .. catch .. finally akan dijalankan ....',c:'selalu, baik terjadi eksepsi maupun tidak',d:['hanya jika eksepsi berhasil ditangkap catch','hanya jika blok try selesai tanpa eksepsi','hanya jika programmer memanggilnya eksplisit'],e:'finally tetap dikerjakan apa pun yang terjadi — itulah mengapa keluaran "Finally : tetap dikerjakan" selalu muncul.'},
+{m:9,q:'Statement yang digunakan untuk mengurung eksekusi yang menampilkan error agar program tetap berjalan tanpa dihentikan langsung adalah ....',c:'try .. catch',d:['if .. else','switch .. case','do .. while'],e:'try..catch mengurung kode yang berpotensi error; bila eksepsi terjadi, program tidak crash melainkan lanjut ke blok catch. Error yang ditangani try..catch biasa disebut exception.'},
+{m:9,q:'Setelah tahap (pass) pertama Bubble Sort menaik selesai, yang dapat dipastikan adalah ....',c:'elemen terbesar sudah berada di posisi terakhir array',d:['elemen terkecil sudah berada di posisi pertama array','seluruh array sudah berada dalam keadaan terurut sempurna','separuh array bagian depan sudah terurut dengan sempurna'],e:'Satu pass bubble sort ASC "menggelembungkan" nilai terbesar ke ujung akhir. Elemen terkecil di posisi pertama justru jaminan pass pertama Selection Sort.'},
+{m:9,q:'Array {90, 145, 30, 63, 120, 111, 135} diurutkan dengan Selection Sort menaik. Setelah iterasi pertama, elemen pada indeks ke-0 adalah ....',c:'30',d:['90','145','63'],e:'Selection Sort mencari nilai terkecil (30) lalu menukarnya dengan elemen pertama (90), sehingga indeks 0 berisi 30.'},
+{m:9,q:'Proses menukar isi dua elemen array saat pengurutan memerlukan ....',c:'variabel penampung sementara (temp)',d:['array baru berukuran dua kali lipatnya','method rekursif khusus untuk penukaran','operator khusus swap bawaan dari Java'],e:'Pola tukar klasik: temp = arr[i]; arr[i] = arr[j]; arr[j] = temp;. Java tidak punya operator swap bawaan.'},
+{m:9,q:'Array {90, 145, 30, 63, 120, 111, 135} diurutkan menurun (DESC) dengan Bubble Sort. Isi indeks ke-0 dan ke-1 hasil akhirnya adalah ....',c:'145 dan 135',d:['145 dan 120','135 dan 145','30 dan 63'],e:'Urutan DESC: 145, 135, 120, 111, 90, 63, 30 — dua terdepan adalah 145 dan 135.'},
+{m:9,q:'Penggunaan do .. while pada Selection Sort seperti contoh modul menunjukkan bahwa ....',c:'proses pengurutan dapat ditulis dengan jenis perulangan apa pun, tidak harus for',d:['selection sort hanya boleh ditulis dengan perulangan do .. while saja','do .. while membuat algoritma menjadi lebih cepat daripada versi for dalam segala kondisi','pengurutan dengan for akan menghasilkan urutan akhir yang berbeda'],e:'Algoritma yang sama bisa ditulis dengan for, while, maupun do..while — hasilnya identik. Pemilihan jenis loop soal gaya, bukan kebenaran hasil.'},
+];
+
+/* ====== RINGKASAN MATERI ====== */
+const SUM={
+1:['Algoritma = urutan operasi logis & sistematis untuk menyelesaikan masalah dan menghasilkan output tertentu. Asal kata: Al-Khawarizmi. Definisi Markov: keputusan tepat yang mendefinisikan proses komputasi dari data awal ke hasil yang diinginkan.',
+   'Tiga alasan memakai algoritma: efisiensi (waktu CPU & memori seimbang), abstraksi (masalah rumit jadi tampak sederhana), reusability (metode bisa dipakai ulang di bahasa apa pun).',
+   'Program = set instruksi berkode yang dimengerti komputer. Dua kelompok besar: sistem operasi (Windows, Linux, MacOS) dan program aplikasi (berjalan di atas OS).',
+   'Bahasa pemrograman menurut fungsi kerja mesin: bahasa mesin (biner 0/1), tingkat rendah (assembly/rakitan), tingkat menengah (campuran manusia+simbolik), tingkat tinggi (mendekati bahasa Inggris). Bahasa pertama di dunia (versi modul): ADA.',
+   'Tiga konsep penyelesaian masalah: (1) analisa masalah & buat algoritma, (2) tuangkan algoritma ke program, (3) eksekusi (kompilasi) & uji program.',
+   'Manfaat belajar algoritma: berpikir logis, berpikir sistematis, mempertajam analisis saat membuat program, meningkatkan kemampuan mengatasi masalah.',
+   'Lima syarat algoritma: Input (boleh 0 atau lebih), Output (minimal 1), Definiteness (jelas, tak ambigu), Finiteness (harus berakhir), Effectiveness (operasi sederhana, waktu singkat).',
+   'Tiga struktur dasar: skuensial (urut tanpa melompat), seleksi (2+ alternatif, ada pembanding), perulangan (instruksi diulang). Seleksi & perulangan bisa digabung dan saling mengisi.'],
+2:['Flowchart = diagram grafis/simbolik yang mewakili algoritma; tiap langkah diwakili simbol + penjelasan singkat. Algoritma dibuat dulu, baru flowchart.',
+   'Keuntungan flowchart: komunikasi (menyampaikan logika sistem ke semua unit terkait), analisis efektif, dokumentasi, pengkodean efisien, mempermudah debugging, pemeliharaan program.',
+   '7 simbol standar: Terminator (oval, awal/akhir), Proses (persegi panjang), Keputusan (belah ketupat, percabangan), Konektor (lingkaran kecil, lompatan aliran), Data I/O (jajaran genjang), Delay (menunggu), Arrow (aliran kontrol).',
+   'Aturan: urutan logis, rapi & tanpa ambiguitas, dibaca kiri→kanan atau atas→bawah; proses hanya 1 garis keluar; keputusan 1 garis masuk & boleh banyak keluar; terminator hanya 1 garis.',
+   'Pseudocode = deskripsi singkat untuk dibaca manusia (bukan mesin), mirip bahasa pemrograman, mudah ditransformasi ke Java/C/C++. Tidak ada aturan baku — yang penting jelas & tak ambigu; bahasa Indonesia boleh.',
+   'Struktur umum pseudocode: Judul (nama program/kelas) → Deskripsi (deklarasi) → Implementasi (inti algoritma). Sub proses diberi indentasi menjorok atau nomor bertingkat (13.1, 13.2, ...).',
+   'Tanda ← berarti assignment (pengisian nilai). Rumus perlu tanda kurung sesuai prioritas operator: NilaiAkhir ← (NilaiUTS + NilaiUAS)/2.',
+   'Pseudocode ideal: gamblang, variabel + tipe data jelas, informatif soal apa yang dicetak; TIDAK ideal bila membuat programmer "berkhayal".'],
+3:['draw.io = aplikasi diagram online (https://www.draw.io), mendukung HTML5, iOS, Android; ada versi desktop (unduh di about.draw.io/integrations). Simpan berkas bisa online maupun offline.',
+   'Alternatif software flowchart: Microsoft Visio (komersial, grafik vektor), Google Docs, Gliffy (online gratis drag & drop tanpa instalasi), SmartDraw, Creately (web: flowchart, workflow, DFD), Edraw Max, LucidChart, Cacoo.',
+   'IDE Java: NetBeans, Eclipse, BlueJ, JBuilder (Borland), JDeveloper (Oracle). Keuntungan IDE: banyak fitur yang mempercepat pengembangan software.',
+   'Eclipse multiplatform: Windows, Linux, Solaris, AIX, HP-UX, Mac OS X. Unduh di eclipse.org/downloads/packages/installer.',
+   'Shortcut Eclipse: Ctrl+D hapus baris, Ctrl+H dialog pencarian, Ctrl+E pindah editor, Ctrl+F pencarian, Ctrl+Q ke lokasi terakhir diedit, Ctrl+Shift+G cari referensi method/variabel.',
+   'Program uji klasik: Halo Java — public class HaloJava { public static void main(String[] args) { System.out.println("Halo Java"); } }'],
+4:['Survei Tiobe (April 2018): Java teratas, peminat 15,777%. Alasan diminati: tren teknologi stabil dengan OOP, dipakai perusahaan besar, efisiensi waktu & biaya.',
+   'Sejarah: diprakarsai Sun Microsystems, rilis awal 1996 (berkembang jadi Java2). Browser Sun: HotJava. Netscape mengadopsi Java: Januari 1996.',
+   'Kelebihan Java: multiplatform, library lengkap, OOP. Kelemahan: beberapa fitur tak tersedia di platform lain, boros memori, mudah didekompilasi.',
+   'OOP pertama kali: bahasa Simula (1960-an). Istilah OOP: inheritance, encapsulation, abstraction. Pemrograman terstruktur top-down: Corrado Bohm & Giuseppe Jacopini.',
+   'JDK (Java Development Kit): javac (compiler), java (loader/penerjemah kelas), jdb (debugger), jar (pengemas library), javadoc (generator dokumentasi).',
+   'Struktur program Java: Documentation Section → Package → Import → Interface → Class Definition → Main Method.',
+   'Tipe data: primitif (8 keyword: byte, short, int, long, float, double, char, boolean) dan referensi/objek. Kelompok: bulat (byte short int long), real (float double), karakter (char), logika (boolean). Rentang int: -2.147.483.648 s.d. 2.147.483.647.',
+   'Variabel = lokasi memori penyimpan nilai. Jenis: lokal (dalam method, tanpa nilai default, wajib inisialisasi), instance (milik objek, tak boleh static, default 0/false/null), class/static (keyword static, biasanya konstanta).'],
+5:['Ekspresi = operasi yang menghasilkan nilai; berisi operand + operator. Jenis operator: aritmetika, penugasan (=, +=), pembanding/relasional (hasil boolean), logika (AND/OR), ternary (versi singkat if-else), unary (++/--).',
+   'a++ = pakai dulu baru tambah 1 (post); ++a = tambah dulu baru dipakai (pre). a += 2 sama dengan a = a + 2. Modulus % = sisa bagi (20 % 3 = 2).',
+   'Geser bit: x << 2 = kali 4; y >> 2 = bagi 4. Contoh: x=10, y=12 → a = x++ + (y>>2) = 10+3 = 13; lalu b = x<<2 = 11×4 = 44.',
+   'Ternary: kondisi ? nilaiBenar : nilaiSalah. Contoh 2>3?5:4 menghasilkan 4.',
+   'Perulangan: while (cek kondisi dulu), for (inisialisasi-kondisi-penambahan satu baris), do..while (kerjakan minimal 1x baru cek). Java 5: for-each untuk array — for (String s : arr).',
+   'break = keluar dari perulangan; continue = lompat ke iterasi berikutnya. Perulangan bersarang bebas kombinasi for/while/do..while.',
+   'Kondisi: if (1 pilihan), if..else (2 pilihan), if..else if..else (banyak), switch..case (multi-arah berdasar nilai ekspresi). switch menerima byte, short, int, char, enum, dan String (String sejak JDK 7); default bersifat opsional.'],
+6:['Variabel wajib dideklarasikan dengan tipe sebelum dipakai: int i, j, k; i = 5; ... Literal float wajib akhiran F (4.73F); char pakai petik tunggal; String pakai petik ganda.',
+   'Pembagian int membuang sisa: 65/3 = 21. Runut program aritmetika modul: a=13, b=65, c=21, d=10, e=-15.',
+   'Operator boolean: ! (NOT), & (AND), | (OR), ^ (XOR — true bila beda). true ^ true = false.',
+   'Pola segitiga 1/12/123/... = perulangan bersarang (baris ke-i mencetak 1..i). Pola ganjil 1/13/135 = tambah if dengan modulus (j % 2 == 1). Pola menurun = loop luar for (i = 10; i >= 1; i--).',
+   'Input keyboard: import java.util.Scanner; → Scanner input = new Scanner(System.in); → nama = input.nextLine(); (baca satu baris).',
+   'Struktur program dimulai dari Documentation Section. Variabel lokal tidak punya nilai default — wajib diinisialisasi.'],
+7:['Array: kumpulan data setipe, indeks mulai 0, dialokasikan dinamis, merupakan objek (punya length). Deklarasi: int nilai[]; alokasi: nilai = new int[4];. Komponen: tipe data + variabel.',
+   'Array 2D: arr[baris][kolom]. Contoh {2,1,8},{3,6,9},{1,7,4}: arr[1][0]=3, arr[1][1]=6, arr[2][1]=7.',
+   'System.arraycopy(sumber, posSumber, tujuan, posTujuan, jumlah) menyalin antar array. Klon 1D ≠ klon 2D (1D salin nilai penuh, 2D hanya salin referensi sub-array).',
+   'Method = kumpulan pernyataan untuk tugas tertentu (Pascal: function/procedure). void = tanpa nilai balik. public static = modifier. Tipe return harus sesuai deklarasi. Posisi method bebas (atas/bawah main). Panggil dengan kurung biasa: nilaiX(2,2).',
+   'Overloading = nama sama, parameter beda. Overriding = method super-class dideklarasi ulang di sub-class (pewarisan lewat extends).',
+   'Eksepsi = peristiwa abnormal saat runtime. 3 kategori error: Compilation (sintaksis, semantik, cascading), Runtime, Logic. "variable might not have been initialized" = kesalahan semantik.',
+   'Checked exception = diperiksa saat kompilasi (pakai throws). Unchecked = RuntimeException & Error. Class Exception: ArithmeticException (bagi nol), NullPointerException, IndexOutOfBound. Class Error (fatal): LinkageError, VirtualMachineError.',
+   'Penanganan: try..catch (bisa banyak catch — yang pertama cocok yang menangkap), finally (selalu dijalankan), throw (lempar eksplisit), throws (deklarasi di method).'],
+8:['String = class final turunan java.lang, punya banyak constructor & method. Method penting: length (panjang; "The Java Tutorials" = 18), charAt (indeks salah → StringIndexOutOfBoundsException), concat (gabung), valueOf (nilai lain → string), compareTo (banding, hasil selisih; "Cow".compareTo("") = 3), startsWith, equals (banding isi, hasil boolean), toUpperCase/toLowerCase, trim (buang spasi awal-akhir), substring ("ABCDEFGHIJ".substring(7) = "HIJ"), replace/replaceAll, isEmpty.',
+   'StringBuffer = alternatif String yang bisa dimodifikasi berulang (mutable); kapasitas otomatis melebar. Konstruktor: StringBuffer(), StringBuffer(int length), StringBuffer(String str).',
+   'Method StringBuffer: append (tambah di akhir), insert (sisip di posisi), replace (timpa), delete (hapus, parameter integer), reverse (balik urutan karakter). Tidak ada method "move".',
+   'Math = turunan java.lang untuk operasi numerik: abs, max, min, round (bulatkan; 7.5 → 8), sqrt (akar kuadrat), cbrt (akar pangkat 3), log (basis e), log10, exp.',
+   'Trigonometri: sin/cos hasil -1..1, tan, asin, atan (invers tangen). Hiperbolik: sinh = (e^x−e^−x)/2, cosh = (e^x+e^−x)/2, tanh. Sudut derajat dikonversi dulu: Math.toRadians. Contoh modul: sin 105° + sin 15° = 1.225.'],
+9:['Arrays.sort(a) mengurutkan array menaik (perlu import java.util.Arrays). Untuk menampilkan asli + urut berdampingan: salin dulu dengan System.arraycopy, sort salinannya.',
+   'Bubble Sort: bandingkan & tukar elemen bersebelahan; tiap tahap nilai terbesar "tenggelam" ke akhir. Ganti operator > menjadi < untuk DESC.',
+   'Selection Sort: cari nilai terkecil, tukar ke posisi pertama, ulangi untuk sisa data. Setelah iterasi 1, elemen terkecil di indeks 0.',
+   'Insertion Sort: bandingkan dua elemen pertama, lalu sisipkan elemen berikutnya satu per satu ke bagian yang sudah terurut.',
+   'Tukar dua elemen butuh variabel temp: temp = arr[i]; arr[i] = arr[j]; arr[j] = temp;.',
+   'try..catch mengurung kode yang berpotensi error agar program tak berhenti. Saat eksepsi terjadi, sisa blok try dilewati; catch pertama yang cocok menangkap; finally selalu dijalankan. 62/0 → "Anda tidak boleh membagi dengan Nol" → "Finally : tetap dikerjakan".'],
+};
+
+/* ====== STATE ====== */
+const state={mode:'belajar',modules:[1,2,3,4,5,6,7,8,9],count:50,queue:[],idx:0,stats:{},uniq:[],tHandle:null,tEnd:0};
+BANK.forEach((b,i)=>b.id=i);
+
+/* ====== UTIL ====== */
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+const LETTERS=['A','B','C','D'];
+const RUNNER_SEC=60;
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fmt(s){return escapeHtml(s).replace(/`([^`]+)`/g,'<code class="inl">$1</code>');}
+
+/* ====== SETUP HOME ====== */
+function buildHome(){
+  const mc=$('modChips'); mc.innerHTML='';
+  for(let m=1;m<=9;m++){
+    const c=document.createElement('div');
+    c.className='chip on'; c.dataset.m=m;
+    c.textContent=MODS[m].emo+' '+m+'. '+MODS[m].name;
+    c.onclick=()=>{c.classList.toggle('on');
+      state.modules=[...mc.querySelectorAll('.chip.on')].map(x=>+x.dataset.m);
+      if(!state.modules.length){c.classList.add('on');state.modules=[m];}
+      refreshCount();};
+    mc.appendChild(c);
+  }
+  const cc=$('countChips'); cc.innerHTML='';
+  [10,25,50,100,'Semua'].forEach(n=>{
+    const c=document.createElement('div');
+    c.className='chip mini'+((n===50)?' on':''); c.dataset.n=n;
+    c.textContent=(n==='Semua'?'✦ Semua soal':n+' soal');
+    c.onclick=()=>{cc.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+      state.count=(n==='Semua')?'all':n;};
+    cc.appendChild(c);
+  });
+  $('modeBox').querySelectorAll('.mode').forEach(md=>{
+    md.onclick=()=>{$('modeBox').querySelectorAll('.mode').forEach(x=>x.classList.remove('on'));
+      md.classList.add('on');state.mode=md.dataset.mode;};
+  });
+  const best=localStorage.getItem('algo_best');
+  if(best){$('bestChip').style.display='inline-flex';$('bestVal').textContent=best+'%';}
+  refreshCount();
+}
+function refreshCount(){
+  const avail=BANK.filter(x=>state.modules.includes(x.m)).length;
+  const cc=$('countChips');
+  cc.querySelectorAll('.chip').forEach(c=>{
+    const n=c.dataset.n;
+    if(n!=='Semua'){ c.style.opacity=(+n>avail)?'.4':'1'; }
+    else c.textContent='✦ Semua ('+avail+')';
+  });
+}
+
+/* ====== BUILD SUMMARIES ====== */
+function buildSum(){
+  const box=$('sumList'); box.innerHTML='';
+  for(let m=1;m<=9;m++){
+    const d=document.createElement('details'); d.className='sum'; if(m===1)d.open=true;
+    const s=document.createElement('summary');
+    s.innerHTML='<span>'+MODS[m].emo+' Modul '+m+' · '+MODS[m].name+'</span><span class="arw">▶</span>';
+    const b=document.createElement('div'); b.className='body';
+    const ul=document.createElement('ul');
+    SUM[m].forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li);});
+    b.appendChild(ul); d.appendChild(s); d.appendChild(b); box.appendChild(d);
+  }
+}
+
+/* ====== QUIZ FLOW ====== */
+function mkItem(b,isRepeat){
+  const opts=shuffle([{t:b.c,ok:true},...b.d.map(t=>({t,ok:false}))]);
+  return {b,opts,correctIdx:opts.findIndex(o=>o.ok),chosen:null,repeat:!!isRepeat};
+}
+function startQuiz(){
+  stopTimer();
+  let pool=BANK.filter(x=>state.modules.includes(x.m));
+  shuffle(pool);
+  if(state.count!=='all') pool=pool.slice(0,state.count);
+  state.uniq=pool;
+  state.stats={};
+  pool.forEach(b=>state.stats[b.id]={tries:0,wrong:0,first:null});
+  state.queue=pool.map(b=>mkItem(b,false));
+  state.idx=0;
+  $('qtimer').style.display = state.mode==='runner' ? 'block':'none';
+  $('tbar').style.display = state.mode==='runner' ? 'block':'none';
+  $('nextBtn').style.display='none';
+  show('quiz'); renderQ();
+}
+function renderQ(){
+  const it=state.queue[state.idx], total=state.queue.length;
+  $('qcount').textContent='Soal '+(state.idx+1)+'/'+total;
+  if(state.mode==='belajar'){
+    const firstOk=Object.values(state.stats).filter(s=>s.first===true).length;
+    $('qscore').style.display='block';
+    $('qscore').textContent='Benar: '+firstOk;
+  }else{
+    $('qscore').style.display='none';
+  }
+  $('qbar').style.width=(state.idx/total*100)+'%';
+  const tag=$('qtag');
+  tag.textContent=MODS[it.b.m].emo+' Modul '+it.b.m+' · '+MODS[it.b.m].name+(it.repeat?'  🔁 soal ulangan':'');
+  tag.classList.toggle('re',!!it.repeat);
+  $('qtext').innerHTML=fmt(it.b.q);
+  const kc=$('qcode');
+  if(it.b.k){kc.textContent=it.b.k;kc.style.display='block';}
+  else{kc.style.display='none';}
+  $('qexp').innerHTML='';
+  const box=$('qopts'); box.innerHTML='';
+  it.opts.forEach((o,i)=>{
+    const b=document.createElement('button'); b.className='opt'; b.type='button';
+    b.innerHTML='<span class="key">'+LETTERS[i]+'</span><span>'+fmt(o.t)+'</span>';
+    b.onclick=()=>choose(i);
+    box.appendChild(b);
+  });
+  if(it.chosen!==null) paintChoice(it);
+  $('nextBtn').style.display = (it.chosen!==null && state.mode!=='runner') ? 'block':'none';
+  $('nextBtn').textContent = (state.idx===total-1)?'Lihat Hasil 🎀':'Lanjut →';
+  if(state.mode==='runner') startTimer();
+}
+
+function choose(i){
+  const it=state.queue[state.idx];
+  if(state.mode==='belajar'){
+    if(it.chosen!==null) return;
+    it.chosen=i;
+    const st=state.stats[it.b.id];
+    const ok=(i===it.correctIdx);
+    if(st.tries===0) st.first=ok;
+    st.tries++;
+    if(!ok){
+      st.wrong++;
+      // sisipkan lagi soal ini di posisi acak setelah beberapa soal berikutnya
+      const lo=Math.min(state.idx+2,state.queue.length);
+      const pos=lo+Math.floor(Math.random()*(state.queue.length-lo+1));
+      state.queue.splice(pos,0,mkItem(it.b,true));
+    }
+    paintChoice(it,true);
+  }else if(state.mode==='ujian'){
+    it.chosen=i;
+    [...$('qopts').children].forEach((el,k)=>el.classList.toggle('sel',k===i));
+  }else{ // runner
+    if(it.chosen!==null) return;
+    it.chosen=i;
+    stopTimer();
+    [...$('qopts').children].forEach((el,k)=>{el.disabled=true;el.classList.toggle('sel',k===i);});
+    setTimeout(nextQ,320);
+    return;
+  }
+  $('nextBtn').style.display='block';
+  $('nextBtn').textContent=(state.idx===state.queue.length-1)?'Lihat Hasil 🎀':'Lanjut →';
+}
+function paintChoice(it,animate){
+  const els=[...$('qopts').children];
+  if(state.mode==='belajar'){
+    els.forEach((el,k)=>{
+      el.disabled=true;
+      if(k===it.correctIdx) el.classList.add('correct');
+      else if(k===it.chosen) el.classList.add('wrong');
+    });
+    const ok=it.chosen===it.correctIdx;
+    if(animate){
+      if(ok) sparkleAt(els[it.chosen]); else els[it.chosen].classList.add('shake');
+    }
+    const e=document.createElement('div');
+    e.className='exp '+(ok?'ok':'no');
+    let body;
+    if(ok){
+      body='<div class="h">🌸 Yeay, jawabanmu benar!</div>'+
+        (it.repeat?'<div class="re">🔁 Soal ulangan berhasil kamu taklukkan — mantap, berarti sudah paham!</div>':'')+
+        '<div class="detail"><b>📖 Penjelasan:</b> '+fmt(it.b.e)+'</div>';
+    }else{
+      body='<div class="h">🍂 Belum tepat, yuk pahami~</div>'+
+        '<span class="ans wrongpick">✗ Pilihanmu: '+fmt(it.opts[it.chosen].t)+'</span>'+
+        '<span class="ans">✓ Jawaban benar: '+fmt(it.opts[it.correctIdx].t)+'</span>'+
+        '<div class="detail"><b>📖 Penjelasan lengkap:</b> '+fmt(it.b.e)+'</div>'+
+        '<div class="re">🔁 Soal ini akan muncul lagi nanti di posisi acak — siap-siap ya!</div>';
+    }
+    e.innerHTML=body;
+    $('qexp').innerHTML=''; $('qexp').appendChild(e);
+  }else{
+    els.forEach((el,k)=>el.classList.toggle('sel',k===it.chosen));
+  }
+}
+function nextQ(){
+  stopTimer();
+  if(state.idx<state.queue.length-1){state.idx++;renderQ();}
+  else finish();
+}
+function quitQuiz(){ if(confirm('Keluar dari kuis? Progres tidak disimpan ya~')){stopTimer();show('home');} }
+
+/* ====== RUNNER TIMER ====== */
+function startTimer(){
+  stopTimer();
+  state.tEnd=Date.now()+RUNNER_SEC*1000;
+  updateTimer();
+  state.tHandle=setInterval(updateTimer,200);
+}
+function stopTimer(){ if(state.tHandle){clearInterval(state.tHandle);state.tHandle=null;} }
+function updateTimer(){
+  const left=Math.max(0,state.tEnd-Date.now());
+  const sec=Math.ceil(left/1000);
+  const el=$('qtimer');
+  el.textContent='⏱️ '+sec;
+  el.classList.toggle('low',sec<=10);
+  const f=$('tbarFill');
+  f.style.width=(left/(RUNNER_SEC*1000)*100)+'%';
+  f.classList.toggle('low',sec<=10);
+  if(left<=0){
+    stopTimer();
+    const it=state.queue[state.idx];
+    if(it.chosen===null){ [...$('qopts').children].forEach(el2=>el2.disabled=true); }
+    setTimeout(nextQ,250);
+  }
+}
+
+/* ====== RESULT ====== */
+function finish(){
+  stopTimer();
+  const isBelajar=state.mode==='belajar';
+  const totalU=state.uniq.length;
+  let correct;
+  if(isBelajar){
+    correct=Object.values(state.stats).filter(s=>s.first===true).length;
+  }else{
+    correct=state.queue.filter(q=>q.chosen===q.correctIdx).length;
+  }
+  const pct=Math.round(correct/totalU*100);
+  $('qbar').style.width='100%';
+  const best=+(localStorage.getItem('algo_best')||0);
+  if(pct>best){localStorage.setItem('algo_best',pct);}
+  $('rRing').style.setProperty('--p',pct+'%');
+  $('rPct').innerHTML=pct+'<small>%</small>';
+  let v,sub,emo;
+  if(pct>=90){v='Luar biasa! Kamu siap ujian! ';emo='🏆';sub='Pertahankan ya, kamu keren banget! 🌟';}
+  else if(pct>=70){v='Bagus banget! ';emo='🌸';sub='Sedikit lagi sempurna, ayo ulang yang keliru ✨';}
+  else if(pct>=50){v='Lumayan, terus semangat! ';emo='🌼';sub='Baca lagi ringkasan & ulangi kuisnya 💪';}
+  else{v='Jangan menyerah ya! ';emo='🌷';sub='Pelan-pelan, coba lagi pasti bisa 💗';}
+  $('rMascot').textContent=emo;
+  $('rVerdict').textContent=v+'('+correct+'/'+totalU+' benar'+(isBelajar?' percobaan pertama':'')+')';
+  $('rSub').textContent=sub;
+  buildStats();
+  if(pct>=70) burst();
+  buildReview();
+  show('result');
+}
+function buildStats(){
+  const box=$('rStats'); box.innerHTML='';
+  const isBelajar=state.mode==='belajar';
+  if(isBelajar){
+    const vals=Object.values(state.stats);
+    const langsung=vals.filter(s=>s.first===true).length;
+    const diulang=vals.filter(s=>s.wrong>0).length;
+    const totalTanya=state.queue.length;
+    const bandel=vals.filter(s=>s.wrong>=2).length;
+    box.innerHTML='<div class="statgrid">'+
+      '<div class="stat"><div class="n">'+langsung+'</div><div class="t">✅ langsung benar</div></div>'+
+      '<div class="stat"><div class="n">'+diulang+'</div><div class="t">🔁 sempat salah, lalu dikuasai</div></div>'+
+      '<div class="stat"><div class="n">'+bandel+'</div><div class="t">🌶️ salah 2x atau lebih</div></div>'+
+      '<div class="stat"><div class="n">'+totalTanya+'</div><div class="t">📚 total soal ditanyakan</div></div>'+
+      '</div>';
+  }else if(state.mode==='runner'){
+    const kosong=state.queue.filter(q=>q.chosen===null).length;
+    box.innerHTML='<div class="statgrid">'+
+      '<div class="stat"><div class="n">'+(state.queue.length-kosong)+'</div><div class="t">🏃 soal terjawab</div></div>'+
+      '<div class="stat"><div class="n">'+kosong+'</div><div class="t">⏱️ kehabisan waktu</div></div>'+
+      '</div>';
+  }else box.innerHTML='';
+  // peta pemahaman per modul (semua mode)
+  const per={};
+  state.uniq.forEach(b=>{per[b.m]=per[b.m]||{ok:0,tot:0};per[b.m].tot++;});
+  if(state.mode==='belajar'){
+    state.uniq.forEach(b=>{if(state.stats[b.id].first===true)per[b.m].ok++;});
+  }else{
+    state.queue.forEach(it=>{if(it.chosen===it.correctIdx)per[it.b.m].ok++;});
+  }
+  const mods=Object.keys(per).map(Number).sort((a,b)=>a-b);
+  if(mods.length>1){
+    const mbox=$('rMods'); mbox.innerHTML='';
+    mods.forEach(m=>{
+      const p=Math.round(per[m].ok/per[m].tot*100);
+      const r=document.createElement('div'); r.className='mrow';
+      r.innerHTML='<span class="nm">'+MODS[m].emo+' M'+m+' '+MODS[m].name+'</span>'+
+        '<span class="tr"><i style="width:'+p+'%"></i></span><span class="pc">'+p+'%</span>';
+      mbox.appendChild(r);
+    });
+    $('rModCard').style.display='block';
+  }else $('rModCard').style.display='none';
+}
+function buildReview(){
+  const box=$('rReview'); box.innerHTML='';
+  if(state.mode==='belajar'){
+    $('rRevSub').textContent='Diurutkan dari yang paling sering salah — hafalkan dulu bagian atas ya 💪';
+    const arr=[...state.uniq].sort((a,b)=>state.stats[b.id].wrong-state.stats[a.id].wrong);
+    arr.forEach((b,n)=>{
+      const st=state.stats[b.id];
+      const ok=st.first===true;
+      const d=document.createElement('div'); d.className='item '+(ok?'ok':'no');
+      let html='<div class="q">'+(ok?'✓':'✗')+' '+(n+1)+'. '+fmt(b.q)+
+        (st.wrong>0?' <span style="color:#c98a2d">(salah '+st.wrong+'x)</span>':'')+'</div>';
+      if(b.k) html+='<pre class="codebox">'+escapeHtml(b.k)+'</pre>';
+      html+='<div class="ln cor">Benar: '+fmt(b.c)+'</div>';
+      html+='<div class="ex">💡 '+fmt(b.e)+'</div>';
+      d.innerHTML=html; box.appendChild(d);
+    });
+  }else{
+    $('rRevSub').textContent='Cek lagi soal yang keliru ya biar makin paham 💪';
+    state.queue.forEach((it,n)=>{
+      const ok=it.chosen===it.correctIdx;
+      const d=document.createElement('div'); d.className='item '+(ok?'ok':'no');
+      let html='<div class="q">'+(ok?'✓':'✗')+' '+(n+1)+'. '+fmt(it.b.q)+'</div>';
+      if(it.b.k) html+='<pre class="codebox">'+escapeHtml(it.b.k)+'</pre>';
+      if(!ok){
+        const your=it.chosen!==null?fmt(it.opts[it.chosen].t):'(tidak dijawab — habis waktu)';
+        html+='<div class="ln you">Jawabanmu: '+your+'</div>';
+      }
+      html+='<div class="ln cor">Benar: '+fmt(it.opts[it.correctIdx].t)+'</div>';
+      html+='<div class="ex">💡 '+fmt(it.b.e)+'</div>';
+      d.innerHTML=html; box.appendChild(d);
+    });
+  }
+}
+
+/* ====== SPARKLES ====== */
+const EMO=['💻','✨','⚙️','⭐','☕','🤖','💖'];
+function sparkleAt(el){
+  const r=el.getBoundingClientRect();
+  spawn(r.left+r.width-24, r.top+r.height/2, 10);
+}
+function burst(){ spawn(window.innerWidth/2, window.innerHeight/3, 28); }
+function spawn(x,y,n){
+  for(let i=0;i<n;i++){
+    const s=document.createElement('div'); s.className='spark'; s.textContent=EMO[i%EMO.length];
+    s.style.left=x+'px'; s.style.top=y+'px';
+    const ang=Math.random()*Math.PI*2, dist=40+Math.random()*120;
+    s.style.setProperty('--tx',Math.cos(ang)*dist+'px');
+    s.style.setProperty('--ty',(Math.sin(ang)*dist - 40)+'px');
+    s.style.fontSize=(14+Math.random()*16)+'px';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),950);
+  }
+}
+
+/* ====== KEYBOARD ====== */
+document.addEventListener('keydown',e=>{
+  if(!$('quiz').classList.contains('active'))return;
+  if(['1','2','3','4'].includes(e.key)){
+    const b=$('qopts').children[+e.key-1]; if(b&&!b.disabled)b.click();
+  }else if(e.key==='Enter'&&$('nextBtn').style.display==='block'){nextQ();}
+});
+
+/* ====== WIRE UP ====== */
+$('startBtn').onclick=startQuiz;
+$('toRingkasan').onclick=()=>show('ringkasan');
+$('nextBtn').onclick=nextQ;
+$('retryBtn').onclick=startQuiz;
+buildHome(); buildSum();
+
+</script>
+</body>
+</html>
